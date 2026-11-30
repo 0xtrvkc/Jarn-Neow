@@ -1,0 +1,12 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "hard-offset-shadow",
+      "ai-color-palette",
+      "bounce-easing",
+      "radial-spotlight-glow"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": []
+  }
+}
