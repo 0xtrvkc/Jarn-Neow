@@ -538,12 +538,12 @@ html[data-mode=desk] .gstest{border-width:1px;border-radius:2px}
 .gw-amt{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1;color:var(--okInk,var(--ok));font-variant-numeric:tabular-nums}
 .gw-box{position:relative;border:var(--bw,2px) solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
 .gw-box svg{display:block;width:100%;height:auto}
-.gw-grid line{stroke:var(--line);stroke-opacity:.12;stroke-dasharray:3 4}
-.gw-line{fill:none;stroke:var(--ok);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-.gw-dot{fill:var(--p3,#ffcb2f);stroke:var(--line);stroke-width:2}
-.gw-tl{font-size:10px;fill:var(--muted);font-weight:600}
-.gw-rich{opacity:0;transition:opacity .4s}.gw-rich.on{opacity:1}.gw-rich line{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}.gw-rich text{font-size:10.5px;font-weight:700;fill:var(--bad)}
-.gw-rich.hit line{stroke-width:3.5;stroke-dasharray:none}
+.gw-b1{fill:var(--ok)}.gw-b2{fill:#000;fill-opacity:.22}.gw-stack{stroke:var(--line);stroke-width:1.5}
+.gw-ground{stroke:var(--line);stroke-width:2.5}.gw-hl{font:800 12px var(--font);fill:var(--ink)}
+.gw-lm{transition:opacity .3s}.gw-lm line{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}.gw-lm text{font:700 10.5px var(--font);fill:var(--muted)}
+.gw-lm.hit text{fill:var(--okInk,var(--ok))}
+.gw-rich line{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}.gw-rich text,.gw-rich.hit text{fill:var(--bad)}.gw-rich.hit line{stroke-width:3;stroke-dasharray:none}
+.gw-note{margin:.3rem 0 0;font-size:.8rem;font-weight:700;color:var(--muted);text-align:center}
 .gw-obj{position:absolute;left:4%;top:8%;font-size:clamp(2.6rem,11vw,4.2rem);line-height:1;pointer-events:none}
 .gw-obj.pop{animation:gwpop .55s cubic-bezier(.3,1.6,.5,1) both}@keyframes gwpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
 .gw-stamp{position:absolute;left:42%;top:72%;white-space:nowrap;transform:translate(-50%,-50%) rotate(-12deg) scale(2.2);opacity:0;border:4px solid var(--bad);color:var(--bad);background:color-mix(in srgb,var(--card,#fff) 85%,transparent);padding:.15em .5em;border-radius:10px;font-weight:800;font-size:clamp(1.3rem,6vw,2rem);letter-spacing:.06em;pointer-events:none}
@@ -607,8 +607,18 @@ html.noanim .ilskip{animation:none}
 #gate-qt:focus{outline:none}
 #il-st{cursor:default}
 /* colour-blind help: "behind" dots are rings, not filled, so they differ from "ahead" by shape too */
-.s3 .cd[data-c=dn],.crleg .cd[data-c=dn]{background:transparent;box-shadow:inset 0 0 0 3px var(--warn)}
-.pft-d .cd[data-c=blow]{background:transparent;box-shadow:inset 0 0 0 2.5px var(--bad)}
+.s3 .cd[data-c=dn],.crleg .cd[data-c=dn]{background:transparent;box-shadow:inset 0 0 0 3px var(--bad)}
+.s3 .cd[data-c=x10],.crleg .cd[data-c=x10]{position:relative;background:var(--ok);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ok)}
+.s3 .cd[data-c=x10]::after,.crleg .cd[data-c=x10]::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--ok);animation:radar 1.6s ease-out infinite;pointer-events:none}
+@keyframes radar{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.cd[data-c=x10]::after{animation:none;opacity:0}}
+/* question 6: every challenge is a ticket; it turns into a cross when it fails and into cash when it pays out */
+.pft-d .cd.cd{width:auto;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none;font-size:14px;line-height:1.1;font-style:normal;opacity:1}
+.pft-d .cd::before{content:'🎟️'}.pft-d .cd[data-c=blow]::before{content:'❌'}.pft-d .cd[data-c=x10]::before{content:'💵'}
+.pft-d .cd.cd[data-c=blow]{opacity:.45;transform:scale(.8)}
+.pft-d.big .cd.cd{width:auto;font-size:26px}
+.pfleg{margin:-.25rem 0 .6rem;text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
 /* phones: keep each part close to one screen */
 @media(max-width:520px){
   #gate:has(#il-st) #gate-qt{font-size:1.2rem;line-height:1.25}
@@ -646,7 +656,12 @@ html.noanim .ilskip{animation:none}
 @keyframes fcnx{50%{box-shadow:0 0 0 5px var(--p2)}}
 .fc2.nudge .fcn.fcn.nx{animation:fcnudge .45s ease}
 @keyframes fcnudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.fc2 .fcn.fcn.nx:hover{opacity:1}
+.fc2 .fcn.fcn.nx:hover{opacity:1;transform:translateY(-2px)}
+.fc2 .fcn.fcn.nx::after{content:'👆';position:absolute;right:-4px;bottom:-16px;font-size:24px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 0 #fff);animation:fctap 1.1s ease-in-out infinite}
+.fc2 .fcn.fcn.nx~.fcn.nx::after{animation-delay:.55s}
+@keyframes fctap{0%,100%{transform:translateY(0) scale(1)}50%{transform:translate(-3px,-6px) scale(1.1)}}
+html.noanim .fc2 .fcn.fcn.nx::after{animation:none}
+@media (prefers-reduced-motion:reduce){.fc2 .fcn.fcn.nx::after{animation:none}}
 .fcp path.nx.nx{opacity:1;stroke:var(--p1);stroke-dasharray:6 5}
 .fclab.nx.nx{opacity:1;pointer-events:auto;cursor:pointer}
 .fclab.nx rect{fill:var(--p1);stroke:transparent;stroke-width:18}
@@ -2778,10 +2793,10 @@ il_m_a:"เทรดเดอร์ A",il_m_b:"เทรดเดอร์ B",il
 il_f_next:"👆 แตะกล่องเส้นประเพื่อไปตามลูกศร",il_f_pick:"👆 แตะคำตอบของคุณบนแผนภาพ",il_f_again:"ลองเส้นทางอื่น",il_f_all:"ดูแผนภาพทั้งหมด",
 il_f_hint:"เลือกคำตอบในแต่ละคำถามเพื่อวาดลูกศรต่อไป แตะกล่องที่ผ่านมาแล้วเพื่อย้อนกลับไปจุดนั้น"
 });
-Object.assign(I18N.en,{"il_v4_red": "Below $1,000 = losing money","il_v4_sa": "Big swings, up and down","il_v4_sb": "Small gains, every month","il_v4_go": "📅 Month by month…","il_tap": "👆 Tap to continue · left edge = back","il_click": "Click (or →) to continue · left edge (or ←) = back","il_tap_fc": "👆 Tap your answer on the chart","il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day.", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
-Object.assign(I18N.th,{"il_v4_red": "ต่ำกว่า $1,000 = ขาดทุน","il_v4_sa": "แกว่งแรง ขึ้นลงสลับกัน","il_v4_sb": "กำไรน้อยๆ ทุกเดือน","il_v4_go": "📅 ทีละเดือน…","il_tap": "👆 แตะเพื่อไปต่อ · ขอบซ้าย = ย้อนกลับ","il_click": "คลิก (หรือ →) เพื่อไปต่อ · ขอบซ้าย (หรือ ←) = ย้อนกลับ","il_tap_fc": "👆 แตะคำตอบของคุณบนแผนภาพ","il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
-Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot?", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different.", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow?", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts"});
-Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม?", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร?", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A คือ “การพนัน” 🎰 B คือ “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
+Object.assign(I18N.en,{"il_v4_red": "Below $1,000 = losing money","il_v4_sa": "Big swings, up and down","il_v4_sb": "Small gains, every month","il_v4_go": "📅 Month by month…","il_v4_m3": "Month 3: A {a} 🚀 B {b}. A still looks like the star.","il_v4_m6": "Month 6: A {a} 📉 B {b}. One bad month wiped out A’s gains.","il_v4_m9": "Month 9: A {a} 🎢 B {b}. A bounces back. B just keeps climbing.","il_tap": "👆 Tap to continue · left edge = back","il_click": "Click (or →) to continue · left edge (or ←) = back","il_tap_fc": "👆 Tap your answer on the chart","il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day.", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_stack": "Stack of $100 bills: how tall is your money?", "il_v2_lm1": "Phone", "il_v2_lm2": "You", "il_v2_lm3": "Eiffel Tower", "il_v2_lm4": "Plane flies here", "il_v2_lm5": "Earth, end to end", "il_why": "Why?"});
+Object.assign(I18N.th,{"il_v4_red": "ต่ำกว่า $1,000 = ขาดทุน","il_v4_sa": "แกว่งแรง ขึ้นลงสลับกัน","il_v4_sb": "กำไรน้อยๆ ทุกเดือน","il_v4_go": "📅 ทีละเดือน…","il_v4_m3": "เดือนที่ 3: A {a} 🚀 B {b} A ยังดูเป็นดาวเด่น","il_v4_m6": "เดือนที่ 6: A {a} 📉 B {b} เดือนแย่เดือนเดียว กำไรของ A หายหมด","il_v4_m9": "เดือนที่ 9: A {a} 🎢 B {b} A เด้งกลับมา ส่วน B ยังไต่ขึ้นเรื่อยๆ","il_tap": "👆 แตะเพื่อไปต่อ · ขอบซ้าย = ย้อนกลับ","il_click": "คลิก (หรือ →) เพื่อไปต่อ · ขอบซ้าย (หรือ ←) = ย้อนกลับ","il_tap_fc": "👆 แตะคำตอบของคุณบนแผนภาพ","il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_stack": "ธนบัตร $100 วางซ้อนกัน เงินของคุณสูงแค่ไหน?", "il_v2_lm1": "มือถือ", "il_v2_lm2": "คุณ", "il_v2_lm3": "หอไอเฟล", "il_v2_lm4": "ระดับเครื่องบินบิน", "il_v2_lm5": "ความกว้างของโลก", "il_why": "ทำไม?"});
+Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot?", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different.", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow?", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts", "il_v6_leg": "🎟️ = 1 challenge · ❌ = failed · 💵 = paid out"});
+Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม?", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร?", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A คือ “การพนัน” 🎰 B คือ “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี", "il_v6_leg": "🎟️ = 1 ชาเลนจ์ · ❌ = ตกรอบ · 💵 = ได้เงินถอน"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
 Object.assign(I18N.th,{dtab_risk:"คำนวณความเสี่ยง",dtab_lab:"สนามทดลองทองคำ",lab_loading:"กำลังโหลดสนามทดลองทองคำ…",lab_load_err:"โหลดสนามทดลองทองคำไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บอีกครั้ง",desk_loading:"กำลังโหลดโหมดผู้เชี่ยวชาญ…",desk_load_err:"โหลดโหมดผู้เชี่ยวชาญไม่สำเร็จ ตรวจการเชื่อมต่อแล้วกดผู้เชี่ยวชาญอีกครั้ง ถ้าเปิด index.html จากเครื่อง ให้วาง expert.js ไว้ในโฟลเดอร์เดียวกัน"});
 function t(k,v){
@@ -3415,47 +3430,55 @@ const L1={n:4,focus:(st,b)=>b===0?null:{el:b===3?st.querySelector('.bx[data-b="3
     if(anim&&b===1)for(let i=0;i<10;i++)later(250+i*70,()=>{A[i].className='f';});
     const el=$('il1-amt');if(anim&&b===0)tween(700,p=>{el.textContent=fmt$(1000*ease(p));});else el.textContent=fmt$(1000);}};
 
-/* ===== 2. 10% a day, compounded: a growth line that keeps zooming out, and what the money could buy =====
-   Beats 1-4: the chart top follows the balance, so earlier days flatten toward zero (the "zoom out").
-   Beat 5: the chart stops at about $0.8 trillion; the line passes the richest-person line and leaves the box. */
-const CST=[[0,'💵'],[5,'📱'],[22,'🛵'],[66,'🏠'],[132,'✈️'],[250,'🌍']],GCAP=8e11,GRICH=5e11;
-const gv=d=>1000*Math.pow(1.1,d);
-const GX=d=>14+d/250*292,GY=(v,top)=>148-Math.min(v/top,1.4)*132;
-const gTop=d=>Math.max(1250,Math.min(gv(d)*1.25,GCAP));
+/* ===== 2. 10% a day, compounded: the money as a stack of $100 bills that keeps getting taller =====
+   A $100 bill is about 0.109 mm thick. The view zooms out in steps whenever the stack nears the top, so you see it
+   climb past a phone, a person, a tower, a plane, the richest person's fortune and, finally, the width of the Earth. */
+const CST=[[0,'💵'],[5,'📱'],[22,'🛵'],[66,'🏠'],[132,'✈️'],[250,'🌍']],GRICH=5e11,BILL=0.000109;
+const gv=d=>1000*Math.pow(1.1,d),gH=d=>gv(d)/100*BILL;
+const GLM=[[0.15,'📱','il_v2_lm1'],[1.7,'🧍','il_v2_lm2'],[330,'🗼','il_v2_lm3'],[10000,'✈️','il_v2_lm4'],[GRICH/100*BILL,'🏆','il_v2_rich'],[12742000,'🌍','il_v2_lm5']];
+const GVS=[0.012,0.2,2.2,420,13000,7e5,1.6e7,3.2e7],GB=186,GPX=168;
+const gStop=H=>GVS.find(s=>H<=s*0.86)||GVS[GVS.length-1];
+const fmtH=m=>m<0.01?(m*1000).toFixed(1)+' mm':m<1?Math.round(m*100)+' cm':m<1000?Math.round(m)+' m':Math.round(m/1000).toLocaleString('en-US')+' km';
+let gTopV=GVS[0],gCurH=0,gLoop=0;
+function gRender(){const H=gCurH,k=GPX/gTopV,h=Math.max(2,H*k),y=GB-h,s=$('g-stack');if(!s)return;
+  s.setAttribute('y',y.toFixed(1));s.setAttribute('height',h.toFixed(1));
+  const hl=$('g-hl');hl.setAttribute('y',(y-6).toFixed(1));hl.textContent=fmtH(H);
+  document.querySelectorAll('#g-box [data-lm]').forEach(g=>{const m=GLM[+g.dataset.lm][0],ly=GB-m*k,vis=m*k>9&&ly>8;
+    g.setAttribute('transform',`translate(0 ${ly.toFixed(1)})`);g.style.opacity=vis?1:0;g.classList.toggle('hit',H>=m);});}
+function gZoom(snap){
+  if(snap||calm()){if(gLoop){cancelAnimationFrame(gLoop);gLoop=0;}gTopV=gStop(gCurH);gRender();return;}
+  if(gLoop)return;
+  const run=()=>{const a=Math.log(gTopV),b=Math.log(gStop(gCurH)),n=a+(b-a)*0.16,done=Math.abs(b-n)<0.01;
+    gTopV=Math.exp(done?b:n);gRender();gLoop=done||!$('g-stack')?0:requestAnimationFrame(run);};
+  gLoop=requestAnimationFrame(run);}
 const L2={n:6,focus:(st,b)=>({el:$('g-box'),at:0}),
   title:()=>t('gq2'),
   html:()=>`<div class="gw">
     <div class="gw-top"><span class="gw-day">${esc(t('il_v2_day'))} <b id="g-day">0</b><small>/250</small></span><b class="gw-amt" id="g-amt">$1,000</b></div>
-    <div class="gw-box" id="g-box"><svg viewBox="0 0 320 160" aria-hidden="true"><defs><clipPath id="g-clip"><rect x="0" y="0" width="320" height="160"/></clipPath>
-      <linearGradient id="g-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ok)" stop-opacity=".45"/><stop offset="1" stop-color="var(--ok)" stop-opacity="0"/></linearGradient></defs>
-      <g class="gw-grid">${[0,1,2,3].map(i=>`<line x1="14" x2="306" y1="${16+i*44}" y2="${16+i*44}"/>`).join('')}</g>
-      <g class="gw-rich" id="g-rich"><line x1="14" x2="306" y1="0" y2="0"/><text x="302" y="14" text-anchor="end">🏆 ${esc(t('il_v2_rich'))}</text></g>
-      <g clip-path="url(#g-clip)"><path id="g-area" fill="url(#g-fill)"/><path id="g-line" class="gw-line"/><circle id="g-dot" class="gw-dot" r="6"/></g>
-      <text class="gw-tl" x="306" y="12" text-anchor="end" id="g-topl"></text></svg>
+    <div class="gw-box" id="g-box"><svg viewBox="0 0 320 200" aria-hidden="true"><defs>
+      <pattern id="g-bills" width="8" height="3.2" patternUnits="userSpaceOnUse"><rect width="8" height="3.2" class="gw-b1"/><rect y="2.4" width="8" height=".8" class="gw-b2"/></pattern></defs>
+      ${GLM.map(([m,e,k],j)=>`<g data-lm="${j}" class="gw-lm${k==='il_v2_rich'?' gw-rich':''}" style="opacity:0"><line x1="96" x2="312" y1="0" y2="0"/><text x="312" y="-4" text-anchor="end">${e} ${esc(t(k))}</text></g>`).join('')}
+      <line class="gw-ground" x1="8" x2="312" y1="${GB}" y2="${GB}"/>
+      <rect id="g-stack" class="gw-stack" x="104" width="64" y="${GB-2}" height="2" rx="2" fill="url(#g-bills)"/>
+      <text id="g-hl" class="gw-hl" x="136" text-anchor="middle"></text></svg>
       <div class="gw-obj" id="g-obj"><span id="g-emo">💵</span></div>
       <div class="gw-stamp" id="g-stamp">${esc(t('il_v2_no'))}</div></div>
+    <p class="gw-note">💵 ${esc(t('il_v2_stack'))}</p>
     <div class="gw-shelf" aria-hidden="true">${CST.map(([d,e],j)=>`<span class="bx" data-b="${j}"><i>${e}</i><small>${esc(big$(gv(d)))}</small></span>`).join('')}</div>
     <details class="ilwhy"><summary>${esc(t('il_why'))}</summary><p>${esc(t('il_c_tip'))}</p><p>${esc(t('il_s2_k'))}</p></details></div>`,
   cap:b=>t('il_v2_'+b,{v:big$(gv(CST[b][0]))}),
   apply(st,b,anim){reveal(st,anim&&b>0?b-1:b);
-    const box=$('g-box'),stamp=$('g-stamp'),rich=$('g-rich'),emo=$('g-emo');
-    box.classList.remove('shake');stamp.classList.toggle('on',false);rich.classList.toggle('on',b===5);
-    const draw=d=>{const top=b===5?GCAP:gTop(d),n=Math.ceil(d);let p='';
-      for(let k=0;k<=n;k++){const x=Math.min(k,d);p+=(k?'L':'M')+GX(x).toFixed(1)+' '+GY(gv(x),top).toFixed(1);}
-      const ex=GX(d),ey=GY(gv(d),top);
-      $('g-line').setAttribute('d',p);$('g-area').setAttribute('d',p+`L${ex.toFixed(1)} 148L${GX(0)} 148Z`);
-      const dot=$('g-dot');dot.setAttribute('cx',ex);dot.setAttribute('cy',Math.max(ey,-20));
-      $('g-day').textContent=Math.round(d);$('g-amt').textContent=big$(gv(d));
-      $('g-topl').textContent=t('il_v2_top',{v:big$(top)});
-      if(b===5){const ry=GY(GRICH,GCAP);rich.setAttribute('transform',`translate(0 ${ry})`);rich.classList.toggle('hit',gv(d)>=GRICH);}};
+    const box=$('g-box'),stamp=$('g-stamp'),emo=$('g-emo');
+    box.classList.remove('shake');stamp.classList.toggle('on',false);
+    const draw=(d,snap)=>{gCurH=gH(d);$('g-day').textContent=Math.round(d);$('g-amt').textContent=big$(gv(d));gRender();gZoom(snap);};
     const d1=CST[b][0],d0=anim&&b>0?CST[b-1][0]:d1;
     emo.parentNode.classList.remove('pop');
     const land=()=>{reveal(st,b);const c=$('il-cap');if(c&&c.textContent!==L2.cap(b)){c.textContent=L2.cap(b);c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}emo.textContent=CST[b][1];void emo.offsetWidth;emo.parentNode.classList.add('pop');
       if(b===5){stamp.classList.add('on');if(!calm()){void box.offsetWidth;box.classList.add('shake');}}};
-    if(d0===d1){draw(d1);land();return;}
-    emo.textContent=CST[b-1][1];
+    if(d0===d1){if(gLoop){cancelAnimationFrame(gLoop);gLoop=0;}draw(d1,true);land();return;}
+    gCurH=gH(d0);gTopV=gStop(gCurH);draw(d0,true);emo.textContent=CST[b-1][1];
     later(0,()=>{const c=$('il-cap');if(c)c.textContent=t('il_v2_go');});
-    tween([0,900,1100,1300,1400,2200][b],p=>draw(d0+(d1-d0)*p),land);}};
+    tween([0,900,1100,1500,1700,3000][b],p=>draw(d0+(d1-d0)*p),land);}};
 
 /* ===== 3. same strategy, 20% vs 1% risk: who is still in the game? =====
    100 pairs of traders; both traders in a pair get the same wins and losses. 45% winners paying 1.5R.
@@ -3511,12 +3534,15 @@ const balAt=(M,m)=>{const k=Math.floor(m+1e-9),f=m-k,a=1+cum(M,k);return f>1e-6&
 function lnPath(M,m){let d='';for(let k=0;k<=Math.floor(m+1e-9);k++)d+=(k?'L':'M')+LX(k).toFixed(1)+' '+LY(1+cum(M,k)).toFixed(1);
   if(m%1>1e-6)d+='L'+LX(m).toFixed(1)+' '+LY(balAt(M,m)).toFixed(1);return d;}
 function lnDraw(m){
-  [['a',MA,-7],['b',MB,17]].forEach(([k,M,dy])=>{const v=balAt(M,m),x=LX(m),y=LY(v);
+  const va=balAt(MA,m),vb=balAt(MB,m);
+  /* the rider of the higher line sits above it, the lower one below, so they never overlap */
+  [['a',MA,va>=vb?-7:19],['b',MB,vb>va?-7:19]].forEach(([k,M,dy])=>{const v=balAt(M,m),x=LX(m),y=LY(v);
     $('ln-'+k).setAttribute('d',lnPath(M,m));const r=$('lr-'+k);r.setAttribute('x',x.toFixed(1));r.setAttribute('y',(y+dy).toFixed(1));
     const e=$('lv-'+k);e.textContent=fmt$(1000*v)+' ('+sp(v-1)+')';e.dataset.s=v>=1?'up':'dn';});
   $('lr-c').setAttribute('x',LX(m).toFixed(1));$('lr-c').setAttribute('y',(LY(balAt(MB,m))-4).toFixed(1));
   $('ln-box').classList.toggle('end',m>=12);$('rc-m').textContent=Math.floor(m+1e-6);}
-const L4={n:4,focus:(st,b)=>({el:st.querySelector(b===2?'.lnst':'.lnbox'),at:0}),
+const LM4=[1,3,6,9,12,12,12];
+const L4={n:7,focus:(st,b)=>({el:st.querySelector(b===5?'.lnst':'.lnbox'),at:0}),
   title:()=>t('gq4'),
   html:()=>{const y1=LY(1),grid=[1.5,1].map(v=>`<line x1="40" x2="302" y1="${LY(v)}" y2="${LY(v)}"${v===1?' class="ln-start"':''}/><text x="35" y="${LY(v)+3}" text-anchor="end">${v===1?'🏁 ':''}${fmt$(1000*v)}</text>`).join('');
     return`<p class="crtk"><span>${esc(t('il_v4_m'))}</span> <b id="rc-m">0</b> <span>/ 12</span></p>
@@ -3527,23 +3553,24 @@ const L4={n:4,focus:(st,b)=>({el:st.querySelector(b===2?'.lnst':'.lnbox'),at:0})
       <g class="ln-ax">${[0,3,6,9,12].map(m=>`<text x="${LX(m)}" y="168" text-anchor="middle">${m}</text>`).join('')}</g>
       <path id="ln-b" class="ln-l ok"/><path id="ln-a" class="ln-l bad"/>
       <text id="lr-a" class="ln-r" text-anchor="middle">🎢</text><text id="lr-b" class="ln-r" text-anchor="middle">🧗</text><text id="lr-c" class="ln-r ln-crown" text-anchor="middle">👑</text></svg></div>
-    <div class="lnst bx" data-b="2">
+    <div class="lnst bx" data-b="5">
       <div class="lnc bad"><b>🎢 ${esc(t('il_m_a_s'))}</b><span>${esc(t('il_v4_sa'))}</span><strong>🎰 ${esc(t('il_q_gamble'))}</strong></div>
       <div class="lnc ok"><b>🧗 ${esc(t('il_m_b_s'))}</b><span>${esc(t('il_v4_sb'))}</span><strong>🧑‍💼 ${esc(t('il_q_pro'))}</strong></div></div>`+WHY(['il_b4_1x','il_s4_p','gq4_k']);},
-  cap:b=>b===1?t('il_v4_1',{a:sp(cum(MA,12)),b:sp(cum(MB,12))}):t(['il_v4_0','','il_v4_2','gq4_k'][b]),
+  cap:b=>b===0?t('il_v4_0'):b<=4?t(b===4?'il_v4_1':'il_v4_m'+LM4[b],{a:sp(cum(MA,LM4[b])),b:sp(cum(MB,LM4[b]))}):t(b===5?'il_v4_2':'gq4_k'),
   apply(st,b,anim){reveal(st,b);
-    const m1=b===0?1:12,m0=anim?(b===0?0:b===1?1:12):m1;
+    const m1=LM4[b],m0=anim?(b===0?0:LM4[b-1]):m1;
     if(m0===m1){lnDraw(m1);return;}
     lnDraw(m0);
-    if(b===1)later(0,()=>{const c=$('il-cap');if(c)c.textContent=t('il_v4_go');});
-    tween(b===0?800:2600,p=>lnDraw(m0+(m1-m0)*(b===0?ease(p):p)),()=>{const c=$('il-cap'),txt=L4.cap(b);if(c&&c.textContent!==txt){c.textContent=txt;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}});}};
+    if(b>0)later(0,()=>{const c=$('il-cap');if(c)c.textContent=t('il_v4_go');});
+    tween(b===0?800:1300,p=>lnDraw(m0+(m1-m0)*(b===0?ease(p):p)),()=>{const c=$('il-cap'),txt=L4.cap(b);if(c&&c.textContent!==txt){c.textContent=txt;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}});}};
 
 /* ===== 5. the flowchart, revealed one arrow at a time by the answers you pick ===== */
 const FN=[['start','start','1/1/2/5'],['qp','fq','2/1/3/5'],['q1','fq','3/1/4/4'],['pask','','3/4/4/5'],['ask','','4/1/5/3'],['pct','ghost','4/3/5/4'],['pcount','','4/4/5/5'],['conv','','5/1/6/3'],['e_prop','end bad','5/4/6/5'],['q2','fq','6/1/7/5'],
   ['how','','7/1/8/3'],['q4','fq','7/3/8/5'],['q3','fq','8/1/9/3'],['e_real','end ok','8/3/9/4'],['e_wait','end meh','8/4/9/5'],['e_luck','end bad','9/1/10/2'],['e_rare','end warn','9/2/10/3']];
 const FE=[['start','qp'],['qp','pask','l_yes'],['pask','pcount'],['pcount','e_prop'],['qp','q1','l_no'],['q1','ask','l_money'],['q1','pct','l_pct'],['ask','conv'],['conv','q2'],['pct','q2'],['q2','how','l_yes'],['q2','q4','l_no'],['how','q3'],
   ['q3','e_luck','l_no'],['q3','e_rare','l_yes'],['q4','e_real','l_yes'],['q4','e_wait','l_no']];
-let fPath=null,fAll=false,fK=1;
+let fPath=null,fAll=false,fK=1,fRO=null,fSz='';
+const fSig=b=>b.offsetWidth+'x'+b.offsetHeight+':'+b.parentElement.clientWidth+':'+[...b.querySelectorAll('.fcn')].map(n=>n.offsetLeft+','+n.offsetTop+','+n.offsetWidth+','+n.offsetHeight).join(';');
 const FI={start:'🤑',qp:'🏆',pask:'🙋',pcount:'🧮',e_prop:'🎲',q1:'❓',ask:'🙋',pct:'📊',conv:'🧮',q2:'📈',how:'🙋',q4:'📅',q3:'📅',e_real:'✅',e_wait:'⏳',e_luck:'🎰',e_rare:'🦄'};
 const fOuts=n=>FE.map((e,j)=>[e,j]).filter(x=>x[0][0]===n);
 const fLast=()=>fPath[fPath.length-1];
@@ -3566,6 +3593,7 @@ function drawFlow(){
     paths+=Math.abs(sx-tx)<1?`<path data-e="${j}" d="M${sx} ${sy}V${ty}" marker-end="url(#fcar)"/>`:`<path data-e="${j}" d="M${sx} ${sy}V${mid}H${tx}V${ty}" marker-end="url(#fcar)"/>`;
     if(lab){const ly=(mid+ty)/2,txt=t('il_f_'+lab),w=txt.length*6.6+16;labels+=`<g class="fclab" data-e="${j}"><rect x="${tx-w/2}" y="${ly-10}" width="${w}" height="20" rx="10"/><text x="${tx}" y="${ly+4}" text-anchor="middle">${esc(txt)}</text></g>`;}});
   svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  fSz=fSig(box);
   svg.innerHTML=`<defs><marker id="fcar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fcah"/></marker></defs><g class="fcp">${paths}</g>${labels}`;
   fPaint(-1);}
 /* nw: the edge just taken, drawn in as a growing line */
@@ -3612,7 +3640,7 @@ function prPick(){for(let n=0;n<50;n++,prSeed++){const r=propSim(prSeed,100),k=r
 const prCount=()=>{const c={paid:0,funded:0,fail2:0,fail:0};prR.forEach(x=>c[x]++);return c;};
 /* tier k holds the accounts that reached step k; in it, the ones that stop there change colour at beat k+1 */
 const PT=[x=>true,x=>x!=='fail',x=>x==='funded'||x==='paid',x=>x==='paid'];
-const PEND=[x=>x==='fail'?'blow':'',x=>x==='fail2'?'blow':'',x=>x==='paid'?'x10':'',x=>'x10'];
+const PEND=[x=>x==='fail'?'blow':'',x=>x==='fail2'?'blow':'',x=>x==='paid'?'x10':'blow',x=>'x10'];
 function pfPaint(st,b){st.querySelectorAll('[data-pt]').forEach(d=>{const k=+d.dataset.pt;[...d.children].forEach(c=>{const x=prR[+c.dataset.i],e=PEND[k](x);c.dataset.c=k===3?'x10':b>k?(e||(k<2?'up':'eq')):'eq';});});}
 const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st.querySelector(`.bx[data-b="${b}"]`),at:b>=1&&b<=3?800:0}),
   title:()=>t('gq6'),
@@ -3623,7 +3651,7 @@ const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st
     const buy=[1,5,10,20,50].map(n=>{const q=1-Math.pow(1-p,n);
       return tip('il_pf_buy_tip',`<span class="ilcl">${esc(t('il_pf_buy',{n}))}</span><span class="ilcb"><i data-w="${Math.max(2,q*100)}" style="width:2%"></i></span><b>${pctS(q)}</b>`,'ilcrow');}).join('');
     const cards=Array.from({length:Math.min(c.paid,8)},()=>`<div class="pfc">✅ <b>${esc(t('il_v6_cert'))}</b></div>`).join('')||`<div class="pfc none">😶</div>`;
-    return`<div class="pfun">${[0,1,2,3].map(tier).join('')}</div>
+    return`<div class="pfun">${[0,1,2,3].map(tier).join('')}</div><p class="pfleg" aria-hidden="true">${esc(t('il_v6_leg'))}</p>
     <div class="bx pfpost" data-b="4"><div class="pfph"><div class="pfph-h">📱 ${esc(t('il_pf_post'))}</div>${cards}</div>
       <div class="pfhid"><b>🙈 ${esc(t('il_v6_hid',{n:100-c.paid}))}</b><div class="crdots" aria-hidden="true">${'<i class="cd" data-c="hid"></i>'.repeat(100-c.paid)}</div></div></div>
     <div class="bx" data-b="5"><p class="crct">${esc(t('il_pf_buy_t'))}</p><div class="ilcomp">${buy}</div>
@@ -3697,7 +3725,9 @@ function renderInto(el,i,gk,anim){
   if(cur.i!==i)enter(i,false);
   el.innerHTML=lessonHtml(i);const d=el.querySelector('details.ilcalc');if(d&&open)d.open=true;calcOut();
   const L=LS[i];
-  if(L.flow){requestAnimationFrame(drawFlow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawFlow);}
+  if(L.flow){requestAnimationFrame(drawFlow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawFlow);
+    /* the arrows are drawn from where the boxes sit, so redraw them whenever the chart changes size (scrollbar, zoom, text re-wrap) */
+    if('ResizeObserver' in window){if(fRO)fRO.disconnect();const fb=$('fc2');fRO=new ResizeObserver(()=>{const b=$('fc2');if(!b||!b.isConnected){fRO.disconnect();return;}if(fSig(b)!==fSz)requestAnimationFrame(drawFlow);});fRO.observe(fb);fRO.observe(fb.parentElement);fb.querySelectorAll('.fcn').forEach(n=>fRO.observe(n));}}
   else L.apply($('il-st'),cur.b,!!anim&&cur.b===0);
   updUI();}
 /* for the gate's tap-to-continue: how far through this lesson, finish a running animation, hint at the chart */
