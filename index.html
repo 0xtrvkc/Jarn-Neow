@@ -629,6 +629,28 @@ html.noanim .ilskip{animation:none}
 #gate .gate-box>p:has(>#gate-skip){order:1;margin:0 0 .6rem!important}
 .gate-box>p:has(>#gate-skip[hidden]){display:none}
 .gate-box>#gate-s0,.gate-box>#gate-sq,.gate-box>#gate-intro{margin-bottom:1rem}
+/* ----- story-style lessons: tap anywhere to go on; Back / Next stay only for keyboards and screen readers ----- */
+.gprog i.now{background:linear-gradient(var(--accent),var(--accent)) no-repeat var(--grid);background-size:var(--f,100%) 100%}
+.gate.stories .gprog i{height:7px}
+#gate.stories .gate-box>.gnav.gnav{justify-content:center;align-items:center;padding-top:.65rem;min-height:3.6rem}
+.gate.stories .gnav .btn{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
+.gate.stories .gnav .btn:focus-visible{position:static;width:auto;height:auto;min-width:7.5rem;clip-path:none;padding:revert;border:revert}
+.gate.stories .gnav::after{content:attr(data-hint);font-size:.85rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.35}
+.gate.stories .gnav.pulse::after{color:var(--accent);animation:hintp 1.5s ease-in-out infinite}
+@keyframes hintp{50%{opacity:.45}}
+.gate.stories .gnav:has(.btn:focus-visible)::after{display:none}
+.gate.stories #gate-sq{-webkit-user-select:none;user-select:none}
+.gate.stories #gate-sq input,.gate.stories #gate-sq details p{-webkit-user-select:text;user-select:text}
+/* flowchart: the boxes you can go to next are dashed ghosts; tap one (or its answer pill) */
+.fc2 .fcn.fcn.nx{opacity:.85;visibility:visible;border-style:dashed;border-color:var(--p1);cursor:pointer;animation:fcnx 1.6s ease-in-out infinite}
+@keyframes fcnx{50%{box-shadow:0 0 0 5px var(--p2)}}
+.fc2.nudge .fcn.fcn.nx{animation:fcnudge .45s ease}
+@keyframes fcnudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fc2 .fcn.fcn.nx:hover{opacity:1}
+.fcp path.nx.nx{opacity:1;stroke:var(--p1);stroke-dasharray:6 5}
+.fclab.nx.nx{opacity:1;pointer-events:auto;cursor:pointer}
+.fclab.nx rect{fill:var(--p1);stroke:transparent;stroke-width:18}
+html.noanim .fc2 .fcn.fcn.nx,html.noanim .gate.stories .gnav.pulse::after{animation:none}
 .stage{position:relative;margin:.3rem 0 .2rem}
 .bx{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .bx.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
@@ -677,7 +699,7 @@ html.noanim .stage *,html.noanim .bcap,html.noanim .bdots *{transition:none!impo
 .fc2 .fcn:not(.on){opacity:0;visibility:hidden}
 .fc2.all .fcn:not(.on){opacity:.35;visibility:visible}
 .fc2 .fcn.cur{box-shadow:0 0 0 4px var(--p2)}.fc2 .fcn.done{box-shadow:0 0 0 4px var(--p1)}
-.fc2 .fcn.cur[role=button],.fc2 .fcn.back{cursor:pointer}.fc2 .fcn.back:hover{box-shadow:0 0 0 3px var(--grid)}
+.fc2 .fcn.cur[role=button]{cursor:pointer}
 .fcp path,.fclab{transition:opacity .2s}.fcp path:not(.on),.fclab:not(.on){opacity:0}
 .fc2.all .fcp path:not(.on),.fc2.all .fclab:not(.on){opacity:.25}
 .fccur{display:block;font-size:1.05rem;margin-bottom:.15rem}
@@ -2723,9 +2745,9 @@ gq3_k:"Survive first. Big risk knocks most traders out before their edge can wor
 il_cr_trade:"Trade",il_cr_trades:"trades",il_cr_alive:"Still in the game",
 il_cr2_up:"Ahead",il_cr2_dn:"Behind",il_cr2_x10:"Grew 10× or more",il_cr2_out:"Out: lost 90%",
 il_cr_surv:"Traders still in the game",il_cr_surv_tip:"Each line counts how many of the 100 traders in a group are still trading. A trader is out once the account has lost 90%: from there it would need +900% just to get back.",
-il_b3_0:"Each dot is one trader. The strategy is good: it wins 45% of trades, and each win pays 1.5 times what a loss costs, so it makes money over time. Both groups get exactly the same trades. The only difference is the risk per trade. A trader is out of the game once the account has lost 90%. Press › to start trading.",
+il_b3_0:"Each dot is one trader. The strategy is good: it wins 45% of trades, and each win pays 1.5 times what a loss costs, so it makes money over time. Both groups get exactly the same trades. The only difference is the risk per trade. A trader is out of the game once the account has lost 90%.",
 il_m_a:"Trader A",il_m_b:"Trader B",il_m_a_s:"A",il_m_b_s:"B",il_m_x:"Each bar is one month: up is profit, down is loss.",
-il_f_next:"Press › (or tap the highlighted box) to follow the arrow.",il_f_pick:"Your answer:",il_f_again:"Try another path",il_f_all:"Show the whole chart",
+il_f_next:"👆 Tap the dashed box to follow the arrow.",il_f_pick:"👆 Tap your answer on the chart.",il_f_again:"Try another path",il_f_all:"Show the whole chart",
 il_f_hint:"Pick an answer at each question to draw the next arrow. Tap a box you've passed to go back to it."
 });
 Object.assign(I18N.th,{il_h:"ภาพลวงตา ข้อ {i} จาก {n}",il_bt_hint:"กด › (หรือปุ่ม → บนคีย์บอร์ด) เพื่อดูช่วงถัดไป กด ‹ เพื่อย้อนกลับ",il_bj:"ไปที่ช่วง {i} จาก {n}",
@@ -2736,15 +2758,15 @@ gq3_k:"เอาตัวรอดก่อน ความเสี่ยงส
 il_cr_trade:"ไม้ที่",il_cr_trades:"ไม้",il_cr_alive:"ยังอยู่ในเกม",
 il_cr2_up:"กำไร",il_cr2_dn:"ขาดทุน",il_cr2_x10:"โต 10 เท่าขึ้นไป",il_cr2_out:"ตกรอบ: เสียไป 90%",
 il_cr_surv:"จำนวนเทรดเดอร์ที่ยังอยู่ในเกม",il_cr_surv_tip:"แต่ละเส้นนับว่าเทรดเดอร์ 100 คนในกลุ่มยังเทรดอยู่กี่คน ใครพอร์ตเสียไป 90% ถือว่าตกรอบ เพราะต้องกำไร +900% แค่จะกลับทุน",
-il_b3_0:"แต่ละจุดคือเทรดเดอร์หนึ่งคน กลยุทธ์นี้ดี: ชนะ 45% ของไม้ และไม้ที่ชนะได้ 1.5 เท่าของที่ไม้แพ้เสีย จึงทำกำไรได้ในระยะยาว ทั้งสองกลุ่มได้ไม้เหมือนกันทุกไม้ ต่างกันแค่ความเสี่ยงต่อไม้ ใครพอร์ตเสียไป 90% ถือว่าตกรอบ กด › เพื่อเริ่มเทรด",
+il_b3_0:"แต่ละจุดคือเทรดเดอร์หนึ่งคน กลยุทธ์นี้ดี: ชนะ 45% ของไม้ และไม้ที่ชนะได้ 1.5 เท่าของที่ไม้แพ้เสีย จึงทำกำไรได้ในระยะยาว ทั้งสองกลุ่มได้ไม้เหมือนกันทุกไม้ ต่างกันแค่ความเสี่ยงต่อไม้ ใครพอร์ตเสียไป 90% ถือว่าตกรอบ",
 il_m_a:"เทรดเดอร์ A",il_m_b:"เทรดเดอร์ B",il_m_a_s:"A",il_m_b_s:"B",il_m_x:"แต่ละแท่งคือหนึ่งเดือน แท่งขึ้นคือกำไร แท่งลงคือขาดทุน",
-il_f_next:"กด › (หรือแตะกล่องที่ไฮไลต์) เพื่อไปตามลูกศร",il_f_pick:"คำตอบของคุณ:",il_f_again:"ลองเส้นทางอื่น",il_f_all:"ดูแผนภาพทั้งหมด",
+il_f_next:"👆 แตะกล่องเส้นประเพื่อไปตามลูกศร",il_f_pick:"👆 แตะคำตอบของคุณบนแผนภาพ",il_f_again:"ลองเส้นทางอื่น",il_f_all:"ดูแผนภาพทั้งหมด",
 il_f_hint:"เลือกคำตอบในแต่ละคำถามเพื่อวาดลูกศรต่อไป แตะกล่องที่ผ่านมาแล้วเพื่อย้อนกลับไปจุดนั้น"
 });
-Object.assign(I18N.en,{"il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day. Press ›", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
-Object.assign(I18N.th,{"il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด กด ›", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
-Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot? Press ›", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different. Press ›", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow? Press ›", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙 Press ›", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts"});
-Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม? กด ›", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง กด ›", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร? กด ›", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A อยู่กล่อง “การพนัน” 🎰 B อยู่กล่อง “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙 กด ›", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
+Object.assign(I18N.en,{"il_tap": "👆 Tap to continue · left edge = back","il_click": "Click (or →) to continue · left edge (or ←) = back","il_tap_fc": "👆 Tap your answer on the chart","il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day.", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
+Object.assign(I18N.th,{"il_tap": "👆 แตะเพื่อไปต่อ · ขอบซ้าย = ย้อนกลับ","il_click": "คลิก (หรือ →) เพื่อไปต่อ · ขอบซ้าย (หรือ ←) = ย้อนกลับ","il_tap_fc": "👆 แตะคำตอบของคุณบนแผนภาพ","il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
+Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot?", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different.", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow?", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts"});
+Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม?", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร?", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A อยู่กล่อง “การพนัน” 🎰 B อยู่กล่อง “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
 Object.assign(I18N.th,{dtab_risk:"คำนวณความเสี่ยง",dtab_lab:"สนามทดลองทองคำ",lab_loading:"กำลังโหลดสนามทดลองทองคำ…",lab_load_err:"โหลดสนามทดลองทองคำไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บอีกครั้ง",desk_loading:"กำลังโหลดโหมดผู้เชี่ยวชาญ…",desk_load_err:"โหลดโหมดผู้เชี่ยวชาญไม่สำเร็จ ตรวจการเชื่อมต่อแล้วกดผู้เชี่ยวชาญอีกครั้ง ถ้าเปิด index.html จากเครื่อง ให้วาง expert.js ไว้ในโฟลเดอร์เดียวกัน"});
 function t(k,v){
@@ -3516,7 +3538,7 @@ const fOuts=n=>FE.map((e,j)=>[e,j]).filter(x=>x[0][0]===n);
 const fLast=()=>fPath[fPath.length-1];
 function fEdges(){const s=new Set();for(let j=1;j<fPath.length;j++)FE.forEach((e,x)=>{if(e[0]===fPath[j-1]&&e[1]===fPath[j])s.add(x);});return s;}
 function flow(){
-  return`<div class="fcw"><div class="fc2" id="fc2"><svg class="fcsvg" aria-hidden="true"></svg>${FN.map(([k,cls,area])=>`<div class="fcn ${cls}" data-n="${k}" style="grid-area:${area}"><span class="fci" aria-hidden="true">${FI[k]}</span>${esc(t('il_f_'+k))}</div>`).join('')}<span class="fcwk" id="fc-wk" aria-hidden="true">🚶</span></div></div><p class="small muted fcswipe" hidden>${esc(t('il_f_swipe'))}</p>`;}
+  return`<div class="fcw"><div class="fc2" id="fc2"><svg class="fcsvg" aria-hidden="true"></svg>${FN.map(([k,cls,area])=>`<div class="fcn ${cls}" data-n="${k}" style="grid-area:${area}"><span class="fci" aria-hidden="true">${FI[k]}</span>${esc(t('il_f_'+k))}</div>`).join('')}<span class="fcwk" id="fc-wk" aria-hidden="true">🚶</span></div></div>`;}
 function drawFlow(){
   const box=$('fc2');if(!box||!box.offsetParent)return;const wrap=box.parentElement,FW=520;
   /* phones: lay the chart out at full width, then shrink it to fit (no sideways scrolling) */
@@ -3537,23 +3559,27 @@ function drawFlow(){
   fPaint(-1);}
 /* nw: the edge just taken, drawn in as a growing line */
 function fPaint(nw){
-  const box=$('fc2');if(!box)return;const on=new Set(fPath),eon=fEdges(),cur=fLast(),end=!fOuts(cur).length;box.classList.toggle('all',fAll);
+  const box=$('fc2');if(!box)return;const on=new Set(fPath),eon=fEdges(),cur=fLast(),outs=fOuts(cur),end=!outs.length;box.classList.toggle('all',fAll);
+  /* where you can go from here: those boxes show as dashed "ghosts", their arrows dashed, and you tap one to go */
+  const nxN=new Set(outs.map(o=>o[0][1])),nxE=new Set(outs.map(o=>o[1]));
   box.querySelectorAll('.fcn').forEach(n=>{const k=n.dataset.n,here=k===cur;n.classList.toggle('on',on.has(k));n.classList.toggle('cur',here&&!end);n.classList.toggle('done',here&&end);
-    n.classList.toggle('back',on.has(k)&&!here);if(on.has(k)&&!here){n.setAttribute('role','button');n.tabIndex=0;}else if(here&&!end&&fOuts(k).length===1){n.setAttribute('role','button');n.tabIndex=0;}else{n.removeAttribute('role');n.removeAttribute('tabindex');}});
-  box.querySelectorAll('[data-e]').forEach(p=>p.classList.toggle('on',eon.has(+p.dataset.e)));
+    n.classList.toggle('back',on.has(k)&&!here);n.classList.toggle('nx',nxN.has(k));if(nxN.has(k)){n.setAttribute('role','button');n.tabIndex=0;}else{n.removeAttribute('role');n.removeAttribute('tabindex');}});
+  box.querySelectorAll('[data-e]').forEach(p=>{p.classList.toggle('on',eon.has(+p.dataset.e));p.classList.toggle('nx',nxE.has(+p.dataset.e));});
   /* the chart only grows as far down as the boxes shown so far */
-  let mb=0;box.querySelectorAll(fAll?'.fcn':'.fcn.on').forEach(n=>{mb=Math.max(mb,n.offsetTop+n.offsetHeight);});
+  let mb=0;box.querySelectorAll(fAll?'.fcn':'.fcn.on,.fcn.nx').forEach(n=>{mb=Math.max(mb,n.offsetTop+n.offsetHeight);});
   if(mb)box.parentElement.style.height=(mb*fK+12)+'px';
   const wk=$('fc-wk'),cn=box.querySelector('[data-n="'+cur+'"]');if(wk&&cn){wk.classList.toggle('end',end);wk.style.left=(cn.offsetLeft+cn.offsetWidth-14)+'px';wk.style.top=(cn.offsetTop-20)+'px';}
   if(nw>=0&&!calm()){const p=box.querySelector('path[data-e="'+nw+'"]');if(p&&p.getTotalLength){const L=p.getTotalLength();p.removeAttribute('marker-end');
     p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .4s ease';p.style.strokeDashoffset='0';
     later(400,()=>{p.setAttribute('marker-end','url(#fcar)');p.style.strokeDasharray='';p.style.strokeDashoffset='';p.style.transition='';});}}}
 function fGo(j){stopAnim();fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).length)seen[5]=1;fPaint(j);updUI();onChange();
-  const c=$('il-cap');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});}
+  /* keep the box you just reached, and the answers after it, in view */
+  const box=$('fc2'),n=box&&box.querySelector('[data-n="'+fLast()+'"]');if(n&&n.scrollIntoView)later(450,()=>n.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'}));}
+function fNudge(){const b=$('fc2');if(!b)return;b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');}
 function fBackTo(i){stopAnim();fPath=fPath.slice(0,i+1);fAll=false;fPaint(-1);updUI();onChange();}
 const L5={flow:true,title:()=>t('il_s5_t'),html:flow,
   cap(){const n=fLast(),outs=fOuts(n);let h=`<b class="fccur">${FI[n]} ${esc(t('il_f_'+n))}</b>`;
-    if(outs.length>1)h+=`<div class="fcch" role="group" aria-label="${esc(t('il_f_pick'))}"><span>${esc(t('il_f_pick'))}</span>${outs.map(([e,j])=>`<button type="button" class="btn" data-fe="${j}">${esc(t('il_f_'+e[2]))}</button>`).join('')}</div>`;
+    if(outs.length>1)h+=`<p class="small muted fcnext">${esc(t('il_f_pick'))}</p>`;
     else if(!outs.length)h+=`<div class="fcch"><button type="button" class="btn alt" data-fr>↺ ${esc(t('il_f_again'))}</button>${fAll?'':`<button type="button" class="btn alt" data-fall>${esc(t('il_f_all'))}</button>`}</div>`;
     else h+=`<p class="small muted fcnext">${esc(t('il_f_next'))}</p>`;
     return h+`<details class="ilwhy"><summary>${esc(t('il_why'))}</summary><p>${esc(t('il_f_'+n+'_tip'))}</p></details>`;}};
@@ -3608,7 +3634,7 @@ function enter(i,atEnd){const L=LS[i];stopAnim();if(L.flow){if(!fPath)fPath=['st
 function lessonHtml(i){
   const L=LS[i],body=L.html(),cap=`<div class="bcap${L.flow?'':' stick'}" id="il-cap" aria-live="polite"></div>`;
   return`<p class="gkick">${esc(t('il_h',{i,n:NQ}))}</p><h2 id="gate-qt">${esc(L.title())}</h2>`+(L.flow?'':cap)+
-    `<div class="stage s${i}" id="il-st">${body}</div>`+(L.flow?cap:`<div class="bdots" id="il-dots"></div>`)+`<p class="small muted ilhint">${esc(t(L.flow?'il_f_hint':'il_bt_hint'))}</p>`;}
+    `<div class="stage s${i}" id="il-st">${body}</div>`+(L.flow?cap:'');}
 function updUI(){
   const L=LS[cur.i];if(!L)return;const c=$('il-cap');
   if(c){c.innerHTML=L.flow?L.cap():esc(L.cap(cur.b));c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}
@@ -3632,15 +3658,14 @@ function show(node){const tp=$('itip');tcur=node;tp.textContent=t(node.dataset.i
 function hide(){tcur=null;$('itip').hidden=true;document.querySelectorAll('.itp.on').forEach(x=>x.classList.remove('on'));}
 let touch=false;
 function act(T){
-  if((busy&&T.closest('#il-st')&&!T.closest('button,a,input,select,summary,details,[data-itip]'))){if(busy)setBeat(cur.b,false);return true;}
   if(T.closest('#il-pshuffle')){prSeed++;restage();const b=$('il-pshuffle');if(b)b.focus();return true;}
   if(T.closest('#il-shuffle')){crSeed++;restage();const b=$('il-shuffle');if(b)b.focus();return true;}
   const bj=T.closest('[data-bj]');if(bj){const b=+bj.dataset.bj;if(b!==cur.b)setBeat(b,b===cur.b+1);const f=$('il-dots')&&$('il-dots').children[b];if(f)f.focus();return true;}
   const fe=T.closest('[data-fe]');if(fe){fGo(+fe.dataset.fe);const f=$('il-cap')&&$('il-cap').querySelector('button');if(f)f.focus({preventScroll:true});return true;}
   if(T.closest('[data-fr]')){fBackTo(0);const s=$('fc2');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});return true;}
   if(T.closest('[data-fall]')){fAll=true;fPaint(-1);updUI();return true;}
-  const fn=T.closest('#fc2 .fcn.on');if(fn){const k=fn.dataset.n,i=fPath.indexOf(k);
-    if(i<fPath.length-1){fBackTo(i);return true;}const o=fOuts(k);if(o.length===1){fGo(o[0][1]);return true;}}
+  const nx=T.closest('#fc2 .fcn.nx');if(nx){const o=fOuts(fLast()).find(x=>x[0][1]===nx.dataset.n);if(o){fGo(o[1]);return true;}}
+  const lb=T.closest('#fc2 .fclab.nx');if(lb){fGo(+lb.dataset.e);return true;}
   return false;}
 function bind(el){
   el.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';},true);
@@ -3664,7 +3689,11 @@ function renderInto(el,i,gk,anim){
   if(L.flow){requestAnimationFrame(drawFlow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawFlow);}
   else L.apply($('il-st'),cur.b,!!anim&&cur.b===0);
   updUI();}
-return{init,renderInto,enter,step,canNext,NQ,reset:()=>{for(const k in seen)delete seen[k];fPath=null;fAll=false;cur={i:0,b:0};stopAnim();},hide};
+/* for the gate's tap-to-continue: how far through this lesson, finish a running animation, hint at the chart */
+function part(){const L=LS[cur.i];if(!L)return 0;if(L.flow)return fPath&&!fOuts(fLast()).length?1:Math.min(.85,(fPath?fPath.length:1)/7);return(cur.b+1)/L.n;}
+function skip(){if(!busy)return false;setBeat(cur.b,false);return true;}
+const isFlow=()=>!!(LS[cur.i]&&LS[cur.i].flow);
+return{init,renderInto,enter,step,canNext,NQ,part,skip,isFlow,nudge:fNudge,reset:()=>{for(const k in seen)delete seen[k];fPath=null;fAll=false;cur={i:0,b:0};stopAnim();},hide};
 })();
 
 /* ---------- App glue ---------- */
@@ -3727,7 +3756,8 @@ function gateRender(){
     msg.innerHTML=`<b>${esc(t('gate_'+k+'_t'))}</b> ${esc(t('gate_'+k+'_p'))}`+(k==='ok'?'':`<ul>${[1,2,3].map(i=>`<li>${esc(t('gate_'+k+'_'+i))}</li>`).join('')}</ul>`);
   }else{msg.hidden=true;msg.innerHTML='';}
   stepRender();renderIntro();flagRender();}
-let gstep=0;const GN=ILL.NQ+2;
+let gstep=0,tapped=false;const GN=ILL.NQ+2;
+try{tapped=localStorage.getItem('jn_tapped')==='1';}catch(e){}
 function stepRender(anim){
   const k=gateKey(),q=gstep>0;$('gate-s0').hidden=q;$('gate-sq').hidden=!q;
   if(q)ILL.renderInto($('gate-sq'),gstep,k,anim);
@@ -3738,7 +3768,14 @@ function stepRender(anim){
 function navRender(){
   const k=gateKey(),les=gstep>0&&gstep<=ILL.NQ;
   $('gate-step').textContent=t('gw_step',{i:gstep+1,n:GN});
-  $('gate-prog').innerHTML=Array.from({length:GN},(_,i)=>`<i class="${i<gstep?'done':i===gstep?'now':''}"></i>`).join('');
+  /* inside a lesson its bar fills part by part, like a story */
+  const fill=les?Math.round(ILL.part()*100):100;
+  $('gate-prog').innerHTML=Array.from({length:GN},(_,i)=>`<i class="${i<gstep?'done':i===gstep?'now':''}"${i===gstep?` style="--f:${fill}%"`:''}></i>`).join('');
+  /* lessons: tap anywhere to go on (the left edge goes back); Back / Next stay for keyboards and screen readers */
+  gate.classList.toggle('stories',les);
+  const nav=gate.querySelector('.gnav'),wait=les&&!ILL.canNext();
+  nav.dataset.hint=les?t(wait?'il_tap_fc':matchMedia('(hover:hover) and (pointer:fine)').matches?'il_click':'il_tap'):'';
+  nav.classList.toggle('pulse',les&&!tapped);
   $('gate-back').hidden=gstep===0;$('gate-back').textContent='‹ '+t('gw_back');
   const last=gstep===GN-1,go=$('gate-go');go.textContent=last?t('gw_start'):t('gw_next')+' ›';
   go.disabled=gstep===0?!k:(les?!ILL.canNext():false);
@@ -4032,9 +4069,26 @@ return{init,open,close,refresh,rerender:()=>{if(!$('ready').hidden)render(false)
 RD.init();
 gate.querySelectorAll('.q').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;answers[q.dataset.q]=b.dataset.a;gateRender();}));
 $('gate-go').addEventListener('click',()=>{if(!gateKey())return;if(gstep>0&&gstep<=ILL.NQ&&ILL.step(1))return;if(gstep<GN-1)goStep(gstep+1);else closeGate();});
+/* story-style taps inside a lesson: a tap finishes a running animation first; otherwise the left 30% goes back, the rest goes on */
+const NOTAP='button,a,input,select,textarea,label,summary,details,[data-itip],[role=button],.gtop,.gnav,.fclab.nx';
+function storyMove(back){
+  if(!tapped){tapped=true;try{localStorage.setItem('jn_tapped','1');}catch(e){}gate.querySelector('.gnav').classList.remove('pulse');}
+  const b=back?$('gate-back'):$('gate-go');
+  if(!b.hidden&&!b.disabled){b.click();return;}
+  if(!back&&ILL.isFlow())ILL.nudge();}
+gate.addEventListener('click',e=>{
+  if(!gate.classList.contains('stories')||e.defaultPrevented)return;
+  const box=gate.querySelector('.gate-box'),T=e.target;if(!box.contains(T)||T.closest(NOTAP))return;
+  if(getSelection&&String(getSelection()).length)return;
+  if(ILL.skip())return;
+  const r=box.getBoundingClientRect();storyMove(e.clientX<r.left+r.width*.3);});
+let sw=null;
+gate.addEventListener('touchstart',e=>{sw=gate.classList.contains('stories')&&e.touches.length===1&&!e.target.closest('#fc2,input,textarea,select')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+gate.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;sw=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<45){ILL.skip();storyMove(dx>0);}},{passive:true});
 $('gate-back').addEventListener('click',()=>{if(gstep>0&&gstep<=ILL.NQ&&ILL.step(-1))return;if(gstep>0)goStep(gstep-1);});
 /* arrow keys step through the lessons too (not while typing in the calculator) */
-gate.addEventListener('keydown',e=>{if(gate.hidden||intro||gstep===0||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea'))return;
+document.addEventListener('keydown',e=>{if(gate.hidden||intro||gstep===0||e.defaultPrevented||!(e.target===document.body||gate.contains(e.target))||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea'))return;
   const b=e.key==='ArrowRight'?$('gate-go'):e.key==='ArrowLeft'?$('gate-back'):null;if(!b||b.hidden||b.disabled)return;e.preventDefault();b.click();});
 $('gate-skip').addEventListener('click',()=>goStep(GN-1));
 $('gate-sq').addEventListener('click',e=>{if(e.target.closest('[data-rdgo]'))closeGate({ready:true});});
