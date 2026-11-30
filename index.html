@@ -671,6 +671,7 @@ html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
   #gate.stories:has(#il-st) #gate-qt{font-size:1.08rem}.gate.stories .gtop .seg button{height:2rem;font-size:.82rem;padding:0 .65rem}
   .gate.stories .bcap{padding:.4rem .65rem;font-size:.92rem}}
 .scoff{display:none!important}
+.fcw.scr{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .fcw.cut{-webkit-mask-image:linear-gradient(transparent,#000 28px);mask-image:linear-gradient(transparent,#000 28px)}
 /* short screens: a slimmer top bar during lessons */
 /* short screens: once you have read the question, it shrinks to two lines */
@@ -757,6 +758,8 @@ html.noanim .stage *,html.noanim .bcap{transition:none!important;animation:none!
 .fc2 .fcn{transition:opacity .35s ease,box-shadow .25s}
 .fc2 .fcn.on{transition-delay:.3s,0s}
 .fc2 .fcn:not(.on){opacity:0;visibility:hidden}
+/* boxes off your path take no room, so the path you chose packs tight and fits on screen */
+.fc2:not(.all) .fcn.fcn:not(.on):not(.nx){position:absolute}
 .fc2.all .fcn:not(.on){opacity:.35;visibility:visible}
 .fc2 .fcn.cur{box-shadow:0 0 0 4px var(--p2)}.fc2 .fcn.done{box-shadow:0 0 0 4px var(--p1)}
 .fc2 .fcn.cur[role=button]{cursor:pointer}
@@ -3613,7 +3616,7 @@ function flow(){
 function drawFlow(){
   const box=$('fc2');if(!box||!box.offsetParent)return;const wrap=box.parentElement,FW=520;
   /* phones: lay the chart out at full width, then shrink it to fit (no sideways scrolling) */
-  box.classList.remove('fit');box.style.transition='none';box.style.transform='';wrap.style.height='';
+  box.classList.remove('fit');box.style.transition='none';box.style.transform='';box.style.marginBottom='';wrap.style.height='';
   const avail=wrap.clientWidth-4,k=avail<620?avail/FW:1;fK=k;
   if(k<1){box.classList.add('fit');box.style.transform='scale('+k+')';wrap.style.height=(box.offsetHeight*k+10)+'px';}
   const hint=wrap.nextElementSibling;if(hint&&hint.classList.contains('fcswipe'))hint.hidden=k===1;
@@ -3645,18 +3648,27 @@ function fPaint(nw){
 function fGo(j){stopAnim();if(!fTapped()){try{localStorage.setItem('jn_fctap','1');}catch(e){}fTap=true;const b=$('fc2');if(b)b.classList.remove('hint');}fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).length)seen[5]=1;updUI();fPaint(j);onChange();}
 function fNudge(){const b=$('fc2');if(!b)return;b.classList.remove('fcshake');void b.offsetWidth;b.classList.add('fcshake');}
 function fBackTo(i){stopAnim();fPath=fPath.slice(0,i+1);fAll=false;updUI();fPaint(-1);onChange();}
-/* the chart sits in a window as tall as the screen allows; it slides so the box you are on and the boxes you can
-   pick stay in view. "Show the whole chart" shrinks the chart until all of it fits. */
+/* the chart sits in a window as tall as the screen allows; it shrinks (or, at the limit, slides) so the boxes you
+   chose and the boxes you can pick stay in view. "Show the whole chart" shrinks the chart until all of it fits. */
 function fView(anim){const box=$('fc2');if(!box)return;const wrap=box.parentElement;
   let mb=0,lo=1e9,hi=0;box.querySelectorAll(fAll?'.fcn':'.fcn.on,.fcn.nx').forEach(n=>{mb=Math.max(mb,n.offsetTop+n.offsetHeight);});
   box.querySelectorAll('.fcn.cur,.fcn.done,.fcn.nx').forEach(n=>{lo=Math.min(lo,n.offsetTop-28);hi=Math.max(hi,n.offsetTop+n.offsetHeight+22);});
   const room=Math.max(150,availH()-(boxNat()-wrap.offsetHeight)-2);
-  let k=fK,off=0;
-  if(fAll)k=Math.min(fK,(room-12)/mb);else if(mb*k+12>room){off=Math.max(0,hi*k-(room-12));if(lo<1e9)off=Math.min(off,Math.max(0,lo*k));}
-  wrap.style.height=Math.min(mb*k+12,room).toFixed(1)+'px';wrap.classList.toggle('cut',off>2);
+  let k=fK,off=0;const kMin=Math.min(fK,.7);
+  if(fAll)k=Math.min(fK,(room-12)/mb);
+  /* the path so far stays in view: shrink the chart to fit every box you chose plus the next ones. When that would get
+     too small to read, the window scrolls instead: it jumps to where you are, and you can scroll up to every box you chose */
+  else if(mb*k+12>room){k=Math.max(kMin,(room-12)/mb);if(mb*k+12>room){off=Math.max(0,hi*k-(room-12));if(lo<1e9)off=Math.min(off,Math.max(0,lo*k));}}
+  const scroll=!fAll&&mb*k+12>room+1;
+  wrap.style.height=Math.min(mb*k+12,room).toFixed(1)+'px';wrap.classList.toggle('scr',scroll);if(scroll)wrap.tabIndex=0;else wrap.removeAttribute('tabindex');
+  /* the layout box keeps its unscaled height; a negative margin makes the scroll area end where the scaled chart does */
+  box.style.marginBottom=(mb*k+10-box.offsetHeight).toFixed(1)+'px';
   const tx=Math.max(0,(wrap.clientWidth-4-box.offsetWidth*k)/2);
   box.style.transformOrigin='0 0';box.style.transition=anim&&!calm()?'transform .45s ease':'none';
-  box.style.transform=k<1||off||tx?`translate(${tx.toFixed(1)}px,${(-off).toFixed(1)}px) scale(${k})`:'';}
+  box.style.transform=k<1||tx?`translate(${tx.toFixed(1)}px,0) scale(${k})`:'';
+  const go=scroll?off:0;if(Math.abs(wrap.scrollTop-go)>1)wrap.scrollTo({top:go,behavior:anim&&!calm()?'smooth':'auto'});
+  if(!wrap.dataset.scr){wrap.dataset.scr=1;wrap.addEventListener('scroll',()=>wrap.classList.toggle('cut',wrap.scrollTop>2),{passive:true});}
+  wrap.classList.toggle('cut',scroll&&go>2);}
 const L5={flow:true,title:()=>t('il_s5_t'),html:flow,
   cap(){const n=fLast(),outs=fOuts(n);let h=`<b class="fccur">${FI[n]} ${esc(t('il_f_'+n))}</b>`;
     if(outs.length>1)h+=`<p class="small muted fcnext">${esc(t('il_f_pick'))}</p>`;
