@@ -1165,6 +1165,81 @@ html[data-mode=play] .frow{margin-bottom:0}
 #d-main>section{scroll-margin-top:4.5rem}
 /* Expert: taller inputs, same colours */
 html[data-mode=desk] input.txt,html[data-mode=desk] select.txt{min-height:40px}
+/* start-up questions: one at a time, each answer opens the next (a chat with the shaman in Beginner) */
+.gqd{margin:.7rem 0}
+.gqd legend{float:left;width:100%;margin-bottom:.5rem}.gqd .yn{clear:both}
+.gqd.pop{animation:gqin .35s cubic-bezier(.22,1,.36,1) both}@keyframes gqin{from{opacity:0;transform:translateY(8px)}}
+html.noanim .gqd.pop{animation:none}
+html[data-mode=play] .gqd{background:var(--soft);border-radius:16px;padding:.7rem .8rem .8rem;position:relative}
+html[data-mode=play] .gqd::before{content:"";position:absolute;left:1.3rem;top:-7px;width:14px;height:14px;background:var(--soft);transform:rotate(45deg);border-radius:2px}
+html[data-mode=play] .gqd legend{font-size:1.05rem}
+html[data-mode=desk] .gqd{border-top:1px solid var(--line);padding-top:.7rem;margin:.6rem 0}
+html[data-mode=desk] .gqd:first-child{border-top:0;padding-top:0}
+#gate-qs{margin-top:.4rem}
+/* lessons picked by the answers: shared pieces */
+.glchk ol,.glsteps{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.glchk li,.glsteps li{display:flex;gap:.6rem;align-items:flex-start;line-height:1.35}
+.glchk li{background:var(--soft);border-radius:14px;padding:.5rem .7rem}
+.glchk .iln,.glsteps .iln{width:1.6rem;height:1.6rem;font-size:.85rem}
+.btnote{margin:.35rem 0 0;font-size:.8rem}
+.up{color:var(--okInk,var(--ok))}.dn{color:var(--bad)}
+/* someone else's strategy: a sales post whose claims get red flags */
+.lgpost{background:var(--card);border:var(--bw) solid var(--line);border-radius:16px;padding:.6rem .8rem;margin:0 0 .6rem}
+.lgph{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.3rem}
+.lgph span{font-size:.75rem;color:var(--muted)}.lgph b{font-size:1.02rem}
+.lgcl{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.lgcl li{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.2rem .45rem;border-radius:10px;font-weight:600;transition:background-color .3s,opacity .3s}
+.lgcl li i{font-style:normal;opacity:0;transform:scale(.3);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lgcl li.flag i{opacity:1;transform:none}
+.lgcl li.flag:not(.now){opacity:.6}
+.lgcl li.now{background:color-mix(in srgb,var(--bad) 14%,var(--card));opacity:1}
+.lgq{background:var(--soft);border-radius:14px;padding:.65rem .8rem}
+.lgq b{display:block;font-size:1.02rem;margin-bottom:.2rem}.lgq p{margin:0}
+.lgend ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.3rem}.lgend li{display:flex;gap:.45rem;align-items:flex-start;line-height:1.3}
+/* backtest: equity lines, the settings test, costs */
+.btleg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0 0 .2rem;font-size:.8rem;font-weight:600}
+.bt-ed{color:var(--okInk,var(--ok))}.bt-ne{color:var(--bad)}
+.btsvg{display:block;width:100%;height:auto;background:var(--soft);border-radius:12px;overflow:visible}
+.btsvg text{font-size:9px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.btsvg .btz{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1}
+.btsvg path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.btsvg path.bt-ed{stroke:var(--okInk,var(--ok))}.btsvg path.bt-ne{stroke:var(--bad);opacity:.85}
+.btsvg text.btend{font-weight:700;font-size:9.5px}.btsvg text.bt-ed{fill:var(--okInk,var(--ok))}.btsvg text.bt-ne{fill:var(--bad)}
+.btfit{display:grid;gap:.35rem}
+.btfh,.btfr{display:grid;grid-template-columns:4.2rem 1fr 1fr;gap:.5rem;align-items:center}
+.btfh span{font-size:.75rem;color:var(--muted);font-weight:600;line-height:1.2}
+.btfr>span:first-child{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.btfc{display:flex;align-items:center;gap:.35rem}.btfc b{min-width:2.6rem;text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.btb{position:relative;flex:1;height:.85rem;background:var(--soft);border-radius:4px}
+.btb::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.btb i{position:absolute;top:0;bottom:0;border-radius:3px}.btb i.up{background:var(--ok)}.btb i.dn{background:var(--bad)}
+.btcost{display:grid;gap:.45rem}
+.btcr{display:grid;grid-template-columns:minmax(6rem,9rem) 1fr 2.8rem;gap:.5rem;align-items:center}
+.btcr>span:first-child{font-weight:600;line-height:1.2}.btcr b{text-align:right;font-variant-numeric:tabular-nums}
+.btcb{height:1rem;background:var(--soft);border-radius:5px;overflow:hidden}
+.btcb i{display:block;height:100%;transition:width .7s cubic-bezier(.22,1,.36,1)}.btcb i.up{background:var(--ok)}.btcb i.dn{background:var(--bad)}
+/* forward test: timeline, fills, signals followed, backtest vs forward */
+.fttl{display:flex;align-items:stretch;gap:.3rem}
+.ftp{flex:1;min-width:0;background:var(--soft);border-radius:14px;padding:.55rem .6rem;display:flex;flex-direction:column;gap:.15rem}
+.ftp b{font-size:.95rem;line-height:1.2}.ftp span{font-size:.78rem;color:var(--muted);line-height:1.25}
+.ftp-ft{background:color-mix(in srgb,var(--accent) 16%,var(--card));outline:2px solid var(--accent);outline-offset:-2px}
+.ftar{align-self:center;font-style:normal;color:var(--muted);font-weight:700}
+.fttk{display:grid;gap:.4rem;background:var(--soft);border-radius:14px;padding:.65rem .8rem}
+.fttr{display:flex;justify-content:space-between;gap:.6rem;font-weight:600}.ftv{font-variant-numeric:tabular-nums}.ftv s{color:var(--muted)}.ftv b{color:var(--bad)}
+.ftsig{display:grid;grid-template-columns:repeat(10,1fr);gap:.3rem;margin-bottom:.45rem}
+.fts{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;font-weight:700;font-style:normal;color:#fff;opacity:0;transform:scale(.4);transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+.fts.in,.ftleg .fts{opacity:1;transform:none}
+.fts-ok{background:var(--ok)}.fts-skip{background:var(--bad)}.fts-move{background:var(--warn);color:#2b1c00}
+.ftleg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0 0 .3rem;font-size:.82rem}.ftleg span{display:inline-flex;align-items:center;gap:.3rem}.ftleg .fts{width:1.2rem;font-size:.7rem}
+html.noanim .fts,html.noanim .lgcl li i{transition:none}
+.ftcmp{display:grid;gap:.3rem}
+.ftch,.ftcr{display:grid;grid-template-columns:1fr 6.5rem 6.5rem;gap:.5rem;align-items:center}
+.ftch span{font-size:.78rem;color:var(--muted);font-weight:600;text-align:right}
+.ftcr{background:var(--soft);border-radius:10px;padding:.35rem .6rem}.ftcr span{font-weight:600}.ftcr b{text-align:right;font-variant-numeric:tabular-nums}.ftcr .ftnow{color:var(--accent)}
+@media(max-width:420px){.ftch,.ftcr{grid-template-columns:1fr 4.9rem 4.9rem}.ftp{padding:.45rem}.ftp b{font-size:.85rem}.btfh,.btfr{grid-template-columns:3.2rem 1fr 1fr}.btfc b{min-width:2.3rem;font-size:.82rem}}
+html[data-mode=desk] :is(.lgpost,.lgq,.glchk li,.btsvg,.btb,.btcb,.ftp,.fttk,.ftcr,.fts,.lgcl li){border-radius:2px}
+html[data-mode=desk] .lgpost{border-width:1px}
+html[data-mode=desk] .ftcr .ftnow{color:var(--accent)}
 </style>
 </head>
 <body class="locked">
@@ -1188,11 +1263,8 @@ html[data-mode=desk] input.txt,html[data-mode=desk] select.txt{min-height:40px}
     <div class="gprog" id="gate-prog" aria-hidden="true"></div><p class="gkick" id="gate-step"></p>
     <div id="gate-s0">
     <h2 id="gate-title" data-i18n="gate_title"></h2>
-    <p data-i18n="gate_intro"></p>
-    <fieldset class="q" data-q="bt"><legend data-i18n="gate_q_bt"></legend>
-      <div class="yn"><button type="button" data-a="yes" aria-pressed="false" data-i18n="yes"></button><button type="button" data-a="no" aria-pressed="false" data-i18n="no"></button></div></fieldset>
-    <fieldset class="q" data-q="ft"><legend data-i18n="gate_q_ft"></legend>
-      <div class="yn"><button type="button" data-a="yes" aria-pressed="false" data-i18n="yes"></button><button type="button" data-a="no" aria-pressed="false" data-i18n="no"></button></div></fieldset>
+    <p id="gate-ip"></p>
+    <div id="gate-qs"></div>
     <div id="gate-msg" class="gate-msg" hidden></div>
     </div>
     <div id="gate-sq" hidden></div>
@@ -2842,6 +2914,9 @@ Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot?", "il_v1_1"
 Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม?", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร?", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A คือ “การพนัน” 🎰 B คือ “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี", "il_v6_leg": "🎟️ = 1 ชาเลนจ์ · ❌ = ตกรอบ · 💵 = ได้เงินถอน"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
 Object.assign(I18N.th,{dtab_risk:"คำนวณความเสี่ยง",dtab_lab:"สนามทดลองทองคำ",lab_loading:"กำลังโหลดสนามทดลองทองคำ…",lab_load_err:"โหลดสนามทดลองทองคำไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บอีกครั้ง",desk_loading:"กำลังโหลดโหมดผู้เชี่ยวชาญ…",desk_load_err:"โหลดโหมดผู้เชี่ยวชาญไม่สำเร็จ ตรวจการเชื่อมต่อแล้วกดผู้เชี่ยวชาญอีกครั้ง ถ้าเปิด index.html จากเครื่อง ให้วาง expert.js ไว้ในโฟลเดอร์เดียวกัน"});
+/* start-up questions and the lessons they pick (someone else's strategy, backtest, forward test) */
+Object.assign(I18N.en,{"ro_jk_p": "Every trader who lasts learned this the hard way. Answer a few quick questions and I'll show you only the lessons you need.", "gate_intro": "A few quick questions. Your answers pick the short lessons you get.", "gate_intro_x": "Four questions. The answers pick the lessons and set how far to trust the results.", "gq_has": "First things first: do you already have a strategy? 🧭", "gq_has_x": "Do you have a defined strategy?", "gqa_has_yes": "Yes, I have one", "gqa_has_no": "Not yet", "gqa_has_yes_x": "Yes", "gqa_has_no_x": "No", "gq_own": "Is it your own? Or did you buy it, copy it, or follow someone's signals? 👀", "gq_own_x": "Did you build it yourself?", "gqa_own_yes": "It's mine", "gqa_own_no": "Someone else's", "gqa_own_yes_x": "Yes, my own", "gqa_own_no_x": "No: bought, copied, signals or EA", "gq_bt": "Have you backtested it? (Run the exact rules on past charts.)", "gq_bt_x": "Have you backtested it?", "gqa_bt_yes": "Yes", "gqa_bt_no": "Not yet", "gqa_bt_yes_x": "Yes", "gqa_bt_no_x": "No", "gq_ft": "And forward tested it, on demo or a small live account?", "gq_ft_x": "Have you forward tested it (demo or a small live account)?", "gqa_ft_yes": "Yes", "gqa_ft_no": "Not yet", "gqa_ft_yes_x": "Yes", "gqa_ft_no_x": "No", "gr_none_t": "No strategy yet? No problem.", "gr_none_p": "Next: 6 short illusions (about 2 minutes) on what decides whether an account survives. Then try the calculator with example numbers.", "gr_none_t_x": "No strategy yet.", "gr_none_p_x": "Next: six short lessons on risk and survival, then the calculator with example inputs.", "gr_one": "Next: 1 short lesson, picked from your answers", "gr_many": "Next: {n} short lessons, picked from your answers", "gr_ok_ill": "The 6 illusions stay optional, at the end.", "gw_nextls": "Next lesson", "gw_start_ex": "Try it with example numbers", "gs_test_none": "No strategy yet. That's fine: try the calculator with example numbers and see how risk works.", "gs_ns_h": "How to get a strategy", "gs_ns_1": "Pick one simple idea you understand, like buying pullbacks in an uptrend.", "gs_ns_2": "Write exact rules: when to enter, where the stop loss and take profit go, how much to risk.", "gs_ns_3": "Backtest 100+ trades, then forward test 30+ on demo. Then come back with your numbers.", "gs_ill_p": "Want the 6 illusions too? Short animations on risk size, compounding and drawdowns. About 2 minutes.", "gs_ill_go": "Watch the 6 illusions", "gl_kick_lg": "Someone else's strategy", "gl_lg_t": "It looks amazing. How do you know it's real?", "gl_lg_post": "Sponsored", "gl_lg_name": "GOLD SNIPER PRO 🔥", "gl_lg_c1": "✅ 92% win rate", "gl_lg_c2": "📈 +340% in 3 months", "gl_lg_c3": "🏆 Passed 3 prop-firm challenges", "gl_lg_c4": "🤫 Secret entry, nothing to learn", "gl_lg_c5": "🛡️ Low risk, no losing months", "gl_lg_q1": "Can I see every trade?", "gl_lg_a1": "Ask for the full trade history file, losers included. A 92% win rate means nothing if the other 8% are huge losses.", "gl_lg_q2": "Is it long enough?", "gl_lg_a2": "Three good months can be luck. Look for 100+ trades over a year or more, through calm and wild markets.", "gl_lg_q3": "How many accounts failed?", "gl_lg_a3": "Buy 30 challenges, pass 3, post 3 certificates. Ask how many they bought in total.", "gl_lg_q4": "Are the rules written down?", "gl_lg_a4": "Entry, stop loss, take profit, position size. If you can't test it without the seller, you can't check it.", "gl_lg_q5": "What does the worst trade look like?", "gl_lg_a5": "No losing months often means no stop loss, a grid or martingale: many small wins, then one trade wipes the account.", "gl_lg_end": "Before you trust it, get all five:", "gl_lg_x1": "The full trade file, losses included", "gl_lg_x2": "100+ trades, over a year or more", "gl_lg_x3": "Every account, failed ones too", "gl_lg_x4": "Rules you can follow on your own", "gl_lg_x5": "The worst trade and the deepest drop", "gl_lg_v0": "Posts like this are everywhere. Every claim hides a question. Let's ask them. 🧐", "gl_lg_v1": "🚩 A win rate hides how big the losses are.", "gl_lg_v2": "🚩 A short good run proves very little.", "gl_lg_v3": "🚩 You only see the winners. Failed accounts don't get posted.", "gl_lg_v4": "🚩 A secret can't be tested. You'd be trusting a stranger.", "gl_lg_v5": "🚩 “Never loses” usually means the losses are hidden, not missing.", "gl_lg_v6": "A claim you can't check is advertising, not evidence. Got the file? Test it yourself next.", "gl_lg_why1": "Sellers earn from selling, not from trading, so the slice of results you get to see is always the best-looking one.", "gl_lg_why2": "The same goes for signal groups, copy trading and courses. If they show a full history you can verify (a read-only investor login, or an account checked by a third party), it's worth testing. If not, treat the numbers as an ad.", "gl_lg_k": "A claim you can't check is advertising. Get the full trade file and written rules, then test it yourself.", "gl_kick_bt": "Test 1 · Backtest", "gl_bt_t": "Backtest: is there any edge at all?", "gl_bt_l_edge": "a strategy with an edge", "gl_bt_l_none": "no edge (coin flips minus costs)", "gl_bt_unit": "Profit as % of the account, risking 1% per trade.", "gl_bt_f_n": "Settings tried", "gl_bt_f_past": "Best one, past data", "gl_bt_f_next": "Same one, next 100 trades", "gl_bt_c_edge": "Edge before costs", "gl_bt_c_cost": "Spread and commission", "gl_bt_c_left": "What's left", "gl_bt_c_note": "Per 100 trades, risking 1% per trade.", "gl_bt_x1": "Write the rules first: entry, stop loss, take profit, size.", "gl_bt_x2": "Replay at least 100 trades, through calm and wild markets.", "gl_bt_x3": "Include spread, commission and slippage.", "gl_bt_x4": "Don't tweak the rules to fix past losses. Check any change on data you haven't used.", "gl_bt_x5": "Record every trade. Bring the numbers back here.", "gl_bt_v0": "A backtest replays your exact rules on past charts, trade by trade. The cheapest way to see if there's an edge. 📜", "gl_bt_v1": "Careful with small samples. These 3 have no edge at all, yet after 20 trades {k} look like winners. 🎲", "gl_bt_v2": "Same 3, 300 trades. Luck evens out and the costs win. Test 100+ trades before you believe it.", "gl_bt_v3": "Tweak settings until the past looks perfect and you're fitting noise. The best of 1,000 tries still has no edge.", "gl_bt_v4": "Costs eat small edges. +10% before costs, −7% in spread and commission: only +3% left.", "gl_bt_v5": "Do it like this, then bring your numbers back. ✅", "gl_bt_why1": "Every line here is simulated. The “no edge” ones win half their trades at 1:1, minus a small cost, so over time they must lose.", "gl_bt_why2": "The settings test keeps the best of N random strategies on the same 100 past trades, then runs that one on 100 new trades. The more you try, the better the best past result looks. The future doesn't care.", "gl_bt_k": "Backtest 100+ trades with costs included, and don't tweak the rules to fit the past.", "gl_kick_ft": "Test 2 · Forward test", "gl_ft_t": "Forward test: does it work live, and for you?", "gl_ft_p_bt": "Backtest", "gl_ft_p_bt_s": "the past, in hindsight", "gl_ft_p_ft": "Forward test", "gl_ft_p_ft_s": "from today, demo or tiny account", "gl_ft_p_live": "Live", "gl_ft_p_live_s": "real money, normal size", "gl_ft_t_entry": "Entry price", "gl_ft_t_spread": "Spread at news", "gl_ft_t_note": "Planned → what you actually got.", "gl_ft_s_ok": "followed", "gl_ft_s_skip": "skipped", "gl_ft_s_move": "moved the stop", "gl_ft_follow": "Rules followed: {x} of {n}", "gl_ft_c_wr": "Win rate", "gl_ft_c_rr": "Reward:risk", "gl_ft_c_ex": "Per 100 trades", "gl_ft_c_note": "Per 100 trades at 1% risk.", "gl_ft_x1": "Same rules as the backtest. No changes along the way.", "gl_ft_x2": "Demo, or a live account small enough not to hurt.", "gl_ft_x3": "At least 30 trades. 100 is better.", "gl_ft_x4": "Record every signal, including the ones you skipped.", "gl_ft_x5": "Compare with the backtest, then use the forward numbers here.", "gl_ft_v0": "A forward test trades the same rules from today on, on demo or a tiny account. 📅", "gl_ft_v1": "The market adds costs a backtest skips: late fills, wide spreads at news.", "gl_ft_v2": "And there's you: skipped trades, moved stops. The backtest followed every rule. Did you? 😬", "gl_ft_v3": "Then compare. Close? Good: use the forward numbers. Far worse? Find out why before real money.", "gl_ft_v4": "Do it like this, then use those numbers here. ✅", "gl_ft_why1": "A backtest already knows how the chart ended. A forward test doesn't, so it's the first honest look at the strategy.", "gl_ft_why2": "Demo fills can be kinder than live ones. A very small live account shows real spreads, slippage and your real nerves.", "gl_ft_k": "Forward test 30+ trades with unchanged rules, and use those numbers, not the backtest's."});
+Object.assign(I18N.th,{"ro_jk_p": "เทรดเดอร์ที่อยู่รอดทุกคนก็เคยเจ็บมาก่อน ตอบคำถามสั้นๆ ไม่กี่ข้อ แล้วข้าจะให้เจ้าดูเฉพาะบทเรียนที่จำเป็น", "gate_intro": "ตอบไม่กี่ข้อ แล้วข้าจะเลือกบทเรียนสั้นๆ ที่เหมาะกับคุณให้", "gate_intro_x": "สี่คำถาม คำตอบจะเลือกบทเรียน และบอกว่าควรเชื่อผลลัพธ์แค่ไหน", "gq_has": "เริ่มจากข้อนี้: คุณมีกลยุทธ์เทรดแล้วหรือยัง? 🧭", "gq_has_x": "คุณมีกลยุทธ์ที่กำหนดกฎชัดเจนแล้วหรือยัง?", "gqa_has_yes": "มีแล้ว", "gqa_has_no": "ยังไม่มี", "gqa_has_yes_x": "มี", "gqa_has_no_x": "ไม่มี", "gq_own": "กลยุทธ์นี้เป็นของคุณเอง หรือซื้อมา ก๊อปมา หรือตามสัญญาณคนอื่น? 👀", "gq_own_x": "คุณสร้างกลยุทธ์นี้เองหรือเปล่า?", "gqa_own_yes": "ของฉันเอง", "gqa_own_no": "ของคนอื่น", "gqa_own_yes_x": "ใช่ สร้างเอง", "gqa_own_no_x": "ไม่ใช่: ซื้อมา ก๊อปเทรด สัญญาณ หรือ EA", "gq_bt": "Backtest แล้วหรือยัง? (เอากฎเดิมไปลองกับกราฟย้อนหลัง)", "gq_bt_x": "คุณ Backtest กลยุทธ์นี้แล้วหรือยัง?", "gqa_bt_yes": "ทำแล้ว", "gqa_bt_no": "ยังเลย", "gqa_bt_yes_x": "แล้ว", "gqa_bt_no_x": "ยัง", "gq_ft": "แล้ว Forward test บนบัญชีเดโม่หรือบัญชีจริงเล็กๆ ล่ะ?", "gq_ft_x": "คุณ Forward test แล้วหรือยัง (บัญชีเดโม่หรือบัญชีจริงเล็กๆ)?", "gqa_ft_yes": "ทำแล้ว", "gqa_ft_no": "ยังเลย", "gqa_ft_yes_x": "แล้ว", "gqa_ft_no_x": "ยัง", "gr_none_t": "ยังไม่มีกลยุทธ์? ไม่เป็นไร", "gr_none_p": "ต่อไปคือภาพลวงตาสั้นๆ 6 เรื่อง (ราวสองนาที) ว่าอะไรตัดสินว่าพอร์ตจะรอดหรือไม่ จากนั้นลองเครื่องคำนวณด้วยตัวเลขตัวอย่างได้เลย", "gr_none_t_x": "ยังไม่มีกลยุทธ์", "gr_none_p_x": "ต่อไปคือบทเรียนสั้น 6 บทเรื่องความเสี่ยงและการอยู่รอด แล้วไปที่เครื่องคำนวณด้วยค่าตัวอย่าง", "gr_one": "ต่อไป: บทเรียนสั้น 1 บท เลือกจากคำตอบของคุณ", "gr_many": "ต่อไป: บทเรียนสั้น {n} บท เลือกจากคำตอบของคุณ", "gr_ok_ill": "ภาพลวงตา 6 เรื่องยังเปิดดูได้ตอนท้าย ถ้าอยากดู", "gw_nextls": "บทถัดไป", "gw_start_ex": "ลองด้วยตัวเลขตัวอย่าง", "gs_test_none": "ยังไม่มีกลยุทธ์ ไม่เป็นไร ลองเครื่องคำนวณด้วยตัวเลขตัวอย่าง แล้วดูว่าความเสี่ยงทำงานยังไง", "gs_ns_h": "จะหากลยุทธ์ได้ยังไง", "gs_ns_1": "เลือกไอเดียง่ายๆ ที่คุณเข้าใจสักอันเดียว เช่น ซื้อตอนราคาย่อในขาขึ้น", "gs_ns_2": "เขียนกฎให้ชัด: เข้าเมื่อไร วาง Stop loss และ Take profit ตรงไหน เสี่ยงไม้ละเท่าไร", "gs_ns_3": "Backtest ให้ได้ 100 ไม้ขึ้นไป แล้ว Forward test บนเดโม่อีก 30 ไม้ขึ้นไป จากนั้นค่อยกลับมาพร้อมตัวเลข", "gs_ill_p": "อยากดูภาพลวงตา 6 เรื่องด้วยไหม? แอนิเมชันสั้นๆ เรื่องขนาดความเสี่ยง กำไรทบต้น และช่วงที่พอร์ตร่วง ใช้เวลาราวสองนาที", "gs_ill_go": "ดูภาพลวงตา 6 เรื่อง", "gl_kick_lg": "กลยุทธ์ของคนอื่น", "gl_lg_t": "ดูดีมาก แต่จะรู้ได้ยังไงว่าของจริง?", "gl_lg_post": "ได้รับการสนับสนุน", "gl_lg_name": "GOLD SNIPER PRO 🔥", "gl_lg_c1": "✅ Win rate 92%", "gl_lg_c2": "📈 +340% ใน 3 เดือน", "gl_lg_c3": "🏆 ผ่านชาเลนจ์พร็อพเฟิร์ม 3 บัญชี", "gl_lg_c4": "🤫 จุดเข้าลับ ไม่ต้องเรียนอะไร", "gl_lg_c5": "🛡️ เสี่ยงต่ำ ไม่มีเดือนขาดทุน", "gl_lg_q1": "ขอดูทุกไม้ได้ไหม?", "gl_lg_a1": "ขอไฟล์ประวัติการเทรดทั้งหมด รวมไม้ที่แพ้ด้วย Win rate 92% ไม่มีความหมาย ถ้าอีก 8% ขาดทุนหนัก", "gl_lg_q2": "นานพอหรือยัง?", "gl_lg_a2": "ดีสามเดือนอาจเป็นแค่โชค ดูให้ได้ 100 ไม้ขึ้นไป ในเวลาหนึ่งปีขึ้นไป ทั้งช่วงตลาดนิ่งและตลาดผันผวน", "gl_lg_q3": "มีกี่บัญชีที่ตกรอบ?", "gl_lg_a3": "ซื้อชาเลนจ์ 30 บัญชี ผ่าน 3 ก็โพสต์ใบรับรองได้ 3 ใบแล้ว ถามว่าเขาซื้อไปทั้งหมดกี่บัญชี", "gl_lg_q4": "มีกฎเขียนไว้ครบไหม?", "gl_lg_a4": "จุดเข้า Stop loss Take profit และขนาดไม้ ถ้าทดสอบเองไม่ได้โดยไม่พึ่งคนขาย ก็ตรวจสอบไม่ได้", "gl_lg_q5": "ไม้ที่แย่ที่สุดหน้าตาเป็นยังไง?", "gl_lg_a5": "ไม่มีเดือนขาดทุน มักแปลว่าไม่ตั้ง Stop loss ใช้กริดหรือมาร์ติงเกล: ชนะเล็กๆ หลายครั้ง แล้วไม้เดียวล้างพอร์ต", "gl_lg_end": "ก่อนจะเชื่อ ขอให้ได้ครบห้าอย่าง:", "gl_lg_x1": "ไฟล์การเทรดทั้งหมด รวมไม้ที่แพ้", "gl_lg_x2": "100 ไม้ขึ้นไป ในเวลาหนึ่งปีขึ้นไป", "gl_lg_x3": "ทุกบัญชี รวมบัญชีที่ตกรอบ", "gl_lg_x4": "กฎที่คุณทำตามเองได้", "gl_lg_x5": "ไม้ที่แย่ที่สุด และช่วงที่พอร์ตร่วงลึกสุด", "gl_lg_v0": "โพสต์แบบนี้มีเต็มไปหมด ทุกคำอวดซ่อนคำถามไว้ มาถามกันทีละข้อ 🧐", "gl_lg_v1": "🚩 Win rate ซ่อนไว้ว่าไม้ที่แพ้เสียหนักแค่ไหน", "gl_lg_v2": "🚩 ช่วงดีสั้นๆ พิสูจน์อะไรได้น้อยมาก", "gl_lg_v3": "🚩 คุณเห็นแค่บัญชีที่ชนะ บัญชีที่ตกรอบไม่มีใครโพสต์", "gl_lg_v4": "🚩 ของลับทดสอบไม่ได้ เท่ากับต้องเชื่อคนแปลกหน้า", "gl_lg_v5": "🚩 “ไม่เคยขาดทุน” มักแปลว่าขาดทุนถูกซ่อนไว้ ไม่ใช่ไม่มี", "gl_lg_v6": "คำอวดที่ตรวจไม่ได้คือโฆษณา ไม่ใช่หลักฐาน ได้ไฟล์มาแล้ว? ขั้นต่อไปคือทดสอบเอง", "gl_lg_why1": "คนขายได้เงินจากการขาย ไม่ใช่จากการเทรด ส่วนที่คุณได้เห็นจึงเป็นส่วนที่ดูดีที่สุดเสมอ", "gl_lg_why2": "กลุ่มสัญญาณ ก๊อปเทรด และคอร์สก็เหมือนกัน ถ้าเขาให้ดูประวัติเต็มที่ตรวจสอบได้ (เช่น รหัสนักลงทุนแบบดูอย่างเดียว หรือบัญชีที่บุคคลที่สามยืนยันแล้ว) ก็คุ้มที่จะทดสอบ ถ้าไม่ได้ ให้มองตัวเลขเป็นโฆษณา", "gl_lg_k": "คำอวดที่ตรวจไม่ได้คือโฆษณา ขอไฟล์การเทรดทั้งหมดกับกฎที่เขียนไว้ แล้วทดสอบเอง", "gl_kick_bt": "ทดสอบขั้น 1 · Backtest", "gl_bt_t": "Backtest: มี Edge อยู่จริงไหม?", "gl_bt_l_edge": "กลยุทธ์ที่มี Edge", "gl_bt_l_none": "ไม่มี Edge (โยนเหรียญ หักต้นทุน)", "gl_bt_unit": "กำไรคิดเป็น % ของพอร์ต เสี่ยงไม้ละ 1%", "gl_bt_f_n": "ลองตั้งค่าไป", "gl_bt_f_past": "ชุดที่ดีสุด ข้อมูลอดีต", "gl_bt_f_next": "ชุดเดิม 100 ไม้ถัดไป", "gl_bt_c_edge": "Edge ก่อนหักต้นทุน", "gl_bt_c_cost": "สเปรดและค่าคอมมิชชัน", "gl_bt_c_left": "ที่เหลือจริง", "gl_bt_c_note": "ต่อ 100 ไม้ เสี่ยงไม้ละ 1%", "gl_bt_x1": "เขียนกฎก่อน: จุดเข้า Stop loss Take profit และขนาดไม้", "gl_bt_x2": "เล่นย้อนหลังอย่างน้อย 100 ไม้ ทั้งช่วงตลาดนิ่งและตลาดผันผวน", "gl_bt_x3": "รวมสเปรด ค่าคอมมิชชัน และ Slippage ด้วย", "gl_bt_x4": "อย่าแก้กฎเพื่อลบไม้ที่แพ้ในอดีต ถ้าจะเปลี่ยน ให้ลองกับข้อมูลที่ยังไม่เคยใช้", "gl_bt_x5": "จดทุกไม้ แล้วเอาตัวเลขกลับมาที่นี่", "gl_bt_v0": "Backtest คือเอากฎเดิมของคุณไปเล่นกับกราฟย้อนหลังทีละไม้ เป็นวิธีที่ถูกที่สุดในการดูว่ามี Edge ไหม 📜", "gl_bt_v1": "ระวังตัวอย่างน้อย สามเส้นนี้ไม่มี Edge เลย แต่ผ่านไป 20 ไม้ มี {k} เส้นที่ดูเหมือนชนะ 🎲", "gl_bt_v2": "สามเส้นเดิม 300 ไม้ โชคหายไป ต้นทุนชนะ ทดสอบ 100 ไม้ขึ้นไปก่อนจะเชื่อ", "gl_bt_v3": "ปรับค่าจนอดีตดูสวย เท่ากับไปจูนให้เข้ากับความบังเอิญ ชุดที่ดีสุดจาก 1,000 ครั้งก็ยังไม่มี Edge", "gl_bt_v4": "ต้นทุนกิน Edge เล็กๆ ได้ +10% ก่อนหักต้นทุน เสียสเปรดกับค่าคอม −7% เหลือแค่ +3%", "gl_bt_v5": "ทำตามนี้ แล้วเอาตัวเลขกลับมา ✅", "gl_bt_why1": "ทุกเส้นในกราฟนี้มาจากการจำลอง เส้นที่ “ไม่มี Edge” ชนะครึ่งหนึ่งที่ 1:1 แล้วหักต้นทุนเล็กน้อย ระยะยาวจึงต้องขาดทุน", "gl_bt_why2": "การทดลองตั้งค่าเก็บชุดที่ดีที่สุดจาก N กลยุทธ์สุ่ม บน 100 ไม้ในอดีตชุดเดียวกัน แล้วเอาชุดนั้นไปเทรด 100 ไม้ใหม่ ยิ่งลองมาก ผลในอดีตของชุดที่ดีสุดยิ่งสวย แต่อนาคตไม่สนเรื่องนั้น", "gl_bt_k": "Backtest 100 ไม้ขึ้นไปโดยรวมต้นทุน และอย่าแก้กฎให้เข้ากับอดีต", "gl_kick_ft": "ทดสอบขั้น 2 · Forward test", "gl_ft_t": "Forward test: ใช้ได้จริงในตลาด และใช้ได้กับคุณไหม?", "gl_ft_p_bt": "Backtest", "gl_ft_p_bt_s": "อดีต รู้ผลแล้ว", "gl_ft_p_ft": "Forward test", "gl_ft_p_ft_s": "ตั้งแต่วันนี้ เดโม่หรือบัญชีเล็ก", "gl_ft_p_live": "เทรดจริง", "gl_ft_p_live_s": "เงินจริง ขนาดไม้ปกติ", "gl_ft_t_entry": "ราคาเข้า", "gl_ft_t_spread": "สเปรดตอนข่าวออก", "gl_ft_t_note": "ที่วางแผนไว้ → ที่ได้จริง", "gl_ft_s_ok": "ทำตามกฎ", "gl_ft_s_skip": "ข้ามไม้", "gl_ft_s_move": "ขยับ Stop loss", "gl_ft_follow": "ทำตามกฎ {x} จาก {n} ไม้", "gl_ft_c_wr": "Win rate", "gl_ft_c_rr": "Reward:risk", "gl_ft_c_ex": "ต่อ 100 ไม้", "gl_ft_c_note": "ต่อ 100 ไม้ เสี่ยงไม้ละ 1%", "gl_ft_x1": "ใช้กฎเดียวกับตอน Backtest ไม่แก้ระหว่างทาง", "gl_ft_x2": "บัญชีเดโม่ หรือบัญชีจริงที่เล็กพอจะไม่เจ็บ", "gl_ft_x3": "อย่างน้อย 30 ไม้ ถ้าได้ 100 ไม้ยิ่งดี", "gl_ft_x4": "จดทุกสัญญาณ รวมไม้ที่คุณข้ามไปด้วย", "gl_ft_x5": "เทียบกับผล Backtest แล้วใช้ตัวเลขจาก Forward test ที่นี่", "gl_ft_v0": "Forward test คือเทรดกฎเดิมตั้งแต่วันนี้ไป บนเดโม่หรือบัญชีเล็กๆ 📅", "gl_ft_v1": "ตลาดจริงมีต้นทุนที่ Backtest ไม่เห็น: ได้ราคาช้า สเปรดถ่างตอนข่าวออก", "gl_ft_v2": "แล้วก็ตัวคุณเอง: ข้ามไม้ ขยับ Stop loss Backtest ทำตามกฎทุกข้อ แล้วคุณล่ะ? 😬", "gl_ft_v3": "จากนั้นเทียบกัน ใกล้กันไหม? ดี ใช้ตัวเลข Forward test ได้ แย่กว่ามาก? หาสาเหตุก่อนใช้เงินจริง", "gl_ft_v4": "ทำตามนี้ แล้วใช้ตัวเลขชุดนั้นที่นี่ ✅", "gl_ft_why1": "Backtest รู้แล้วว่ากราฟจบยังไง แต่ Forward test ไม่รู้ จึงเป็นการดูกลยุทธ์อย่างตรงไปตรงมาครั้งแรก", "gl_ft_why2": "บัญชีเดโม่อาจได้ราคาดีกว่าบัญชีจริง บัญชีจริงเล็กๆ จะเห็นสเปรด Slippage และอารมณ์ของคุณจริงๆ", "gl_ft_k": "Forward test 30 ไม้ขึ้นไปด้วยกฎที่ไม่แก้ แล้วใช้ตัวเลขชุดนั้น ไม่ใช่ตัวเลขจาก Backtest"});
 function t(k,v){
   let s=I18N[LANG]&&I18N[LANG][k];if(s===undefined)s=I18N.en[k];
   if(s===undefined){MISSING.push(k);return k;}
@@ -3402,7 +3477,7 @@ function init(){
   if('IntersectionObserver' in window){const vb=$('vbar');new IntersectionObserver(es=>{es.forEach(e=>vb.classList.toggle('away',e.isIntersecting));},{threshold:0.2}).observe($('verdict-card'));}
   $('play-unset').addEventListener('click',e=>{const b=e.target.closest('[data-unset-go]');if(!b)return;const el=$('n_'+b.dataset.unsetGo);el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true});const h=$('h_'+b.dataset.unsetGo);if(h)h.hidden=false;});
 }
-return{init,render,readHash,shareURL,ot:()=>OT,syncInputs,setState,renderUnset,mdReport,touched:()=>Object.assign({},touched),state:()=>st,isExample:()=>example,analysis:()=>A};
+return{init,render,readHash,shareURL,ot:()=>OT,setOther:on=>{if(OT.on!==on)otSet({on});},syncInputs,setState,renderUnset,mdReport,touched:()=>Object.assign({},touched),state:()=>st,isExample:()=>example,analysis:()=>A};
 })();
 </script>
 
@@ -3727,13 +3802,87 @@ const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st
       later(ch.length*gap+250,()=>{reveal(st,b);setBars(st,2);});}
     else{reveal(st,b);pfPaint(st,b);setBars(st,2);}}};
 
+/* ===== Lessons picked by the start-up questions: someone else's strategy, backtest, forward test ===== */
+/* lg. a sales post: each beat puts a red flag on one claim and shows the question to ask about it */
+const LG={n:7,kick:()=>t('gl_kick_lg'),title:()=>t('gl_lg_t'),key:()=>t('gl_lg_k'),
+  focus:(st,b)=>({el:st.querySelector(b?`.lgq[data-b="${b}"]`:'.lgpost'),at:0}),
+  html:()=>`<div class="lgpost" data-sc="0-5"><div class="lgph"><span>📱 ${esc(t('gl_lg_post'))}</span><b>${esc(t('gl_lg_name'))}</b></div>
+    <ul class="lgcl">${[1,2,3,4,5].map(i=>`<li data-c="${i}"><span>${esc(t('gl_lg_c'+i))}</span><i aria-hidden="true">🚩</i></li>`).join('')}</ul></div>
+    ${[1,2,3,4,5].map(i=>`<div class="lgq bx" data-b="${i}" data-sc="${i}-${i}"><b>❓ ${esc(t('gl_lg_q'+i))}</b><p>${esc(t('gl_lg_a'+i))}</p></div>`).join('')}
+    <div class="lgq lgend bx" data-b="6" data-sc="6-6"><b>${esc(t('gl_lg_end'))}</b><ul>${[1,2,3,4,5].map(i=>`<li>${ml('ok')} <span>${esc(t('gl_lg_x'+i))}</span></li>`).join('')}</ul></div>`
+    +WHY(['gl_lg_why1','gl_lg_why2']),
+  cap:b=>t('gl_lg_v'+b),
+  apply(st,b,anim){reveal(st,b);st.querySelectorAll('.lgcl li').forEach(li=>{const i=+li.dataset.c;li.classList.toggle('flag',i<=b);li.classList.toggle('now',i===b);});}};
+
+/* bt. backtest: what it is, too few trades, the same coin flips over 300 trades, tweaking settings, costs, how to do it.
+   Results are in % of the account at 1% risk per trade (1R = 1%). */
+const walk=(seed,n,p,win,cost)=>{const r=seeded(seed),a=[0];let s=0;for(let i=0;i<n;i++){s+=(r()<p?win:-1)-cost;a.push(s);}return a;};
+let btW=null;
+function btData(){if(btW)return btW;
+  let s=11,edge=walk(s,100,.45,1.5,.05);while(!(edge[100]>=9&&edge[100]<=16&&Math.min(...edge)>-4)){s++;edge=walk(s,100,.45,1.5,.05);}
+  /* three strategies with no edge (half wins at 1:1, minus costs): two look good after 20 trades, all lose over 300 */
+  const pick=(good,from)=>{let k=from,w;for(;;k++){w=walk(k,300,.5,1,.1);if((good?w[20]>=4:w[20]<0)&&w[300]<=-12&&Math.max(...w.slice(150))<0)return[w,k];}};
+  const[a,ka]=pick(true,101),[b2,kb]=pick(true,ka+1),[c]=pick(false,kb+1);
+  /* tweaking settings: keep the best of N tries on the same past; its next 100 trades are new coin flips */
+  const tries=[1,10,100,1000].map(N=>{let best=-1e9,bi=0;for(let i=0;i<N;i++){const v=walk(2000+i,100,.5,1,.05)[100];if(v>best){best=v;bi=i;}}return{N,past:best,next:walk(9000+bi,100,.5,1,.05)[100]};});
+  return btW={edge,ne:[a,b2,c],tries};}
+const pc=v=>(v>0?'+':v<0?MINUS:'')+Math.abs(Math.round(v))+'%';
+function btPlot(st,n,lines,cls){const svg=st.querySelector('.btsvg');if(!svg)return;n=Math.max(0,n||0);const X0=34,X1=284,Y0=10,Y1=128;
+  let lo=0,hi=0;lines.forEach(l=>{for(let i=0;i<=Math.min(n,l.length-1);i++){lo=Math.min(lo,l[i]);hi=Math.max(hi,l[i]);}});
+  const pad=Math.max(2,(hi-lo)*.08);lo-=pad;hi+=pad;const nn=Math.max(1,n),x=i=>X0+(X1-X0)*i/nn,y=v=>Y1-(Y1-Y0)*(v-lo)/(hi-lo);
+  const step=Math.max(1,Math.ceil(nn/160));
+  svg.querySelector('.btz').setAttribute('y1',y(0).toFixed(1));svg.querySelector('.btz').setAttribute('y2',y(0).toFixed(1));
+  svg.querySelector('.btzl').setAttribute('y',(y(0)+3).toFixed(1));
+  svg.querySelector('.btxl').textContent=Math.round(n)+' '+t('il_cr_trades');
+  const far=v=>Math.abs(y(v)-y(0))>12;svg.querySelector('.bthi').textContent=far(hi-pad)?pc(hi-pad):'';svg.querySelector('.btlo').textContent=far(lo+pad)?pc(lo+pad):'';
+  const g=svg.querySelector('.btls');g.innerHTML=lines.map((l,j)=>{const m=Math.min(Math.floor(n),l.length-1);let d='';for(let i=0;i<=m;i+=step)d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(l[i]).toFixed(1);if(m%step)d+='L'+x(m).toFixed(1)+' '+y(l[m]).toFixed(1);
+    return`<path d="${d}" class="${cls[j]}"/><text x="${(x(m)+3).toFixed(1)}" y="${(y(l[m])+3).toFixed(1)}" class="btend ${cls[j]}">${pc(l[m])}</text>`;}).join('');}
+const LBT={n:6,kick:()=>t('gl_kick_bt'),title:()=>t('gl_bt_t'),key:()=>t('gl_bt_k'),
+  focus:(st,b)=>({el:st.querySelector(b<=2?'.btchart':`.bx[data-b="${b}"]`),at:0}),
+  html(){const d=btData(),mx=Math.max(...d.tries.map(r=>Math.max(Math.abs(r.past),Math.abs(r.next))));
+    const bar=(v,c)=>`<span class="btb"><i class="${c}" style="${v<0?'right:50%':'left:50%'};width:${(Math.abs(v)/mx*50).toFixed(1)}%"></i></span><b class="${c}">${pc(v)}</b>`;
+    return`<div class="btchart" data-sc="0-2"><p class="btleg" aria-hidden="true"><span class="bt-ed">━ ${esc(t('gl_bt_l_edge'))}</span><span class="bt-ne">━ ${esc(t('gl_bt_l_none'))}</span></p>
+      <svg class="btsvg" viewBox="0 0 320 142" aria-hidden="true"><line class="btz" x1="34" x2="284"/><text class="btzl" x="30" text-anchor="end">0%</text>
+      <text class="bthi" x="30" y="14" text-anchor="end"></text><text class="btlo" x="30" y="130" text-anchor="end"></text>
+      <g class="btls"></g><text class="btxl" x="284" y="140" text-anchor="end"></text></svg>
+      <p class="small muted btnote">${esc(t('gl_bt_unit'))}</p></div>
+    <div class="bx btfit" data-b="3" data-sc="3-3"><div class="btfh"><span>${esc(t('gl_bt_f_n'))}</span><span>${esc(t('gl_bt_f_past'))}</span><span>${esc(t('gl_bt_f_next'))}</span></div>
+      ${d.tries.map(r=>`<div class="btfr"><span>${r.N.toLocaleString('en-US')}</span><span class="btfc">${bar(r.past,r.past>=0?'up':'dn')}</span><span class="btfc">${bar(r.next,r.next>=0?'up':'dn')}</span></div>`).join('')}
+      <p class="small muted btnote">${esc(t('gl_bt_unit'))}</p></div>
+    <div class="bx btcost" data-b="4" data-sc="4-4">${[['edge',10,'up'],['cost',-7,'dn'],['left',3,'up']].map(([k,v,c])=>`<div class="btcr"><span>${esc(t('gl_bt_c_'+k))}</span><span class="btcb"><i class="${c}" data-w="${Math.abs(v)*10}" style="width:0"></i></span><b class="${c}">${pc(v)}</b></div>`).join('')}
+      <p class="small muted btnote">${esc(t('gl_bt_c_note'))}</p></div>
+    <div class="bx glchk" data-b="5" data-sc="5-5"><ol>${[1,2,3,4,5].map(i=>`<li><span class="iln">${i}</span><span>${esc(t('gl_bt_x'+i))}</span></li>`).join('')}</ol></div>`
+    +WHY(['gl_bt_why1','gl_bt_why2']);},
+  cap(b){return t('gl_bt_v'+b,{k:2});},
+  apply(st,b,anim){reveal(st,b);setBars(st,0);const d=btData(),ne=d.ne,nc=['bt-ne','bt-ne','bt-ne'];st.querySelector('.btleg .bt-ed').hidden=b>0;st.querySelector('.btleg .bt-ne').hidden=b===0;
+    if(b===0){if(anim)tween(1400,p=>btPlot(st,100*ease(p),[d.edge],['bt-ed']));else btPlot(st,100,[d.edge],['bt-ed']);}
+    else if(b===1){if(anim)tween(900,p=>btPlot(st,20*ease(p),ne,nc));else btPlot(st,20,ne,nc);}
+    else if(b===2){if(anim)tween(2200,p=>btPlot(st,20+280*ease(p),ne,nc));else btPlot(st,300,ne,nc);}}};
+
+/* ft. forward test: from the past to today, what the market adds, what you add, compare, how to do it */
+const FTS=['ok','ok','ok','skip','ok','move','ok','ok','skip','ok'];
+const LFT={n:5,kick:()=>t('gl_kick_ft'),title:()=>t('gl_ft_t'),key:()=>t('gl_ft_k'),
+  focus:(st,b)=>({el:st.querySelector(`.bx[data-b="${b}"]`)||st.querySelector('.fttl'),at:0}),
+  html:()=>`<div class="fttl" data-sc="0-0">${['bt','ft','live'].map((k,i)=>`<div class="ftp ftp-${k}"><b>${['📜','📅','💰'][i]} ${esc(t('gl_ft_p_'+k))}</b><span>${esc(t('gl_ft_p_'+k+'_s'))}</span></div>`).join('<i class="ftar" aria-hidden="true">→</i>')}</div>
+    <div class="bx fttk" data-b="1" data-sc="1-1">${[['entry','2,350.00','2,350.40'],['spread','0.3','2.5']].map(([k,a,b2])=>`<div class="fttr"><span>${esc(t('gl_ft_t_'+k))}</span><span class="ftv"><s>${a}</s> → <b>${b2}</b></span></div>`).join('')}<p class="small muted btnote">${esc(t('gl_ft_t_note'))}</p></div>
+    <div class="bx ftyou" data-b="2" data-sc="2-2"><div class="ftsig">${FTS.map((s,i)=>`<span class="fts fts-${s}" title="${esc(t('gl_ft_s_'+s))}">${s==='ok'?'✓':s==='skip'?'✕':'✎'}</span>`).join('')}</div>
+      <p class="ftleg">${['ok','skip','move'].map(s=>`<span><i class="fts fts-${s}" aria-hidden="true">${s==='ok'?'✓':s==='skip'?'✕':'✎'}</i> ${esc(t('gl_ft_s_'+s))}</span>`).join('')}</p>
+      <p class="crct">${esc(t('gl_ft_follow',{x:FTS.filter(s=>s==='ok').length,n:FTS.length}))}</p></div>
+    <div class="bx ftcmp" data-b="3" data-sc="3-3"><div class="ftch"><span></span><span>📜 ${esc(t('gl_ft_p_bt'))}</span><span>📅 ${esc(t('gl_ft_p_ft'))}</span></div>
+      ${[['wr','55%','52%'],['rr','1.5','1.4'],['ex','+38%','+25%']].map(([k,a,b2])=>`<div class="ftcr"><span>${esc(t('gl_ft_c_'+k))}</span><b>${a}</b><b class="ftnow">${b2}</b></div>`).join('')}
+      <p class="small muted btnote">${esc(t('gl_ft_c_note'))}</p></div>
+    <div class="bx glchk" data-b="4" data-sc="4-4"><ol>${[1,2,3,4,5].map(i=>`<li><span class="iln">${i}</span><span>${esc(t('gl_ft_x'+i))}</span></li>`).join('')}</ol></div>`
+    +WHY(['gl_ft_why1','gl_ft_why2']),
+  cap:b=>t('gl_ft_v'+b),
+  apply(st,b,anim){reveal(st,b);st.querySelectorAll('.ftsig .fts').forEach((x,i)=>{x.classList.remove('in');if(b===2&&anim)later(120+i*110,()=>x.classList.add('in'));else x.classList.add('in');});}};
+
 /* ----- lesson player ----- */
-const LS={1:L1,2:L2,3:L3,4:L4,5:L5,6:L6};
+const LS={1:L1,2:L2,3:L3,4:L4,5:L5,6:L6,lg:LG,bt:LBT,ft:LFT};
 let cur={i:0,b:0},seen={},onChange=()=>{};
 function enter(i,atEnd){const L=LS[i];stopAnim();if(L.flow){if(!fPath)fPath=['start'];cur={i,b:0};return;}cur={i,b:atEnd?L.n-1:0};if(cur.b===L.n-1)seen[i]=1;}
 function lessonHtml(i){
   const L=LS[i],body=L.html(),cap=`<div class="bcap${L.flow?'':' stick'}" id="il-cap" aria-live="polite"></div>`;
-  return`<p class="gkick">${esc(t('il_h',{i,n:NQ}))}</p><h2 id="gate-qt">${esc(L.title())}</h2>`+(L.flow?'':cap)+
+  return`<p class="gkick">${esc(L.kick?L.kick():t('il_h',{i,n:NQ}))}</p><h2 id="gate-qt">${esc(L.title())}</h2>`+(L.flow?'':cap)+
     `<div class="stage s${i}" id="il-st">${body}</div>`+(L.flow?cap:'');}
 function updUI(){
   const L=LS[cur.i];if(!L)return;const c=$('il-cap'),q=$('gate-qt');if(q)q.classList.toggle('clamp',L.flow?!!fPath&&fPath.length>1:cur.b>0);
@@ -3775,11 +3924,14 @@ function atEnd(){const L=LS[cur.i];if(!L)return false;return L.flow?!!fPath&&!fO
 function canNext(){const L=LS[cur.i];return!(L&&L.flow&&fPath&&fOuts(fLast()).length>1);}
 function restage(){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();st.innerHTML=L.html();L.apply(st,cur.b,false);updUI();fitStage(true);
   st.classList.remove('shufin');void st.offsetWidth;st.classList.add('shufin');}
-function summaryHtml(gk){
-  const QS=Array.from({length:NQ},(_,k)=>k+1),lvl=gk==='ok'?'ok':gk==='nn'?'bad':'warn';
+/* o: the lessons this route showed (ls), the answer to "have a strategy?" (has), and whether the six illusions were part of it (ill) */
+function summaryHtml(gk,o){o=o||{ls:[1,2,3,4,5,6],has:'yes',ill:true};
+  const none=o.has==='no',lvl=none?'warn':gk==='nn'?'bad':gk==='ok'?'ok':'warn',ks=o.ls.filter(i=>LS[i]),key=i=>LS[i].key?LS[i].key():t('gq'+i+'_k');
   return`<h2 id="gate-qt">${esc(t('gs_t'))}</h2>
-  <p class="gstest" data-l="${lvl}">${ml(lvl)} ${esc(t('gs_test_'+gk))}</p>
-  <h3>${esc(t('gs_your'))}</h3><ul class="gslist">${QS.map(i=>`<li>${seen[i]?ml('ok'):'<span class="ml" aria-hidden="true">•</span>'}<span>${esc(t('gq'+i+'_k'))}</span></li>`).join('')}</ul>
+  <p class="gstest" data-l="${lvl}">${ml(lvl)} ${esc(t(none?'gs_test_none':'gs_test_'+gk))}</p>
+  ${none?`<h3>${esc(t('gs_ns_h'))}</h3><ol class="glsteps">${[1,2,3].map(i=>`<li><span class="iln">${i}</span><span>${esc(t('gs_ns_'+i))}</span></li>`).join('')}</ol>`:''}
+  ${ks.length?`<h3>${esc(t('gs_your'))}</h3><ul class="gslist">${ks.map(i=>`<li>${seen[i]?ml('ok'):'<span class="ml" aria-hidden="true">•</span>'}<span>${esc(key(i))}</span></li>`).join('')}</ul>`:''}
+  ${o.ill?'':`<div class="rdnudge gsill"><p>${esc(t('gs_ill_p'))}</p><button type="button" class="btn alt" data-gill>${esc(t('gs_ill_go'))}</button></div>`}
   ${gk==='nn'?`<div class="rdnudge"><p>${esc(t('rd_nudge'))}</p><button type="button" class="btn" data-rdgo>${esc(t('rd_nudge_go'))}</button></div>`:''}<h3>${esc(t('gs_rules'))}</h3>${rules()}<p class="small muted">${esc(t('gs_review'))}</p>`;}
 /* tooltip */
 let tcur=null,host=null;
@@ -3811,9 +3963,9 @@ function bind(el){
   el.addEventListener('input',e=>{if(e.target.id==='il-p')cv.profit=parseFloat(e.target.value);else if(e.target.id==='il-b')cv.bal=parseFloat(e.target.value);else return;calcOut();});
   el.addEventListener('change',e=>{if(e.target.id==='il-per'){cv.per=e.target.value;calcOut();}});}
 function init(cb){if(cb)onChange=cb;host=$('gate');bind(host);addEventListener('resize',()=>{if($('fc2'))drawFlow();else fitStage();});addEventListener('scroll',()=>{if(tcur)place(tcur);},{passive:true});addEventListener('resize',()=>{if(tcur)place(tcur);});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});}
-function renderInto(el,i,gk,anim){
+function renderInto(el,i,gk,anim,o){
   hide();stopAnim();const dd=el.querySelector('details.ilcalc'),open=dd?dd.open:false;
-  if(i>NQ){el.innerHTML=summaryHtml(gk);return;}
+  if(!LS[i]){el.innerHTML=summaryHtml(gk,o);return;}
   if(cur.i!==i)enter(i,false);
   el.innerHTML=lessonHtml(i);const d=el.querySelector('details.ilcalc');if(d&&open)d.open=true;calcOut();
   const L=LS[i];
@@ -3835,7 +3987,7 @@ return{init,renderInto,enter,step,canNext,atEnd,title:i=>LS[i]?LS[i].title():'',
 const root=document.documentElement;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const sess={get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}};
-const gate=$('gate'),answers={bt:null,ft:null};
+const gate=$('gate'),answers={has:null,own:null,bt:null,ft:null};
 let lastPlay=null,lastDesk=null;
 const pv=()=>{const s=PLAY.state();return JSON.stringify({wr:s.wr,rr:s.rr,risk:s.risk,n:s.n,t:PLAY.touched()});},dv=()=>{const d=DESK.state();return JSON.stringify({wr:d.wr,rr:d.rr,risk:d.risk,n:d.n,t:DESK.touched()});};
 function toDesk(){if(!deskReady())return;if(pv()!==lastPlay){const v=JSON.parse(pv());DESK.seed(v,v.t);}lastPlay=pv();lastDesk=dv();}
@@ -3880,26 +4032,43 @@ function deskBoot(){
   toDesk();}
 
 /* ----- gate ----- */
-function gateKey(){if(answers.bt===null||answers.ft===null)return null;return answers.bt==='yes'?(answers.ft==='yes'?'ok':'bt'):(answers.ft==='yes'?'ft':'nn');}
+/* the start-up questions, one after another: have a strategy? your own? backtested? forward tested?
+   The answers pick the lessons: no strategy -> the six illusions; someone else's -> "is it legit?"; each missing test -> its lesson.
+   Whoever has done everything goes straight to the summary, where the six illusions stay on offer. */
+const GQ=['has','own','bt','ft'];
+const tm=(k,v)=>t(root.dataset.mode==='desk'&&I18N.en[k+'_x']!==undefined?k+'_x':k,v);
+const qShown=q=>q==='has'||answers.has==='yes'&&(q==='own'||answers.own!==null&&(q==='bt'||answers.bt!==null));
+function gateKey(){if(answers.has==='no')return'nn';if(answers.has!=='yes'||answers.own===null||answers.bt===null||answers.ft===null)return null;return answers.bt==='yes'?(answers.ft==='yes'?'ok':'bt'):(answers.ft==='yes'?'ft':'nn');}
+let seq=['q','sum'],withIll=false,qVis=new Set();
+function route(){const r=[];if(answers.has==='no')r.push(1,2,3,4,5,6);else if(gateKey()){if(answers.own==='no')r.push('lg');if(answers.bt==='no')r.push('bt');if(answers.ft==='no')r.push('ft');if(withIll)r.push(1,2,3,4,5,6);}return r;}
+function buildSeq(){seq=['q',...route(),'sum'];}
+const isLes=n=>n>0&&n<seq.length-1;
+function qRender(){const box=$('gate-qs'),f=document.activeElement,fk=f&&box.contains(f)&&f.dataset.a?[f.closest('[data-q]').dataset.q,f.dataset.a]:null;
+  box.innerHTML=GQ.filter(qShown).map(q=>{const a=answers[q];
+    return`<fieldset class="q gqd${qVis.size&&!qVis.has(q)?' pop':''}" data-q="${q}"><legend>${esc(tm('gq_'+q))}</legend><div class="yn">${['yes','no'].map(v=>`<button type="button" data-a="${v}" aria-pressed="${a===v}">${esc(tm('gqa_'+q+'_'+v))}</button>`).join('')}</div></fieldset>`;}).join('');
+  qVis=new Set(GQ.filter(qShown));
+  if(fk){const b=box.querySelector(`[data-q="${fk[0]}"] [data-a="${fk[1]}"]`);if(b)b.focus({preventScroll:true});}}
 function flagRender(){const k=gate.hidden?gateKey():null,show=k&&k!=='ok';document.querySelectorAll('.testflag').forEach(el=>{el.hidden=!show;el.textContent=show?t('flag_'+k):'';});}
 function gateRender(){
-  gate.querySelectorAll('.q').forEach(q=>{const a=answers[q.dataset.q];q.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(a===b.dataset.a)));});
-  const msg=$('gate-msg'),k=gateKey();
-  if(k){msg.hidden=false;msg.dataset.k=k;
-    msg.innerHTML=`<b>${esc(t('gate_'+k+'_t'))}</b> ${esc(t('gate_'+k+'_p'))}`+(k==='ok'?'':`<ul>${[1,2,3].map(i=>`<li>${esc(t('gate_'+k+'_'+i))}</li>`).join('')}</ul>`);
+  $('gate-ip').textContent=tm('gate_intro');qRender();if(gstep===0)buildSeq();
+  const msg=$('gate-msg'),k=gateKey(),r=route();
+  if(k){msg.hidden=false;msg.dataset.k=r.length?'bt':'ok';
+    msg.innerHTML=answers.has==='no'?`<b>${esc(tm('gr_none_t'))}</b> ${esc(tm('gr_none_p'))}`
+      :!r.length?`<b>${esc(t('gate_ok_t'))}</b> ${esc(t('gate_ok_p'))} ${esc(tm('gr_ok_ill'))}`
+      :`<b>${esc(tm(r.length===1?'gr_one':'gr_many',{n:r.length}))}</b><ul>${r.map(i=>`<li>${esc(ILL.title(i))}</li>`).join('')}</ul>`;
   }else{msg.hidden=true;msg.innerHTML='';}
   stepRender();renderIntro();flagRender();}
-let gstep=0,tapped=false;const GN=ILL.NQ+2;
+let gstep=0,tapped=false;
 try{tapped=localStorage.getItem('jn_tapped')==='1';}catch(e){}
 function stepRender(anim){
   const k=gateKey(),q=gstep>0;$('gate-s0').hidden=q;$('gate-sq').hidden=!q;
-  if(q)ILL.renderInto($('gate-sq'),gstep,k,anim);
+  if(q)ILL.renderInto($('gate-sq'),seq[gstep],k,anim,{ls:seq.slice(1,-1),has:answers.has,ill:seq.includes(1)});
   gate.querySelector('.gate-box').classList.toggle('wide',q);
   navRender();
   gate.setAttribute('aria-labelledby',q?'gate-qt':'gate-title');}
 /* the ‹ › buttons: inside a lesson they step through its parts first, then move to the next step */
 function navRender(){
-  const k=gateKey(),les=gstep>0&&gstep<=ILL.NQ;
+  const k=gateKey(),les=isLes(gstep),GN=seq.length;
   $('gate-step').textContent=t('gw_step',{i:gstep+1,n:GN});
   /* inside a lesson its bar fills part by part, like a story */
   const fill=les?Math.round(ILL.part()*100):100;
@@ -3910,14 +4079,14 @@ function navRender(){
   bk.hidden=gstep===0;bk.textContent=les?'‹':'‹ '+t('gw_back');if(les)bk.setAttribute('aria-label',t('gw_back'));else bk.removeAttribute('aria-label');
   const last=gstep===GN-1,go=$('gate-go');
   /* lessons: one big Continue; it says why when you can't go on yet, and names the next illusion at the end */
-  if(!les)go.textContent=last?t('gw_start'):t('gw_next')+' ›';
+  if(!les)go.textContent=last?t(answers.has==='no'?'gw_start_ex':'gw_start'):t('gw_next')+' ›';
   else if(wait)go.textContent=t('il_tap_fc');
   else if(!ILL.atEnd())go.textContent=t('gw_cont')+' ›';
-  else if(gstep<ILL.NQ)go.innerHTML=`<span class="gnx-k">${esc(t('gw_nextil'))} ›</span><span class="gnx-t">${esc(ILL.title(gstep+1))}</span>`;
+  else if(gstep<GN-2){const nx=seq[gstep+1];go.innerHTML=`<span class="gnx-k">${esc(t(typeof nx==='number'?'gw_nextil':'gw_nextls'))} ›</span><span class="gnx-t">${esc(ILL.title(nx))}</span>`;}
   else go.textContent=t('gw_tosum')+' ›';
   go.disabled=gstep===0?!k:wait;
   const sk=$('gate-skip');sk.hidden=!les;sk.textContent=t('gw_skip_s');}
-function goStep(n){const back=n<gstep;gstep=n;if(n>0&&n<=ILL.NQ)ILL.enter(n,back);stepRender(!back);gate.scrollTop=0;const h=gate.querySelector(gstep?'#gate-qt':'#gate-title');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+function goStep(n){const back=n<gstep;gstep=n;if(isLes(n))ILL.enter(seq[n],back);stepRender(!back);gate.scrollTop=0;const h=gate.querySelector(gstep?'#gate-qt':'#gate-title');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
 /* while a popup is open, everything behind it is inert: no keyboard focus, hidden from screen readers */
 function syncInert(){const sc=$('scope'),g=$('gate'),pi=$('pitch'),rd=$('ready'),fb=$('fb'),top=!sc.hidden?sc:!g.hidden?g:!pi.hidden?pi:!rd.hidden?rd:!fb.hidden&&fb.getAttribute('aria-modal')==='true'?fb:null;
   [...document.body.children].forEach(el=>{if(el.tagName==='SCRIPT'||el.id==='tip'||el.id==='fb-scrim')return;const on=!!top&&el!==top&&!el.contains(top);if(on)el.setAttribute('inert','');else el.removeAttribute('inert');});}
@@ -3932,8 +4101,8 @@ function renderIntro(){
 $('gate-intro').addEventListener('click',e=>{const b=e.target.closest('[data-ro]');if(!b)return;const k=b.dataset.ro;
   intro=k==='help'?2:0;gateRender();gate.scrollTop=0;
   const f=intro?gate.querySelector('#gate-intro [data-ro]'):gate.querySelector('.yn button');if(f)f.focus();});
-function openGate(first){answers.bt=answers.ft=null;gstep=0;intro=first===true?1:0;ILL.reset();gateRender();document.body.classList.add('locked');gate.hidden=false;syncInert();const b=gate.querySelector(intro?'#gate-intro [data-ro]':'.yn button');if(b)b.focus();}
-function closeGate(o){ILL.hide();gate.hidden=true;document.body.classList.remove('locked');syncInert();window.__sfxGate=gateKey();if(gateKey())store.set('jn_gate',JSON.stringify({bt:answers.bt,ft:answers.ft}));flagRender();if(root.dataset.mode==='desk'){if(deskReady())DESK.analyze();}else if(o&&o.ready){PLAY.render();RD.open();}else if((pitchOn()||location.hash==='#pitch')&&store.get('jn_pitch')!=='sent'&&gateKey()!=='nn')openPitch();else{PLAY.render();TOUR&&TOUR.maybe();}}
+function openGate(first){GQ.forEach(q=>{answers[q]=null;});qVis=new Set();withIll=false;gstep=0;intro=first===true?1:0;ILL.reset();gateRender();document.body.classList.add('locked');gate.hidden=false;syncInert();const b=gate.querySelector(intro?'#gate-intro [data-ro]':'.yn button');if(b)b.focus();}
+function closeGate(o){ILL.hide();gate.hidden=true;document.body.classList.remove('locked');syncInert();window.__sfxGate=gateKey();if(gateKey()){store.set('jn_gate',JSON.stringify(answers));if(answers.has==='yes')PLAY.setOther(answers.own==='no');}flagRender();if(root.dataset.mode==='desk'){if(deskReady())DESK.analyze();}else if(o&&o.ready){PLAY.render();RD.open();}else if((pitchOn()||location.hash==='#pitch')&&store.get('jn_pitch')!=='sent'&&gateKey()!=='nn')openPitch();else{PLAY.render();TOUR&&TOUR.maybe();}}
 /* the strategy pitch: after the quiz in Beginner, until someone has sent one from this browser.
    Answers go to a Google Form you own (they land in its Google Sheet); it stays off while PITCH.form is empty.
    form: the long id in the form's share link .../forms/d/e/<id>/viewform
@@ -4204,8 +4373,10 @@ function init(){
 return{init,open,close,refresh,rerender:()=>{if(!$('ready').hidden)render(false);}};
 })();
 RD.init();
-gate.querySelectorAll('.q').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;answers[q.dataset.q]=b.dataset.a;gateRender();}));
-$('gate-go').addEventListener('click',()=>{if(!gateKey())return;if(gstep>0&&gstep<=ILL.NQ&&ILL.step(1))return;if(gstep<GN-1)goStep(gstep+1);else closeGate();});
+$('gate-qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const q=b.closest('[data-q]').dataset.q;answers[q]=b.dataset.a;gateRender();
+  /* bring the next question (or the route and Next) into view */
+  const nx=gate.querySelector('#gate-qs .q.pop')||(gateKey()?$('gate-msg'):null);if(nx&&nx.scrollIntoView)nx.scrollIntoView({block:'nearest',behavior:'smooth'});});
+$('gate-go').addEventListener('click',()=>{if(!gateKey())return;if(isLes(gstep)&&ILL.step(1))return;if(gstep<seq.length-1)goStep(gstep+1);else closeGate();});
 /* story-style taps inside a lesson: a tap finishes a running animation first; otherwise the left 30% goes back, the rest goes on */
 const NOTAP='button,a,input,select,textarea,label,summary,details,[data-itip],[role=button],.gtop,.gnav,.fclab.nx';
 function storyMove(back){
@@ -4223,12 +4394,14 @@ let sw=null;
 gate.addEventListener('touchstart',e=>{sw=gate.classList.contains('stories')&&e.touches.length===1&&!e.target.closest('#fc2,input,textarea,select')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
 gate.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;sw=null;
   if(Math.abs(dx)>60&&Math.abs(dy)<45){ILL.skip();storyMove(dx>0);}},{passive:true});
-$('gate-back').addEventListener('click',()=>{if(gstep>0&&gstep<=ILL.NQ&&ILL.step(-1))return;if(gstep>0)goStep(gstep-1);});
+$('gate-back').addEventListener('click',()=>{if(isLes(gstep)&&ILL.step(-1))return;if(gstep>0)goStep(gstep-1);});
 /* arrow keys step through the lessons too (not while typing in the calculator) */
 document.addEventListener('keydown',e=>{if(gate.hidden||intro||gstep===0||e.defaultPrevented||!(e.target===document.body||gate.contains(e.target))||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea'))return;
   const b=e.key==='ArrowRight'?$('gate-go'):e.key==='ArrowLeft'?$('gate-back'):null;if(!b||b.hidden||b.disabled)return;e.preventDefault();b.click();});
-$('gate-skip').addEventListener('click',()=>goStep(GN-1));
-$('gate-sq').addEventListener('click',e=>{if(e.target.closest('[data-rdgo]'))closeGate({ready:true});});
+$('gate-skip').addEventListener('click',()=>goStep(seq.length-1));
+$('gate-sq').addEventListener('click',e=>{if(e.target.closest('[data-rdgo]'))closeGate({ready:true});
+  /* the six illusions, on request from the summary: they go in before it */
+  else if(e.target.closest('[data-gill]')){const at=seq.length-1;withIll=true;buildSeq();goStep(at);}});
 $('regate').addEventListener('click',openGate);
 
 /* ----- animations: on by default, off by default for people who asked their device for less motion; the choice is remembered ----- */
@@ -4407,7 +4580,8 @@ setDtab(store.get('jn_dtab'),false);
 if(mode==='desk')loadDesk().then(()=>{if(root.dataset.mode==='desk')DESK.analyze();}).catch(()=>{});else PLAY.render();
 /* the start-up popup runs once; after that, people go straight to their numbers (the footer link runs it again) */
 {let g=null;try{g=JSON.parse(store.get('jn_gate')||'null');}catch(e){}
-  if(g&&(g.bt==='yes'||g.bt==='no')&&(g.ft==='yes'||g.ft==='no')){answers.bt=g.bt;answers.ft=g.ft;window.__sfxGate=gateKey();gate.hidden=true;document.body.classList.remove('locked');syncInert();flagRender();if(mode!=='desk'){PLAY.render();TOUR.maybe();}}
+  const yn=v=>v==='yes'||v==='no';
+  if(g&&(g.has==='no'||yn(g.bt)&&yn(g.ft))){answers.has=g.has==='no'?'no':'yes';answers.own=yn(g.own)?g.own:'yes';answers.bt=yn(g.bt)?g.bt:null;answers.ft=yn(g.ft)?g.ft:null;window.__sfxGate=gateKey();gate.hidden=true;document.body.classList.remove('locked');syncInert();flagRender();if(mode!=='desk'){PLAY.render();TOUR.maybe();}}
   else openGate(true);}
 window.__sfx={PLAY,get DESK(){return deskReady()?DESK:null;},loadDesk,setLang,setMode,MISSING};
 /* fetch Expert in the background once the page is idle, so switching is instant (download only; it runs when opened) */

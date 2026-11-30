@@ -17,7 +17,7 @@ Both languages are first-class: English and Thai (ไทย). Thai copy is writt
 
 ## What success looks like
 
-- A beginner finishes the six illusion lessons and enters their own four numbers.
+- A beginner finishes the lessons their answers picked and enters their own four numbers (or, with no strategy yet, tries example numbers).
 - The verdict is understood in one glance ("Fragile", "+13 for every 100 you risk") and the plan says what to change first.
 - An expert can defend or reject a strategy from the dashboard without leaving the page.
 
@@ -25,10 +25,24 @@ Both languages are first-class: English and Thai (ไทย). Thai copy is writt
 
 | Surface | Mode | What matters |
 |---|---|---|
-| Opening pitch and start-up check (gate) | Persuade, then Read | One idea per screen, a clear Continue, no scrolling on a phone |
-| Illusion lessons (gate, steps 2–7) | Read / Experience | The picture carries the point; the caption names it; the reader controls the pace |
+| Opening roast and start-up questions (gate) | Persuade, then Ask | One question at a time; each answer opens the next and shows the route it leads to |
+| Lessons (gate) | Read / Experience | The picture carries the point; the caption names it; the reader controls the pace |
 | Beginner results | Operate | Verdict first, then the plan; example values are always labelled |
 | Expert dashboard | Operate | Density, precision, consistency; every chart explains itself |
+
+## The start-up route
+
+Four yes/no questions, asked one at a time, pick the lessons:
+
+| Answer | Lessons |
+|---|---|
+| No strategy yet | The six illusions, then a "how to get a strategy" summary and the calculator with example numbers |
+| Someone else's strategy | "Is it legit?" (a sales post, one red flag per claim) |
+| Not backtested | Backtest (sample size, tweaking settings, costs) |
+| Not forward tested | Forward test (live costs, your own discipline, comparing) |
+| Yes to everything | Straight to the summary; the six illusions stay on offer there |
+
+Every route ends at the summary and the calculator; a "no" never blocks anyone. Beginner asks in the shaman's playful voice, Expert asks the same questions plainly (`_x` strings). "Someone else's" also switches the calculator to its someone-else's-strategy checks.
 
 ## Constraints
 
