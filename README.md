@@ -1,6 +1,6 @@
 # Jarn Neow (จารย์เหนียว)
 
-**Will your forex strategy survive?** → **[Open the app](https://0xtrvkc.github.io/Jarn-Neow/)**
+**Will your forex strategy survive?** → **[Open the app](https://jarn-neow.vercel.app/)**
 
 Jarn Neow is a free risk-management tool for forex traders. It doesn't look for profits. It asks a different question: *if your numbers are true, how likely is your account to survive, how deep can the falls get, and what position size keeps the risk acceptable?*
 
@@ -12,7 +12,7 @@ Everything runs in your browser from one HTML page plus one script for Expert mo
 
 ## Use it
 
-- **Online:** **[0xtrvkc.github.io/Jarn-Neow](https://0xtrvkc.github.io/Jarn-Neow/)**
+- **Online:** **[jarn-neow.vercel.app](https://jarn-neow.vercel.app/)**
 - **Offline:** after one visit to the online version, the app keeps working without a connection, including any gold months you already tested. You can also download `index.html` and `expert.js` into the same folder and open the page from disk: everything works except the gold playground, and system fonts replace the app's fonts. With `index.html` alone, Beginner mode works and Expert mode says it can't load.
 
 The interface is in **English and Thai (ไทย)**. Switch with the EN / ไทย buttons at the top.

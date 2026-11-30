@@ -268,28 +268,28 @@ html[data-mode=play] .unsetnote .btn{padding:.35rem .9rem}
 .bres{display:inline-flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.25rem .6rem;font-weight:600;font-size:.88em!important;margin:.15rem 0 .35rem!important}
 .bver{display:inline-flex;gap:.25rem;align-items:center;white-space:nowrap}
 .bpb .btn{padding:.35rem .95rem;font-size:.92em}
-.iljump{margin-top:.4rem}
-.ilsub{font-size:1.08rem;color:var(--muted);margin-bottom:1rem}
+
+
 .ilrules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-bottom:.6rem}
 .ilrule{display:flex;gap:.6rem;align-items:flex-start;background:var(--p3);border:2px solid var(--line);border-radius:16px;padding:.7rem .8rem;box-shadow:0 3px 0 var(--line)}
-.ilrule b{line-height:1.3}.iln,.ilsn{display:inline-grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--card);border:2px solid var(--line);font-weight:700}
-.ilsec{border-top:2px dashed var(--grid);padding-top:1.1rem;margin-top:1.2rem}
-.ilsec h3{display:flex;gap:.6rem;align-items:center;font-size:1.3rem}.ilsn{background:var(--p1);color:#fff}
+.ilrule b{line-height:1.3}.iln{display:inline-grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--card);border:2px solid var(--line);font-weight:700}
+
+
 .crowd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.7rem 0}
 .crg{border:2px solid var(--line);border-radius:14px;padding:.65rem .7rem;background:var(--card)}
 .crh b{font-size:1rem}.crdots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:.55rem 0;max-width:260px}
 .cd{display:block;aspect-ratio:1;border-radius:50%;background:var(--none)}.cd[data-c=x10]{background:#ffb000;box-shadow:0 0 0 2px #ffe08a inset}.cd[data-c=up]{background:var(--ok)}.cd[data-c=dn]{background:var(--warn)}.cd[data-c=blow]{background:var(--bad)}
 .crleg{list-style:none;margin:0;padding:0;display:grid;gap:.15rem;font-size:.86rem}.crleg li{display:grid;grid-template-columns:12px 1fr auto;gap:.45rem;align-items:center}.crleg .cd{width:12px}
-.crstat{display:grid;grid-template-columns:1fr auto;gap:.1rem .5rem;margin-top:.5rem;padding-top:.45rem;border-top:2px dashed var(--line);font-size:.86rem}.crstat b{text-align:right}
-.crbtn{margin:.1rem 0 .7rem}.pfshow{font-weight:700;margin:.2rem 0}.pfhide{margin:.2rem 0;padding:.35rem .55rem;border:2px dashed var(--bad);border-radius:10px;font-weight:600}.pfhide p{margin:0}.pfhide .crdots{margin:.45rem 0 .2rem}.cd[data-c=hid]{box-sizing:border-box;background:transparent;border:2px dashed var(--muted);opacity:.75}.crct{font-weight:700;margin:.2rem 0 .3rem}
+
+.crbtn{margin:.1rem 0 .7rem}.cd[data-c=hid]{box-sizing:border-box;background:transparent;border:2px dashed var(--muted);opacity:.75}.crct{font-weight:700;margin:.2rem 0 .3rem}
 @media(max-width:520px){.crowd{grid-template-columns:minmax(0,1fr)}.crdots{max-width:230px}}
-.ilkey{background:var(--soft);border:2px solid var(--line);border-left-width:7px;border-left-color:var(--p2);border-radius:14px;padding:.6rem .8rem;font-weight:600;margin-top:.8rem}
-.ilpair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0 1rem}
-.ilacc{border:2px solid var(--line);border-radius:16px;padding:.8rem;background:var(--soft)}
-.ilacc-h{display:flex;justify-content:space-between;gap:.5rem;font-weight:600}.ilacc-h b{font-size:1.15rem}
-.ilbar{height:26px;border:2px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin:.5rem 0}.ilbar i{display:block;height:100%}
-.ilacc-r{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}.ilbig{font-size:2rem;font-weight:700;line-height:1}.ilbig small{font-size:.9rem;color:var(--muted);font-weight:600}
-.ilacc p{margin:.4rem 0 0}
+
+
+
+
+
+
+
 .ilcalc{border:2px solid var(--line);border-radius:16px;padding:.7rem .9rem;background:var(--card);margin-top:.4rem}
 .ilcalc-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-bottom:.7rem}.ilcalc-f label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92em}
 .ilcalc-f .numwrap{width:100%}.ilcalc-f .numwrap input{width:100%;text-align:left}
@@ -335,12 +335,12 @@ html[data-mode=desk] .fc2{--fcl:var(--muted)}
 .fcn.fq{background:var(--p3);color:#2a0a45;border-radius:20px}
 .fcn.ghost{background:transparent;border-style:dashed;color:var(--muted)}
 .fcn.end{border-width:3px}.fcn.end.bad{background:#ffdcdc}.fcn.end.warn{background:#fff1cc}.fcn.end.ok{background:#d6f5e4}.fcn.end.meh{background:var(--soft)}
-.fca{align-self:center;width:3px;height:22px;background:var(--line);position:relative;margin-bottom:6px}
-.fca::after{content:"";position:absolute;left:-5px;bottom:-7px;border:6.5px solid transparent;border-top:8px solid var(--line);border-bottom:0}
-.fcbr{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.6rem 0 .2rem;position:relative;padding-top:.8rem;border-top:3px solid var(--line)}
-.fcb{display:flex;flex-direction:column;align-items:stretch}
-.fcl{align-self:center;font-size:.78rem;font-weight:700;background:var(--line);color:var(--card);border-radius:99px;padding:.1rem .6rem;margin-bottom:.45rem}
-.fcb>.fcn{width:100%;max-width:none}
+
+
+
+
+
+
 .itp{cursor:help;transition:transform .1s}.itp:hover,.itp.on{outline:3px solid var(--p5);outline-offset:2px}
 .ktip p{margin:.35rem 0 0}.ktip .kt{display:block;font-size:1.05rem}.ktip .tex,.helptxt .tex{background:rgba(255,255,255,.13);border-radius:10px;padding:.45rem .6rem;margin-top:.5rem}
 .helptxt p{margin:0}.helptxt .tex{background:var(--card);border:2px solid var(--line)}
@@ -348,9 +348,9 @@ html[data-mode=desk] .fc2{--fcl:var(--muted)}
 #inputs .field.kon{background:var(--soft);box-shadow:inset 0 0 0 2px var(--p5)}
 #inputs .frow label{cursor:help}
 .itip{position:fixed;z-index:120;background:#2a0a45;color:#fff;border-radius:14px;padding:.7rem .9rem;font-size:.92rem;line-height:1.5;box-shadow:0 8px 24px rgba(18,4,32,.35);pointer-events:none}
-@media (max-width:760px){.ilrules,.ilpair,.ilcalc-f,.ilres{grid-template-columns:1fr}.ilcrow{grid-template-columns:6.5rem minmax(0,1fr) 7.5rem;gap:.4rem;font-size:.9em}
- .fcbr{grid-template-columns:1fr;border-top:0;padding-top:0;gap:.6rem}.fcb{border-left:3px solid var(--line);padding-left:.7rem}.fcl{align-self:flex-start}
- .ilqgrid{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.ilq{padding:.55rem;min-height:0}.ilq b{font-size:1rem}.ilqa{max-width:4.5rem}}
+@media (max-width:760px){.ilrules,.ilcalc-f,.ilres{grid-template-columns:1fr}.ilcrow{grid-template-columns:6.5rem minmax(0,1fr) 7.5rem;gap:.4rem;font-size:.9em}
+ 
+ }
 .pi .pv{margin:.5rem 0 .2rem;background:var(--bg);border:1px solid var(--line);padding:.5rem .6rem}
 .pvc svg{max-height:190px}
 .pvh{display:grid;gap:.3rem;margin:.15rem 0}.pvr{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 5.2rem;gap:.5rem;align-items:center;font-size:.8rem}
@@ -578,7 +578,7 @@ html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{anima
 .rcr{position:absolute;bottom:4px;transform:translateX(-50%);display:grid;justify-items:center;transition:left .45s cubic-bezier(.4,1.3,.6,1)}
 .rcr i{font-style:normal;font-size:1.7rem;line-height:1;display:block;transform:scaleX(-1)}.rcr em{font-style:normal;font-weight:700;font-size:.68rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rcr.win i::after{content:"👑";position:absolute;top:-.8em;left:50%;transform:translateX(-50%) scaleX(-1);font-size:.8em}.rcr.sad i{filter:grayscale(.6)}
-.rcp{position:absolute;top:0;transform:translateX(-50%);font-weight:800;font-size:.8rem;opacity:0;pointer-events:none}.rcp[data-s=up]{color:var(--okInk,var(--ok))}.rcp[data-s=dn]{color:var(--bad)}
+.rcp{position:absolute;top:0;transform:translateX(-50%);font-weight:800;font-size:.8rem;opacity:0;pointer-events:none}.rcp[data-s=up]{color:var(--okInk,var(--ok))}.rcp[data-s=dn]{color:#c42b31}
 .rcp.on{animation:rcp .5s ease both}@keyframes rcp{0%{opacity:0;transform:translate(-50%,8px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
 .rcx{position:relative;height:1.3rem;margin-left:1.9rem}.rcx span{position:absolute;transform:translateX(-50%);font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .fci{display:block;font-size:1.35rem;line-height:1.1}
@@ -600,6 +600,29 @@ html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{anima
 .pfhid{border:2px dashed var(--bad);border-radius:12px;padding:.45rem;font-size:.85rem;opacity:.85}.pfhid .crdots{gap:3px;margin:.35rem 0 0}
 html.noanim .acg-g i,html.noanim .bx.on .acg-e,html.noanim .pft.bx.on .pft-d .cd,html.noanim .bx.on .pfc,html.noanim .rcp.on,html.noanim .fcwk.end{animation:none!important}
 html.noanim .rcr,html.noanim .fcwk,html.noanim .crdots .cd{transition:none}
+/* skip button in the nav bar while a lesson animates (shows after a short delay, so quick moves don't flash it) */
+.ilskip{position:absolute;bottom:calc(100% + .5rem);left:50%;translate:-50% 0;z-index:4;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);border:2px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;padding:.35rem .8rem;cursor:pointer;animation:skipin .2s .45s both}
+@keyframes skipin{from{opacity:0;transform:translateY(4px)}}
+html.noanim .ilskip{animation:none}
+#gate-qt:focus{outline:none}
+#il-st{cursor:default}
+/* colour-blind help: "behind" dots are rings, not filled, so they differ from "ahead" by shape too */
+.s3 .cd[data-c=dn],.crleg .cd[data-c=dn]{background:transparent;box-shadow:inset 0 0 0 3px var(--warn)}
+.pft-d .cd[data-c=blow]{background:transparent;box-shadow:inset 0 0 0 2.5px var(--bad)}
+/* phones: keep each part close to one screen */
+@media(max-width:520px){
+  #gate:has(#il-st) #gate-qt{font-size:1.2rem;line-height:1.25}
+  .bcap{min-height:0;padding:.45rem .7rem;margin:.35rem 0 .5rem;font-size:.95rem;line-height:1.35}
+  #gate:has(.stage.s2) .bcap{min-height:2.75em}
+  .crtk b{font-size:1.6rem}
+  .s3 .crowd{margin:.4rem 0}.s3 .crdots{gap:2px;margin:.35rem 0}
+  .s3 .crsv{flex-wrap:wrap;gap:0 .3rem;padding-top:.25rem}.s3 .crsv span{font-size:.72rem}.s3 .crsv b{font-size:1.05rem;white-space:nowrap}
+  .rc{margin:.3rem 0 .4rem}.rcl{height:46px}.rcr i{font-size:1.45rem}
+  .mth{gap:.35rem}.mbars{height:56px}.mlab{font-size:.85rem}
+  .s4 .q4{margin-top:.3rem}.s4 .qc{padding:.45rem .5rem;min-height:4.6rem;gap:.1rem}.s4 .qc b{font-size:.9rem}.s4 .qc span{font-size:.78rem;line-height:1.25}
+  .pft-d .cd{width:10px}.pfun{gap:.3rem}
+  .pfpost{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}.pfhid{font-size:.78rem;padding:.4rem}
+}
 .stage{position:relative;margin:.3rem 0 .2rem}
 .bx{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .bx.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
@@ -617,9 +640,9 @@ html.noanim .stage *,html.noanim .bcap,html.noanim .bdots *{transition:none!impo
 .bigamt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem .8rem;margin:.2rem 0 .9rem;text-align:center}
 .bigamt b{font-size:3.2rem;line-height:1;color:var(--okInk,var(--ok));font-variant-numeric:tabular-nums}
 .bigamt>span{font-weight:700;color:var(--muted)}
-.bigq{border:2px dashed var(--muted);border-radius:99px;padding:.1rem .7rem;transition:opacity .4s}.bigq.on{opacity:.45}
-.ilpair>.bx{display:grid}
-.s1 .ilbar i,.ilcb i{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+
+.ilcb i{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 /* 3: who is still in the game */
 .crtk{text-align:center;font-weight:700;margin:0;color:var(--muted)}.crtk b{font-size:2rem;color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block;min-width:3ch}
 .crsv{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-weight:700;border-top:2px dashed var(--line);padding-top:.4rem}.crsv b{font-size:1.5rem;font-variant-numeric:tabular-nums}
@@ -632,7 +655,7 @@ html.noanim .stage *,html.noanim .bcap,html.noanim .bdots *{transition:none!impo
 /* 4: twelve months */
 .mth{display:grid;gap:.9rem;margin:.2rem 0 .6rem}
 .mrow{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 4.4rem;gap:.6rem;align-items:center}
-.mlab{font-size:.95rem}.mtot{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;font-size:1.1rem}.mtot[data-s=up]{color:var(--okInk,var(--ok))}.mtot[data-s=dn]{color:var(--bad)}
+.mlab{font-size:.95rem}.mtot{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;font-size:1.1rem}.mtot[data-s=up]{color:var(--okInk,var(--ok))}.mtot[data-s=dn]{color:#c42b31}
 .mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:104px;position:relative;border-radius:10px;background:var(--soft);padding:0 3px}
 .mbars::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--grid)}
 .mb{position:relative}.mb i{position:absolute;left:10%;right:10%;border-radius:3px;transform:scaleY(0);transition:transform .35s ease}
@@ -1978,13 +2001,10 @@ tip_ruin_w:"How big a fall from your starting balance counts as “blown”.",ti
 tip_sims_w:"How many random futures are simulated for the main results. It is fixed at 10,000.",tip_sims_y:"More futures give steadier numbers. At 10,000, results barely change from one run to the next.",tip_sims_e:"A 2% chance of ruin means about 200 of the 10,000 futures fell to the ruin level.",
 tip_net_w:"Whether results from your file include swap and commission (net) or ignore them (gross, price movement only).",tip_net_y:"Net is what actually reached your account, so it is the honest choice.",tip_net_e:"A trade made 100 pips but paid $5 in swap. Gross counts only the 100 pips; net also subtracts the $5.",
 tip_sym_w:"Which instrument from your file to analyse. One SL distance applies at a time, so instruments are analysed one by one.",tip_sym_y:"Pips mean different things on different instruments, so mixing them would give wrong R values.",tip_sym_e:"Your file has GOLD and EURUSD. Pick GOLD and enter its SL in points, then switch to EURUSD and enter its SL in pips.",
-il_jump:"Before you start: don't be fooled by big profits",il_title:"Don't be fooled by big numbers",il_sub:"Social media is full of huge profits. Here is how to see through them.",
 il_r1:"A money amount means nothing until you know the account size.",il_r1_tip:"Always ask: what percent of the account is that? $1,000 can be 0.1% or 100%.",
 il_r2:"If it's a lot, it isn't consistent.",il_r2_tip:"Huge percentages come from huge risk, and huge risk sooner or later brings huge losses.",
 il_r3:"If it's consistent, it isn't a lot.",il_r3_tip:"Traders who last usually make a few percent a month. It sounds small, but it adds up over the years.",
-il_hover:"Tip: hover over (or tap) any box, bar or chart in this section to see an explanation.",
-il_s1_t:"Money means nothing without the account size",il_s1_p:"Two traders each made $1,000 today. Same money, very different stories:",
-il_acc_a:"Small account",il_acc_b:"Big account",il_made:"Made",il_perday:"in a day",
+il_acc_a:"Small account",il_acc_b:"Big account",il_perday:"in a day",
 il_acc_a_m:"That's about {m} a month. Almost nobody can keep this up.",il_acc_b_m:"About {m} a month (0.1% × 22 trading days). Small, steady and believable.",
 il_acc_a_tip:"$1,000 on a $10,000 account is 10% in one day. To make that, the trader had to risk a big slice of the account, so a bad day can lose just as much.",
 il_acc_b_tip:"$1,000 on $1,000,000 is only 0.1%. It sounds impressive in dollars, but it's a small, normal result. The bar shows how thin that slice really is.",
@@ -1992,27 +2012,16 @@ il_calc_t:"Check any claim yourself",il_calc_p:"Profit",il_calc_b:"Account size"
 il_res_per:"Per {per}",il_res_month:"Per month (about)",il_res_year:"Per year (about)",
 il_v_ok:"Realistic, if it lasts 12 months or more.",il_v_warn:"Strong. Ask how much they risked per trade and how big their losses were.",il_v_bad:"Huge. Results this big almost never last: ask for 12+ months of history, losses included.",
 il_calc_note:"Rough guide: a month counts as 22 trading days, and gains are not compounded.",il_calc_err:"Enter a profit of 0 or more and an account size above 0.",
-il_s2_t:"10% a day can't last",il_s2_p:"If someone really made 10% every trading day, $1,000 would grow like this:",
-il_c_week:"After 1 week",il_c_month:"After 1 month",il_c_3m:"After 3 months",il_c_6m:"After 6 months",il_c_year:"After 1 year",il_million:"million",il_billion:"billion",il_trillion:"trillion",
-il_c_tip_week:"1 week = 5 trading days. 10% a day compounds: each day's gain is added to the balance, so the next 10% is taken from a bigger number. $1,000 is already $1,611, up 61% in one week.",
-il_c_tip_month:"1 month = about 22 trading days. $1,000 becomes $8,140, about 8 times the money in one month. Many professional traders would be happy with 10–20% in a whole year.",
-il_c_tip_3m:"3 months = about 66 trading days. $1,000 becomes over half a million dollars. The bar jumps here because compounding speeds up: the bigger the balance, the bigger each 10% day.",
-il_c_tip_6m:"6 months = about 132 trading days. $1,000 becomes $291 million. To keep going, every trade would need to be huge, far bigger than the market can easily absorb.",
-il_c_tip_year:"1 year = about 250 trading days. $1,000 becomes $22.3 trillion, dozens of times more than the richest person in the world owns. This is why '10% a day' can't be a repeatable skill.",
+il_million:"million",il_billion:"billion",il_trillion:"trillion",
 il_c_tip:"10% a day compounds: each day's gain is added to the balance, and the next day grows from the bigger number. Over about 250 trading days a year, $1,000 becomes trillions.",
-il_c_axis:"The bars use a stretched (log) scale; on a normal scale the first four would be invisible.",
 il_s2_k:"That's more money than the richest person in the world owns. Nobody has ever done it, so a “10% a day” screenshot shows a lucky streak, not a skill that repeats.",
-il_s3_t:"Same trades, different size",il_s3_p:"Two traders take exactly the same 40 trades: 18 winners paying 1.5R and 22 losers. One risks 20% of the account per trade, the other 1%.",
-il_st_t:"Account balance after each trade",il_st_x:"trade #",il_st_start:"start",il_st_peak:"Screenshot: {x}",il_st_hi:"20% risk per trade (the screenshot trader)",il_st_lo:"1% risk per trade (the steady trader)",
-il_st_tip:"Each line is the account balance after every trade. Big risk makes the good run look amazing and the bad run catastrophic. Small risk makes both boring, and boring is what survives.",
-il_s3_k:"The +465% screenshot was real. So was the 92% fall after it, and that account ended below where it started. The steady trader never had a screenshot to post, and finished ahead.",
-il_s4_t:"Big or steady: pick one",il_s4_p:"Every profit claim lands in one of these four boxes.",
+il_s4_p:"Every profit claim lands in one of these four boxes.",
 il_q_y:"How steady?",il_q_steady_s:"Steady",il_q_jumpy_s:"Up & down",il_q_small_s:"Small",il_q_big_s:"Big (10%+ a month)",il_q_x:"How big each month?",il_q_steady:"Steady month after month",il_q_jumpy:"Big ups and downs",il_q_small:"Small (a few % a month)",il_q_big:"Big (10%+ a month)",
 il_q_pro:"Professional",il_q_pro_s:"A few % a month, year after year.",il_q_pro_tip:"This is what long-term traders look like: small, boring gains that add up. Most professionals would be very happy here.",
 il_q_none:"Doesn't exist",il_q_none_s:"Big and steady at the same time.",il_q_none_tip:"Anyone who made 10%+ every month without big losses would soon be one of the richest people on earth. When a claim lands here, something is hidden: the losses, the risk, or the truth.",
 il_q_noedge:"No real edge",il_q_noedge_s:"Small gains, big swings.",il_q_noedge_tip:"Lots of ups and downs that add up to very little. Usually there is no real edge yet, so keep testing before risking more.",
 il_q_gamble:"Gambling",il_q_gamble_s:"Huge months, then huge losses.",il_q_gamble_tip:"Big risk produces big months and big crashes. Social media mostly shows the big months. Over time, this box usually ends with a blown account.",
-il_s5_t:"Someone shows a big profit. What do you ask?",il_s5_p:"Follow the arrows from the top. Hover over (or tap) any box for more.",
+il_s5_t:"Someone shows a big profit. What do you ask?",
 il_f_start:"You see a big profit",il_f_start_tip:"A screenshot, a video, a signal group, a friend. It always starts the same way: a number that looks amazing.",
 il_f_q1:"Is it shown in money ($) or percent (%)?",il_f_q1_tip:"Money amounts are easy to make look big. Percent tells you how hard the account was really working.",
 il_f_swipe:"The chart is shrunk to fit. Tap any box to read it.",il_f_l_money:"Money ($)",il_f_l_pct:"Percent (%)",il_f_l_yes:"Yes",il_f_l_no:"No",
@@ -2028,27 +2037,19 @@ il_f_q4:"Steady for 12+ months?",il_f_q4_tip:"Consistency is the proof. A small 
 il_f_e_real:"Realistic and believable.",il_f_e_real_tip:"Small, steady results over a long time are what real skill looks like. Still check the risk per trade.",
 il_f_e_wait:"Too early to tell. Keep watching.",il_f_e_wait_tip:"Maybe skill, maybe luck. Only more months will tell, so don't risk money on it yet.",
 gw_step:"Step {i} of {n}",gw_next:"Next",gw_back:"Back",gw_start:"Start: fill in my numbers",gw_skip:"Seen this before? Skip to the summary",
-gq_h:"Spot the illusion {i} of {n}",
-gq1:"A trader made $1,000 today. Is that a lot?",gq1_a:"Yes, $1,000 a day is a lot",gq1_b:"I can't tell yet",gq1_r:"Right. It depends on the size of the account.",gq1_w:"Not quite. It depends on the size of the account.",gq1_k:"A money amount means nothing until you know the account size.",
-gq2:"Someone shows +10% in one day. Could they keep doing that every day?",gq2_a:"Yes, with a good strategy",gq2_b:"No, nobody can",gq2_r:"Right. Nobody can.",gq2_w:"Not quite. Nobody can.",gq2_k:"If it's a lot, it isn't consistent: 10% a day can't last.",
-gq3:"Two traders took exactly the same 40 trades. One of them posted a +465% screenshot. Who had more money at the end?",gq3_a:"The trader with the screenshot",gq3_b:"The trader with no screenshot",gq3_r:"Right. The steady trader finished ahead.",gq3_w:"Not quite. The steady trader finished ahead.",gq3_k:"Big screenshots come from big risk, and big risk gives the profit back.",
-gq4:"Which result is more believable?",gq4_a:"+50% last month",gq4_b:"+3% a month for 2 years",gq4_r:"Right. Steady beats big.",gq4_w:"Not quite. Steady beats big.",gq4_k:"If it's consistent, it isn't a lot.",
-gq5:"Someone shows you $5,000 profit in one day. What should you ask first?",gq5_a:"Which strategy do you use?",gq5_b:"How big is your account, and how long have you done this?",gq5_r:"Right. Account size and time come first.",gq5_w:"Not quite. Account size and time come first.",gq5_k:"Ask for the account size and 12+ months of results, losses included.",
+gq1:"A trader made $1,000 today. Is that a lot?",gq1_k:"A money amount means nothing until you know the account size.",
+gq2:"Someone shows +10% in one day. Could they keep doing that every day?",gq2_k:"If it's a lot, it isn't consistent: 10% a day can't last.",
+gq3:"Two traders took exactly the same 40 trades. One of them posted a +465% screenshot. Who had more money at the end?",gq3_k:"Big screenshots come from big risk, and big risk gives the profit back.",
+gq4:"Which result is more believable?",gq4_k:"If it's consistent, it isn't a lot.",
+gq5_k:"Ask for the account size and 12+ months of results, losses included.",
 gs_t:"Before you start",gs_score:"You spotted {x} of {y} illusions.",gs_your:"What to remember",gs_rules:"The three rules",gs_review:"You can go through this check again any time from the link at the bottom of the page.",
 gs_test_ok:"Testing: you have backtested and forward tested. Use your forward-test numbers.",gs_test_bt:"Testing: backtest only. Your numbers may be overfit, so treat the results as optimistic.",gs_test_ft:"Testing: forward test only. A small sample may be luck, so treat the results with care.",gs_test_nn:"Testing: not done yet. Treat every result as an illustration, not evidence.",
 regate:"Go through the start-up check again",
-gq3:"Two groups of traders use the same strategy. One group risks 20% per trade, the other 1%. Which group is more likely to make money?",gq3_a:"The 20% group",gq3_b:"The 1% group",
-gq3_r:"Right. A few in the 20% group got rich, but many more lost money.",gq3_w:"Not quite. A few in the 20% group got rich, but many more lost money.",
+gq3:"Two groups of traders use the same strategy. One group risks 20% per trade, the other 1%. Which group is more likely to make money?",
 gq3_k:"Big risk turns a good strategy into a lottery: a few huge winners and many blown accounts. Small risk lets the edge work for almost everyone.",
-il_s3_p:"Same strategy, same trades, 200 trades each. The only difference is the risk. Each dot is one trader.",
-il_cr_hi:"Risk 20% per trade",il_cr_lo:"Risk 1% per trade",il_cr_x10:"Grew 10× or more",il_cr_up:"Ended ahead",il_cr_dn:"Ended behind",il_cr_blow:"Lost 90% or more",
-il_cr_mid:"Trader in the middle",il_cr_best:"Luckiest",il_cr_worst:"Unluckiest",il_cr_shuffle:"Shuffle: 100 new traders",il_cr_t:"The trader in the middle of each group, every 10 trades",il_cr_x:"trade #",
-il_cr_a_tip:"Each dot is one trader risking 20% per trade. Gold dots grew the account 10 times or more: those are the screenshots you see online. Red dots lost 90% or more. Nobody can tell in advance which dot they will be.",
-il_cr_b_tip:"The same strategy and the same trades, at 1% per trade. No dot gets rich quickly, but almost every one ends ahead, and none come close to blowing up.",
-il_cr_line_tip:"Each line follows the trader exactly in the middle of the group: half did better, half did worse. At 20% the middle trader drifts down even though the strategy wins over time, because a 20% loss needs a 25% gain just to get back. At 1% the middle trader climbs slowly.",
-il_s3_k:"Yes, a few 20% traders got rich: {x10} of 100 grew 10× or more. But {behind} of 100 lost money, and {blow} lost almost everything. In the 1% group, {aheadB} of 100 made money.",
-gq4:"What makes a trading result believable?",gq4_a:"How big the return is",gq4_b:"Whether it repeats, month after month",
-gq4_r:"Right. Consistency is what makes a result believable.",gq4_w:"Not quite. Consistency is what makes a result believable.",
+il_cr_hi:"Risk 20% per trade",il_cr_lo:"Risk 1% per trade",
+il_cr_shuffle:"Shuffle: 100 new traders",
+gq4:"What makes a trading result believable?",
 gq4_k:"One result proves little. Results that repeat over many months are what count.",
 il_s4_p:"A big month can be real, and so can a small one. One month alone can't tell skill from luck; what happens over many months can. Where a trader lands over time:"
 },
@@ -2420,13 +2421,10 @@ tip_ruin_w:"พอร์ตลดลงจากยอดเริ่มต้�
 tip_sims_w:"จำนวนอนาคตแบบสุ่มที่ใช้จำลองผลหลัก คงที่ที่ 10,000",tip_sims_y:"ยิ่งจำลองมาก ตัวเลขยิ่งนิ่ง ที่ 10,000 ผลแทบไม่เปลี่ยนเมื่อรันใหม่",tip_sims_e:"โอกาสพอร์ตแตก 2% หมายถึงราว 200 จาก 10,000 อนาคตตกถึงระดับพอร์ตแตก",
 tip_net_w:"ผลจากไฟล์จะรวม Swap และคอมมิชชั่น (สุทธิ) หรือไม่รวม (ก่อนหัก ดูแค่การเคลื่อนไหวของราคา)",tip_net_y:"แบบสุทธิคือเงินที่เข้าบัญชีจริง จึงเป็นตัวเลือกที่ตรงความจริงกว่า",tip_net_e:"ไม้หนึ่งได้ 100 pips แต่เสีย Swap $5 แบบก่อนหักนับแค่ 100 pips แบบสุทธิหัก $5 ออกด้วย",
 tip_sym_w:"เลือกสินค้าจากไฟล์ที่จะวิเคราะห์ ใช้ระยะ SL ได้ทีละค่า จึงวิเคราะห์ทีละสินค้า",tip_sym_y:"Pips ของแต่ละสินค้ามีความหมายต่างกัน ถ้ารวมกันค่า R จะผิด",tip_sym_e:"ไฟล์มี GOLD และ EURUSD เลือก GOLD แล้วใส่ SL เป็น points จากนั้นเปลี่ยนเป็น EURUSD แล้วใส่ SL เป็น pips",
-il_jump:"ก่อนเริ่ม: อย่าหลงเชื่อกำไรก้อนโต",il_title:"อย่าหลงเชื่อตัวเลขใหญ่ๆ",il_sub:"โซเชียลมีเดียเต็มไปด้วยกำไรมหาศาล นี่คือวิธีมองให้ทะลุ",
 il_r1:"จำนวนเงินไม่มีความหมาย จนกว่าจะรู้ขนาดพอร์ต",il_r1_tip:"ถามเสมอว่า คิดเป็นกี่เปอร์เซ็นต์ของพอร์ต $1,000 อาจเป็น 0.1% หรือ 100% ก็ได้",
 il_r2:"ถ้ากำไรเยอะ มักไม่สม่ำเสมอ",il_r2_tip:"เปอร์เซ็นต์ที่สูงมากมาจากความเสี่ยงที่สูงมาก และความเสี่ยงสูงมากจะนำมาซึ่งขาดทุนก้อนใหญ่ไม่ช้าก็เร็ว",
 il_r3:"ถ้าสม่ำเสมอ มักไม่ได้เยอะ",il_r3_tip:"เทรดเดอร์ที่อยู่รอดได้นานมักทำได้ไม่กี่เปอร์เซ็นต์ต่อเดือน ฟังดูน้อย แต่สะสมไปหลายปีก็มาก",
-il_hover:"เคล็ดลับ: ชี้เมาส์ (หรือแตะ) ที่กล่อง แท่ง หรือกราฟใดก็ได้ในส่วนนี้ เพื่อดูคำอธิบาย",
-il_s1_t:"จำนวนเงินไม่มีความหมาย ถ้าไม่รู้ขนาดพอร์ต",il_s1_p:"เทรดเดอร์สองคนได้กำไรคนละ $1,000 วันนี้ เงินเท่ากัน แต่เรื่องราวต่างกันมาก:",
-il_acc_a:"พอร์ตเล็ก",il_acc_b:"พอร์ตใหญ่",il_made:"ได้กำไร",il_perday:"ในหนึ่งวัน",
+il_acc_a:"พอร์ตเล็ก",il_acc_b:"พอร์ตใหญ่",il_perday:"ในหนึ่งวัน",
 il_acc_a_m:"เท่ากับราว {m} ต่อเดือน แทบไม่มีใครทำแบบนี้ได้ต่อเนื่อง",il_acc_b_m:"ราว {m} ต่อเดือน (0.1% × 22 วันเทรด) เล็ก สม่ำเสมอ และน่าเชื่อ",
 il_acc_a_tip:"$1,000 จากพอร์ต $10,000 คือ 10% ในวันเดียว จะทำแบบนี้ได้ต้องเสี่ยงพอร์ตก้อนใหญ่ วันที่แย่จึงเสียได้มากพอๆ กัน",
 il_acc_b_tip:"$1,000 จาก $1,000,000 คือแค่ 0.1% พูดเป็นดอลลาร์แล้วฟังดูเยอะ แต่เป็นผลลัพธ์ปกติที่เล็กมาก แถบนี้แสดงให้เห็นว่าส่วนนั้นบางแค่ไหน",
@@ -2434,27 +2432,16 @@ il_calc_t:"ตรวจตัวเลขที่เห็นด้วยตั
 il_res_per:"ต่อ{per}",il_res_month:"ต่อเดือน (โดยประมาณ)",il_res_year:"ต่อปี (โดยประมาณ)",
 il_v_ok:"สมจริง ถ้าทำได้ต่อเนื่อง 12 เดือนขึ้นไป",il_v_warn:"สูง ถามว่าเสี่ยงไม้ละเท่าไร และขาดทุนหนักสุดเท่าไร",il_v_bad:"สูงมาก ผลลัพธ์ขนาดนี้แทบไม่เคยอยู่นาน ขอดูประวัติ 12 เดือนขึ้นไป รวมช่วงขาดทุนด้วย",
 il_calc_note:"เป็นการประมาณคร่าวๆ: นับ 1 เดือนเป็น 22 วันเทรด และไม่คิดกำไรทบต้น",il_calc_err:"ใส่กำไรตั้งแต่ 0 ขึ้นไป และขนาดพอร์ตมากกว่า 0",
-il_s2_t:"กำไร 10% ต่อวันอยู่ได้ไม่นาน",il_s2_p:"ถ้ามีคนทำกำไรได้ 10% ทุกวันเทรดจริงๆ เงิน $1,000 จะโตแบบนี้:",
-il_c_week:"หลัง 1 สัปดาห์",il_c_month:"หลัง 1 เดือน",il_c_3m:"หลัง 3 เดือน",il_c_6m:"หลัง 6 เดือน",il_c_year:"หลัง 1 ปี",il_million:"ล้าน",il_billion:"พันล้าน",il_trillion:"ล้านล้าน",
-il_c_tip_week:"1 สัปดาห์ = 5 วันเทรด 10% ต่อวันเป็นแบบทบต้น: กำไรแต่ละวันบวกเข้าพอร์ต 10% ของวันถัดไปจึงคิดจากยอดที่ใหญ่ขึ้น เงิน $1,000 กลายเป็น $1,611 แล้ว เพิ่มขึ้น 61% ในสัปดาห์เดียว",
-il_c_tip_month:"1 เดือน = ประมาณ 22 วันเทรด เงิน $1,000 กลายเป็น $8,140 หรือประมาณ 8 เท่าในเดือนเดียว เทรดเดอร์มืออาชีพจำนวนมากพอใจแล้วถ้าได้ 10–20% ตลอดทั้งปี",
-il_c_tip_3m:"3 เดือน = ประมาณ 66 วันเทรด เงิน $1,000 กลายเป็นมากกว่าครึ่งล้านดอลลาร์ แท่งกราฟพุ่งขึ้นตรงนี้เพราะการทบต้นเร่งตัว: ยิ่งพอร์ตใหญ่ กำไร 10% ของแต่ละวันก็ยิ่งใหญ่",
-il_c_tip_6m:"6 เดือน = ประมาณ 132 วันเทรด เงิน $1,000 กลายเป็น $291 ล้าน ถ้าจะทำต่อ ทุกออเดอร์ต้องใหญ่มาก จนตลาดรับได้ยาก",
-il_c_tip_year:"1 ปี = ประมาณ 250 วันเทรด เงิน $1,000 กลายเป็น $22.3 ล้านล้าน มากกว่าทรัพย์สินของคนที่รวยที่สุดในโลกหลายสิบเท่า นี่คือเหตุผลที่ '10% ต่อวัน' ไม่ใช่ฝีมือที่ทำซ้ำได้",
+il_million:"ล้าน",il_billion:"พันล้าน",il_trillion:"ล้านล้าน",
 il_c_tip:"10% ต่อวันเป็นแบบทบต้น: กำไรแต่ละวันบวกเข้าพอร์ต แล้ววันถัดไปก็โตจากยอดที่ใหญ่ขึ้น ใน 1 ปีมีราว 250 วันเทรด เงิน $1,000 จะกลายเป็นหลายล้านล้าน",
-il_c_axis:"แถบใช้สเกลแบบยืด (log) ถ้าใช้สเกลปกติ สี่แถบแรกจะมองไม่เห็นเลย",
 il_s2_k:"นั่นคือเงินมากกว่าที่คนรวยที่สุดในโลกมีเสียอีก ยังไม่เคยมีใครทำได้ ภาพหน้าจอ “กำไร 10% ต่อวัน” จึงเป็นแค่ช่วงโชคดี ไม่ใช่ฝีมือที่ทำซ้ำได้",
-il_s3_t:"ไม้เดียวกัน ขนาดต่างกัน",il_s3_p:"เทรดเดอร์สองคนเทรด 40 ไม้เหมือนกันทุกไม้: ชนะ 18 ไม้ ไม้ละ 1.5R และแพ้ 22 ไม้ คนหนึ่งเสี่ยงไม้ละ 20% ของพอร์ต อีกคนเสี่ยง 1%",
-il_st_t:"ยอดพอร์ตหลังแต่ละไม้",il_st_x:"ไม้ที่",il_st_start:"เริ่มต้น",il_st_peak:"ภาพหน้าจอ: {x}",il_st_hi:"เสี่ยงไม้ละ 20% (เทรดเดอร์สายอวดภาพหน้าจอ)",il_st_lo:"เสี่ยงไม้ละ 1% (เทรดเดอร์สายสม่ำเสมอ)",
-il_st_tip:"แต่ละเส้นคือยอดพอร์ตหลังทุกไม้ ความเสี่ยงสูงทำให้ช่วงดีดูน่าทึ่ง และช่วงแย่กลายเป็นหายนะ ความเสี่ยงต่ำทำให้ทั้งสองช่วงน่าเบื่อ และความน่าเบื่อนี่แหละที่อยู่รอด",
-il_s3_k:"ภาพหน้าจอ +465% เป็นของจริง การลดลง 92% ที่ตามมาก็เป็นของจริงเช่นกัน และพอร์ตนั้นจบต่ำกว่าจุดเริ่มต้น เทรดเดอร์สายสม่ำเสมอไม่เคยมีภาพหน้าจอให้อวด แต่จบด้วยกำไร",
-il_s4_t:"เยอะ หรือ สม่ำเสมอ: เลือกได้อย่างเดียว",il_s4_p:"ทุกคำอวดกำไรจะตกอยู่ในกล่องใดกล่องหนึ่งในสี่กล่องนี้",
+il_s4_p:"ทุกคำอวดกำไรจะตกอยู่ในกล่องใดกล่องหนึ่งในสี่กล่องนี้",
 il_q_y:"สม่ำเสมอแค่ไหน?",il_q_steady_s:"สม่ำเสมอ",il_q_jumpy_s:"ขึ้นลงแรง",il_q_small_s:"น้อย",il_q_big_s:"มาก (10%+ ต่อเดือน)",il_q_x:"แต่ละเดือนได้มากแค่ไหน?",il_q_steady:"สม่ำเสมอทุกเดือน",il_q_jumpy:"ขึ้นลงแรง",il_q_small:"น้อย (ไม่กี่ % ต่อเดือน)",il_q_big:"มาก (10% ขึ้นไปต่อเดือน)",
 il_q_pro:"มืออาชีพ",il_q_pro_s:"ไม่กี่ % ต่อเดือน ปีแล้วปีเล่า",il_q_pro_tip:"นี่คือหน้าตาของเทรดเดอร์ระยะยาว: กำไรเล็กๆ น่าเบื่อ แต่สะสมเป็นก้อนใหญ่ มืออาชีพส่วนใหญ่พอใจมากที่ได้อยู่ในกล่องนี้",
 il_q_none:"ไม่มีอยู่จริง",il_q_none_s:"ทั้งเยอะและสม่ำเสมอในเวลาเดียวกัน",il_q_none_tip:"ใครที่ทำได้ 10% ขึ้นไปทุกเดือนโดยไม่ขาดทุนหนัก จะกลายเป็นคนรวยที่สุดในโลกในไม่ช้า ถ้าคำอวดอ้างตกอยู่ในกล่องนี้ แปลว่ามีบางอย่างถูกซ่อนไว้: ขาดทุน ความเสี่ยง หรือความจริง",
 il_q_noedge:"ยังไม่มี Edge จริง",il_q_noedge_s:"กำไรน้อย แต่ขึ้นลงแรง",il_q_noedge_tip:"ขึ้นลงเยอะแต่รวมแล้วได้ไม่เท่าไร มักแปลว่ายังไม่มี Edge จริง ควรทดสอบต่อก่อนจะเสี่ยงมากขึ้น",
 il_q_gamble:"การพนัน",il_q_gamble_s:"เดือนที่ได้มหาศาล ตามด้วยขาดทุนมหาศาล",il_q_gamble_tip:"ความเสี่ยงสูงให้ทั้งเดือนที่ได้เยอะและเดือนที่พังหนัก โซเชียลมีเดียมักโชว์แต่เดือนที่ได้เยอะ เมื่อเวลาผ่านไป กล่องนี้มักจบด้วยพอร์ตแตก",
-il_s5_t:"มีคนโชว์กำไรก้อนโต ควรถามอะไร?",il_s5_p:"ไล่ตามลูกศรจากด้านบน ชี้เมาส์ (หรือแตะ) ที่กล่องใดก็ได้เพื่อดูคำอธิบายเพิ่ม",
+il_s5_t:"มีคนโชว์กำไรก้อนโต ควรถามอะไร?",
 il_f_start:"คุณเห็นกำไรก้อนโต",il_f_start_tip:"ภาพหน้าจอ วิดีโอ กลุ่มสัญญาณเทรด หรือเพื่อน ทุกอย่างเริ่มเหมือนกัน: ตัวเลขที่ดูน่าทึ่ง",
 il_f_q1:"แสดงเป็นจำนวนเงิน ($) หรือเปอร์เซ็นต์ (%)?",il_f_q1_tip:"จำนวนเงินทำให้ดูเยอะได้ง่าย เปอร์เซ็นต์บอกว่าพอร์ตทำงานหนักแค่ไหนจริงๆ",
 il_f_swipe:"ย่อแผนภาพให้พอดีจอ แตะที่กล่องใดก็ได้เพื่ออ่าน",il_f_l_money:"เงิน ($)",il_f_l_pct:"เปอร์เซ็นต์ (%)",il_f_l_yes:"ใช่",il_f_l_no:"ไม่ใช่",
@@ -2470,27 +2457,19 @@ il_f_q4:"สม่ำเสมอ 12 เดือนขึ้นไป?",il_f_q4
 il_f_e_real:"สมจริงและน่าเชื่อ",il_f_e_real_tip:"ผลลัพธ์เล็กแต่สม่ำเสมอในระยะยาว คือหน้าตาของฝีมือจริง แต่ยังควรตรวจความเสี่ยงต่อไม้",
 il_f_e_wait:"ยังเร็วไปที่จะสรุป ดูต่อไป",il_f_e_wait_tip:"อาจเป็นฝีมือ อาจเป็นโชค ต้องรอดูอีกหลายเดือนจึงจะรู้ อย่าเพิ่งเอาเงินไปเสี่ยงตาม",
 gw_step:"ขั้นที่ {i} จาก {n}",gw_next:"ถัดไป",gw_back:"ย้อนกลับ",gw_start:"เริ่ม: กรอกตัวเลขของฉัน",gw_skip:"เคยทำแล้ว? ข้ามไปที่สรุป",
-gq_h:"จับภาพลวงตา ข้อ {i} จาก {n}",
-gq1:"เทรดเดอร์คนหนึ่งได้กำไร $1,000 วันนี้ ถือว่าเยอะไหม?",gq1_a:"เยอะ วันละ $1,000 ถือว่าเยอะมาก",gq1_b:"ยังบอกไม่ได้",gq1_r:"ถูกต้อง ขึ้นอยู่กับขนาดพอร์ต",gq1_w:"ยังไม่ใช่ ขึ้นอยู่กับขนาดพอร์ต",gq1_k:"จำนวนเงินไม่มีความหมาย จนกว่าจะรู้ขนาดพอร์ต",
-gq2:"มีคนโชว์กำไร +10% ในวันเดียว เขาจะทำแบบนี้ได้ทุกวันไหม?",gq2_a:"ได้ ถ้ามีกลยุทธ์ที่ดี",gq2_b:"ไม่ได้ ไม่มีใครทำได้",gq2_r:"ถูกต้อง ไม่มีใครทำได้",gq2_w:"ยังไม่ใช่ ไม่มีใครทำได้",gq2_k:"ถ้ากำไรเยอะ มักไม่สม่ำเสมอ: 10% ต่อวันอยู่ได้ไม่นาน",
-gq3:"เทรดเดอร์สองคนเทรด 40 ไม้เหมือนกันทุกไม้ คนหนึ่งโพสต์ภาพหน้าจอ +465% สุดท้ายใครมีเงินมากกว่า?",gq3_a:"คนที่โพสต์ภาพหน้าจอ",gq3_b:"คนที่ไม่มีภาพหน้าจอ",gq3_r:"ถูกต้อง เทรดเดอร์สายสม่ำเสมอจบด้วยเงินมากกว่า",gq3_w:"ยังไม่ใช่ เทรดเดอร์สายสม่ำเสมอจบด้วยเงินมากกว่า",gq3_k:"ภาพหน้าจอกำไรก้อนโตมาจากความเสี่ยงสูง และความเสี่ยงสูงจะคืนกำไรกลับไป",
-gq4:"ผลลัพธ์ไหนน่าเชื่อกว่า?",gq4_a:"+50% เดือนที่แล้ว",gq4_b:"+3% ต่อเดือน ติดต่อกัน 2 ปี",gq4_r:"ถูกต้อง สม่ำเสมอชนะตัวเลขใหญ่",gq4_w:"ยังไม่ใช่ สม่ำเสมอชนะตัวเลขใหญ่",gq4_k:"ถ้าสม่ำเสมอ มักไม่ได้เยอะ",
-gq5:"มีคนโชว์กำไร $5,000 ในวันเดียว คุณควรถามอะไรก่อน?",gq5_a:"ใช้กลยุทธ์อะไร?",gq5_b:"พอร์ตใหญ่แค่ไหน และทำแบบนี้มานานเท่าไร?",gq5_r:"ถูกต้อง ถามขนาดพอร์ตและระยะเวลาก่อน",gq5_w:"ยังไม่ใช่ ถามขนาดพอร์ตและระยะเวลาก่อน",gq5_k:"ขอดูขนาดพอร์ต และผลย้อนหลัง 12 เดือนขึ้นไป รวมช่วงขาดทุนด้วย",
+gq1:"เทรดเดอร์คนหนึ่งได้กำไร $1,000 วันนี้ ถือว่าเยอะไหม?",gq1_k:"จำนวนเงินไม่มีความหมาย จนกว่าจะรู้ขนาดพอร์ต",
+gq2:"มีคนโชว์กำไร +10% ในวันเดียว เขาจะทำแบบนี้ได้ทุกวันไหม?",gq2_k:"ถ้ากำไรเยอะ มักไม่สม่ำเสมอ: 10% ต่อวันอยู่ได้ไม่นาน",
+gq3:"เทรดเดอร์สองคนเทรด 40 ไม้เหมือนกันทุกไม้ คนหนึ่งโพสต์ภาพหน้าจอ +465% สุดท้ายใครมีเงินมากกว่า?",gq3_k:"ภาพหน้าจอกำไรก้อนโตมาจากความเสี่ยงสูง และความเสี่ยงสูงจะคืนกำไรกลับไป",
+gq4:"ผลลัพธ์ไหนน่าเชื่อกว่า?",gq4_k:"ถ้าสม่ำเสมอ มักไม่ได้เยอะ",
+gq5_k:"ขอดูขนาดพอร์ต และผลย้อนหลัง 12 เดือนขึ้นไป รวมช่วงขาดทุนด้วย",
 gs_t:"ก่อนเริ่ม",gs_score:"คุณจับภาพลวงตาได้ {x} จาก {y} ข้อ",gs_your:"สิ่งที่ควรจำ",gs_rules:"กฎสามข้อ",gs_review:"คุณกลับมาทำแบบทดสอบนี้อีกครั้งได้ทุกเมื่อ จากลิงก์ด้านล่างของหน้า",
 gs_test_ok:"การทดสอบ: คุณทำทั้ง Backtest และ Forward test แล้ว ใช้ตัวเลขจาก Forward test",gs_test_bt:"การทดสอบ: ทำแค่ Backtest ตัวเลขอาจ Overfit ผลลัพธ์จึงน่าจะดีเกินจริง",gs_test_ft:"การทดสอบ: ทำแค่ Forward test ตัวอย่างขนาดเล็กอาจเป็นโชค ให้ระวังเวลาอ่านผล",gs_test_nn:"การทดสอบ: ยังไม่ได้ทำ ผลลัพธ์ทั้งหมดเป็นเพียงตัวอย่าง ไม่ใช่หลักฐาน",
 regate:"ทำแบบทดสอบก่อนเริ่มอีกครั้ง",
-gq3:"เทรดเดอร์สองกลุ่มใช้กลยุทธ์เดียวกัน กลุ่มหนึ่งเสี่ยงไม้ละ 20% อีกกลุ่มเสี่ยงไม้ละ 1% กลุ่มไหนมีโอกาสได้กำไรมากกว่า?",gq3_a:"กลุ่ม 20%",gq3_b:"กลุ่ม 1%",
-gq3_r:"ถูกต้อง กลุ่ม 20% มีบางคนรวย แต่คนที่ขาดทุนมีมากกว่าเยอะ",gq3_w:"ยังไม่ใช่ กลุ่ม 20% มีบางคนรวย แต่คนที่ขาดทุนมีมากกว่าเยอะ",
+gq3:"เทรดเดอร์สองกลุ่มใช้กลยุทธ์เดียวกัน กลุ่มหนึ่งเสี่ยงไม้ละ 20% อีกกลุ่มเสี่ยงไม้ละ 1% กลุ่มไหนมีโอกาสได้กำไรมากกว่า?",
 gq3_k:"ความเสี่ยงสูงทำให้กลยุทธ์ที่ดีกลายเป็นลอตเตอรี่: มีคนรวยมากไม่กี่คน และพอร์ตแตกอีกมาก ความเสี่ยงต่ำทำให้ Edge ทำงานได้กับเกือบทุกคน",
-il_s3_p:"กลยุทธ์เดียวกัน ไม้เดียวกัน คนละ 200 ไม้ ต่างกันแค่ความเสี่ยงต่อไม้ แต่ละจุดคือเทรดเดอร์หนึ่งคน",
-il_cr_hi:"เสี่ยงไม้ละ 20%",il_cr_lo:"เสี่ยงไม้ละ 1%",il_cr_x10:"โต 10 เท่าขึ้นไป",il_cr_up:"จบแบบกำไร",il_cr_dn:"จบแบบขาดทุน",il_cr_blow:"เสียไป 90% ขึ้นไป",
-il_cr_mid:"คนที่อยู่ตรงกลาง",il_cr_best:"โชคดีที่สุด",il_cr_worst:"โชคร้ายที่สุด",il_cr_shuffle:"สุ่มใหม่: เทรดเดอร์อีก 100 คน",il_cr_t:"เทรดเดอร์ที่อยู่ตรงกลางของแต่ละกลุ่ม ทุก 10 ไม้",il_cr_x:"ไม้ที่",
-il_cr_a_tip:"แต่ละจุดคือเทรดเดอร์หนึ่งคนที่เสี่ยงไม้ละ 20% จุดสีทองคือคนที่พอร์ตโต 10 เท่าขึ้นไป นั่นคือภาพหน้าจอที่เห็นกันในโซเชียล จุดสีแดงคือคนที่เสียไป 90% ขึ้นไป ไม่มีใครรู้ล่วงหน้าว่าตัวเองจะเป็นจุดไหน",
-il_cr_b_tip:"กลยุทธ์เดียวกันและไม้เดียวกัน แต่เสี่ยงไม้ละ 1% ไม่มีใครรวยเร็ว แต่เกือบทุกคนจบแบบมีกำไร และไม่มีใครเข้าใกล้พอร์ตแตกเลย",
-il_cr_line_tip:"แต่ละเส้นคือเทรดเดอร์ที่อยู่ตรงกลางของกลุ่มพอดี ครึ่งหนึ่งทำได้ดีกว่า อีกครึ่งแย่กว่า ที่ไม้ละ 20% คนตรงกลางค่อย ๆ ลดลง ทั้งที่กลยุทธ์ชนะในระยะยาว เพราะขาดทุน 20% ต้องกำไร 25% ถึงจะกลับทุน ที่ไม้ละ 1% คนตรงกลางค่อย ๆ โตขึ้น",
-il_s3_k:"ใช่ กลุ่ม 20% มีบางคนรวยจริง: {x10} ใน 100 คนโต 10 เท่าขึ้นไป แต่ {behind} ใน 100 คนขาดทุน และ {blow} คนเกือบหมดพอร์ต ส่วนกลุ่ม 1% มี {aheadB} ใน 100 คนได้กำไร",
-gq4:"อะไรทำให้ผลการเทรดน่าเชื่อถือ?",gq4_a:"ผลตอบแทนสูงแค่ไหน",gq4_b:"ทำได้ซ้ำๆ ทุกเดือนหรือไม่",
-gq4_r:"ถูกต้อง ความสม่ำเสมอคือสิ่งที่ทำให้ผลลัพธ์น่าเชื่อถือ",gq4_w:"ยังไม่ใช่ ความสม่ำเสมอคือสิ่งที่ทำให้ผลลัพธ์น่าเชื่อถือ",
+il_cr_hi:"เสี่ยงไม้ละ 20%",il_cr_lo:"เสี่ยงไม้ละ 1%",
+il_cr_shuffle:"สุ่มใหม่: เทรดเดอร์อีก 100 คน",
+gq4:"อะไรทำให้ผลการเทรดน่าเชื่อถือ?",
 gq4_k:"ผลลัพธ์ครั้งเดียวพิสูจน์ได้น้อย ผลที่เกิดซ้ำได้หลายเดือนต่างหากที่สำคัญ",
 il_s4_p:"เดือนที่ได้เยอะอาจเป็นของจริง เดือนที่ได้น้อยก็เช่นกัน เดือนเดียวแยกฝีมือกับโชคไม่ได้ แต่ผลในหลายๆ เดือนแยกได้ เมื่อเวลาผ่านไป เทรดเดอร์จะไปอยู่ในกล่องไหน:"
 }};
@@ -2727,61 +2706,37 @@ fb_done_t:"ได้รับแล้ว ข้าจุดเทียนร�
 fbl_open:"บอกจารย์เหนียวหน่อย",fbl_close:"ปิดแชต",fbl_tip:"ชู่ว… เจอบั๊กหรือมีไอเดีย? บอกข้าได้นะ",fbp_sub:"แชตทางเดียว ข้าจะตอบทางอีเมลหรือไลน์ ไม่ใช่ที่นี่",fbp_close:"ปิด",fbp_again:"ส่งอีกเรื่อง"
 });
 /* prop-firm payouts: start-up quiz question 6 and the flowchart branch */
-Object.assign(I18N.en,{gq6:"Someone sells an indicator and shows a prop-firm payout they made with it. Does that prove the indicator works?",gq6_a:"Yes, the prop firm really paid them",gq6_b:"No, it may be the one lucky account out of many they bought",gq6_r:"Right. A payout can be pure luck.",gq6_w:"Not quite. A payout can be pure luck.",gq6_k:"A payout alone can't tell skill from luck. Ask how many accounts they bought, failed ones included.",il_s6_p:"Some indicators really do have an edge. The trouble is that a payout looks the same either way. To see why, take an indicator with no edge at all: it wins half its trades at 1:1, like a coin flip. One person buys 100 prop-firm challenges and trades every one with it, risking 2% per trade. Each dot is one challenge.",il_pf_all:"All 100 challenges they bought",il_pf_post:"What they post online",il_pf_paid:"Got a payout",il_pf_funded:"Passed, no payout yet",il_pf_fail2:"Failed step 2",il_pf_fail:"Failed step 1",il_pf_shown:"{n} payout certificates. “My indicator passes prop firms!”",il_pf_none:"No payout this time. Shuffle again: out of 100 accounts, one usually gets paid.",il_pf_hidden:"Not shown: the other {n} accounts.",il_pf_shuffle:"Shuffle: buy 100 new challenges",il_pf_buy_t:"Chance of at least one payout to post, with zero skill",il_pf_buy:"Buy {n}",il_pf_buy_tip:"Each challenge is another lottery ticket. The more you buy, the more likely one wins, even though the indicator has no edge. Challenges often cost about $100 to $500, so 20 of them cost less than selling the indicator to a few dozen people.",il_pf_a_tip:"Every dot traded the same coin-flip indicator under the same rules. Gold dots got paid by pure luck. Orange and red dots failed, and nobody posts those. Big risk helps the luck: at 0.5% per trade, the same indicator almost never reaches the target in time.",il_pf_b_tip:"The seller shows only the gold dots. Every certificate is real, so it looks like proof. What stays hidden is how many accounts were bought to get them.",il_pf_rules:"Rules used: pass at +8%, then +5%; fail at −10% in total or −5% in one day; 30 days per step; first payout at +4%. Three trades a day at 2% risk, with a small spread cost. Real firms' rules vary, but the idea is the same.",il_s6_k:"This time {paid} of 100 coin-flip accounts got paid. On average about {p} of challenges end in a payout, so buying {n90} gives a 90% chance of a payout screenshot, with no skill at all. A payout alone can't tell a working indicator from a lucky one. What tells them apart is every account, failed ones included.",il_f_qp:"Is it a prop-firm payout or a funded certificate?",il_f_qp_tip:"Sellers of indicators, courses and signal groups often show these as proof. A prop-firm payout needs one extra question first: how many accounts it took to get it.",il_f_e_prop:"Few payouts from many accounts, or won't show? Can't tell it from luck.",il_f_e_prop_tip:"Luck alone gets some challenges paid, and how many depends on the firm's rules and how big the risk was. A few payouts from many accounts, or a seller who hides the failed ones, can't show the indicator works, even if it does. Don't pay on that proof alone. A real edge shows up as payouts on many accounts, well beyond what luck gets. The next question shows what luck alone can do.",il_f_pask:"Ask: how many accounts did they buy?",il_f_pask_tip:"Prop challenges are cheap lottery tickets: buy enough and even a coin flip gets a payout. Ask to see every account, failed ones included, not just the certificates.",il_f_pcount:"Count: payouts ÷ accounts",il_f_pcount_tip:"Put every payout next to every account traded with the same indicator, failed ones included. One payout means little if it took a pile of accounts to get it."});
-Object.assign(I18N.th,{gq6:"มีคนขายอินดิเคเตอร์ แล้วโชว์ว่าใช้มันจนได้เงินถอนจากพร็อพเฟิร์ม แบบนี้พิสูจน์ได้ไหมว่าอินดิเคเตอร์ใช้ได้จริง?",gq6_a:"พิสูจน์ได้ พร็อพเฟิร์มจ่ายเงินให้จริง",gq6_b:"ยังไม่ได้ อาจเป็นบัญชีเดียวที่โชคดี จากที่ซื้อมาหลายบัญชี",gq6_r:"ถูกต้อง เงินถอนอาจมาจากโชคล้วนๆ",gq6_w:"ยังไม่ใช่ เงินถอนอาจมาจากโชคล้วนๆ",gq6_k:"ดูแค่เงินถอนแยกฝีมือกับโชคไม่ออก ถามว่าซื้อไปกี่บัญชี รวมบัญชีที่ตกด้วย",il_s6_p:"อินดิเคเตอร์บางตัวมี Edge จริง ปัญหาคือเงินถอนหน้าตาเหมือนกันทั้งสองแบบ ลองดูว่าทำไม สมมติอินดิเคเตอร์ที่ไม่มี Edge เลย ชนะครึ่งหนึ่ง ได้เสีย 1:1 เหมือนโยนเหรียญ แล้วมีคนหนึ่งซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี เทรดด้วยอินดิเคเตอร์ตัวนี้ทุกบัญชี เสี่ยงไม้ละ 2% แต่ละจุดคือชาเลนจ์หนึ่งบัญชี",il_pf_all:"ชาเลนจ์ทั้ง 100 บัญชีที่ซื้อ",il_pf_post:"สิ่งที่โพสต์ลงโซเชียล",il_pf_paid:"ได้เงินถอน",il_pf_funded:"ผ่านแล้ว แต่ยังไม่ได้เงิน",il_pf_fail2:"ตกขั้นที่ 2",il_pf_fail:"ตกขั้นที่ 1",il_pf_shown:"ใบเซอร์เงินถอน {n} ใบ “อินดิเคเตอร์ผมผ่านพร็อพเฟิร์ม!”",il_pf_none:"รอบนี้ไม่มีบัญชีไหนได้เงินถอน ลองสุ่มใหม่ ซื้อ 100 บัญชี ปกติจะได้สักบัญชี",il_pf_hidden:"ที่ไม่โชว์: อีก {n} บัญชีที่เหลือ",il_pf_shuffle:"สุ่มใหม่: ซื้อชาเลนจ์อีก 100 บัญชี",il_pf_buy_t:"โอกาสได้เงินถอนไว้โพสต์อย่างน้อยหนึ่งครั้ง โดยไม่ต้องมีฝีมือเลย",il_pf_buy:"ซื้อ {n} บัญชี",il_pf_buy_tip:"ชาเลนจ์แต่ละบัญชีก็เหมือนลอตเตอรี่หนึ่งใบ ยิ่งซื้อเยอะยิ่งมีโอกาสถูก ทั้งที่อินดิเคเตอร์ไม่มี Edge เลย ค่าชาเลนจ์มักอยู่ราว $100 ถึง $500 ซื้อ 20 บัญชียังจ่ายน้อยกว่ารายได้จากการขายอินดิเคเตอร์ให้คนไม่กี่สิบคน",il_pf_a_tip:"ทุกจุดเทรดด้วยอินดิเคเตอร์โยนเหรียญตัวเดียวกัน กฎเดียวกัน จุดสีทองได้เงินเพราะโชคล้วนๆ จุดสีส้มกับสีแดงคือบัญชีที่ตก ซึ่งไม่มีใครเอามาโพสต์ ความเสี่ยงสูงก็ช่วยให้โชคทำงานด้วย ถ้าเสี่ยงไม้ละ 0.5% อินดิเคเตอร์ตัวเดิมแทบไม่ถึงเป้าทันเวลาเลย",il_pf_b_tip:"คนขายโชว์แค่จุดสีทอง ใบเซอร์ทุกใบเป็นของจริง เลยดูเหมือนหลักฐาน สิ่งที่ถูกซ่อนไว้คือต้องซื้อไปกี่บัญชีกว่าจะได้มา",il_pf_rules:"กฎที่ใช้: ขั้นแรกผ่านที่ +8% ขั้นที่สอง +5% ตกเมื่อขาดทุนรวม 10% หรือขาดทุน 5% ในวันเดียว ขั้นละ 30 วัน ถอนครั้งแรกที่ +4% เทรดวันละ 3 ไม้ เสี่ยงไม้ละ 2% หักค่าสเปรดเล็กน้อย กฎของแต่ละเฟิร์มต่างกันไป แต่หลักการเหมือนกัน",il_s6_k:"รอบนี้ {paid} ใน 100 บัญชีที่ใช้อินดิเคเตอร์โยนเหรียญได้เงินถอน โดยเฉลี่ยชาเลนจ์ราว {p} จบด้วยเงินถอน ซื้อ {n90} บัญชีก็มีโอกาส 90% ที่จะได้ภาพเงินถอนไว้โพสต์ โดยไม่ต้องมีฝีมือเลย ดูแค่เงินถอนจึงแยกไม่ออกว่าอินดิเคเตอร์ใช้ได้จริงหรือแค่โชคดี ต้องดูทุกบัญชี รวมบัญชีที่ตกด้วย",il_f_qp:"เป็นเงินถอนหรือใบเซอร์จากพร็อพเฟิร์มไหม?",il_f_qp_tip:"คนขายอินดิเคเตอร์ คอร์ส หรือกลุ่มสัญญาณ มักเอาของพวกนี้มาโชว์เป็นหลักฐาน ถ้าเป็นเงินถอนจากพร็อพเฟิร์ม ต้องถามเพิ่มอีกข้อก่อน คือต้องใช้กี่บัญชีกว่าจะได้มา",il_f_e_prop:"ได้ไม่กี่บัญชีจากที่ซื้อเยอะ หรือไม่ยอมโชว์? แยกจากโชคไม่ออก",il_f_e_prop_tip:"โชคอย่างเดียวก็ทำให้บางชาเลนจ์ได้เงินถอนได้ จะได้กี่บัญชีขึ้นอยู่กับกฎของเฟิร์มและความเสี่ยงที่ใช้ ถ้าได้เงินถอนไม่กี่บัญชีจากที่ซื้อมาเยอะ หรือคนขายซ่อนบัญชีที่ตกไว้ ก็พิสูจน์ไม่ได้ว่าอินดิเคเตอร์ใช้ได้ ต่อให้มันใช้ได้จริงก็ตาม อย่าจ่ายเงินเพราะหลักฐานแค่นี้ ถ้ามี Edge จริง จะเห็นเงินถอนในหลายบัญชี มากกว่าที่โชคทำได้ชัดเจน ข้อถัดไปจะให้ดูว่าโชคอย่างเดียวทำได้แค่ไหน",il_f_pask:"ถาม: ซื้อไปกี่บัญชี?",il_f_pask_tip:"ชาเลนจ์พร็อพเฟิร์มคือลอตเตอรี่ราคาถูก ซื้อมากพอ แม้แต่การโยนเหรียญก็ได้เงินถอน ขอดูทุกบัญชี รวมบัญชีที่ตกด้วย ไม่ใช่ดูแค่ใบเซอร์",il_f_pcount:"นับ: เงินถอน ÷ จำนวนบัญชี",il_f_pcount_tip:"เอาเงินถอนทุกครั้งมาเทียบกับทุกบัญชีที่เทรดด้วยอินดิเคเตอร์ตัวเดียวกัน รวมบัญชีที่ตกด้วย ถ้าต้องซื้อเป็นกองกว่าจะได้เงินถอนสักครั้ง เงินถอนนั้นก็แทบไม่มีความหมาย"});
+Object.assign(I18N.en,{gq6:"Someone sells an indicator and shows a prop-firm payout they made with it. Does that prove the indicator works?",gq6_k:"A payout alone can't tell skill from luck. Ask how many accounts they bought, failed ones included.",il_s6_p:"Some indicators really do have an edge. The trouble is that a payout looks the same either way. To see why, take an indicator with no edge at all: it wins half its trades at 1:1, like a coin flip. One person buys 100 prop-firm challenges and trades every one with it, risking 2% per trade. Each dot is one challenge.",il_pf_post:"What they post online",il_pf_none:"No payout this time. Shuffle again: out of 100 accounts, one usually gets paid.",il_pf_shuffle:"Shuffle: buy 100 new challenges",il_pf_buy_t:"Chance of at least one payout to post, with zero skill",il_pf_buy:"Buy {n}",il_pf_buy_tip:"Each challenge is another lottery ticket. The more you buy, the more likely one wins, even though the indicator has no edge. Challenges often cost about $100 to $500, so 20 of them cost less than selling the indicator to a few dozen people.",il_pf_a_tip:"Every dot traded the same coin-flip indicator under the same rules. Gold dots got paid by pure luck. Orange and red dots failed, and nobody posts those. Big risk helps the luck: at 0.5% per trade, the same indicator almost never reaches the target in time.",il_pf_b_tip:"The seller shows only the gold dots. Every certificate is real, so it looks like proof. What stays hidden is how many accounts were bought to get them.",il_pf_rules:"Rules used: pass at +8%, then +5%; fail at −10% in total or −5% in one day; 30 days per step; first payout at +4%. Three trades a day at 2% risk, with a small spread cost. Real firms' rules vary, but the idea is the same.",il_f_qp:"Is it a prop-firm payout or a funded certificate?",il_f_qp_tip:"Sellers of indicators, courses and signal groups often show these as proof. A prop-firm payout needs one extra question first: how many accounts it took to get it.",il_f_e_prop:"Few payouts from many accounts, or won't show? Can't tell it from luck.",il_f_e_prop_tip:"Luck alone gets some challenges paid, and how many depends on the firm's rules and how big the risk was. A few payouts from many accounts, or a seller who hides the failed ones, can't show the indicator works, even if it does. Don't pay on that proof alone. A real edge shows up as payouts on many accounts, well beyond what luck gets. The next question shows what luck alone can do.",il_f_pask:"Ask: how many accounts did they buy?",il_f_pask_tip:"Prop challenges are cheap lottery tickets: buy enough and even a coin flip gets a payout. Ask to see every account, failed ones included, not just the certificates.",il_f_pcount:"Count: payouts ÷ accounts",il_f_pcount_tip:"Put every payout next to every account traded with the same indicator, failed ones included. One payout means little if it took a pile of accounts to get it."});
+Object.assign(I18N.th,{gq6:"มีคนขายอินดิเคเตอร์ แล้วโชว์ว่าใช้มันจนได้เงินถอนจากพร็อพเฟิร์ม แบบนี้พิสูจน์ได้ไหมว่าอินดิเคเตอร์ใช้ได้จริง?",gq6_k:"ดูแค่เงินถอนแยกฝีมือกับโชคไม่ออก ถามว่าซื้อไปกี่บัญชี รวมบัญชีที่ตกด้วย",il_s6_p:"อินดิเคเตอร์บางตัวมี Edge จริง ปัญหาคือเงินถอนหน้าตาเหมือนกันทั้งสองแบบ ลองดูว่าทำไม สมมติอินดิเคเตอร์ที่ไม่มี Edge เลย ชนะครึ่งหนึ่ง ได้เสีย 1:1 เหมือนโยนเหรียญ แล้วมีคนหนึ่งซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี เทรดด้วยอินดิเคเตอร์ตัวนี้ทุกบัญชี เสี่ยงไม้ละ 2% แต่ละจุดคือชาเลนจ์หนึ่งบัญชี",il_pf_post:"สิ่งที่โพสต์ลงโซเชียล",il_pf_none:"รอบนี้ไม่มีบัญชีไหนได้เงินถอน ลองสุ่มใหม่ ซื้อ 100 บัญชี ปกติจะได้สักบัญชี",il_pf_shuffle:"สุ่มใหม่: ซื้อชาเลนจ์อีก 100 บัญชี",il_pf_buy_t:"โอกาสได้เงินถอนไว้โพสต์อย่างน้อยหนึ่งครั้ง โดยไม่ต้องมีฝีมือเลย",il_pf_buy:"ซื้อ {n} บัญชี",il_pf_buy_tip:"ชาเลนจ์แต่ละบัญชีก็เหมือนลอตเตอรี่หนึ่งใบ ยิ่งซื้อเยอะยิ่งมีโอกาสถูก ทั้งที่อินดิเคเตอร์ไม่มี Edge เลย ค่าชาเลนจ์มักอยู่ราว $100 ถึง $500 ซื้อ 20 บัญชียังจ่ายน้อยกว่ารายได้จากการขายอินดิเคเตอร์ให้คนไม่กี่สิบคน",il_pf_a_tip:"ทุกจุดเทรดด้วยอินดิเคเตอร์โยนเหรียญตัวเดียวกัน กฎเดียวกัน จุดสีทองได้เงินเพราะโชคล้วนๆ จุดสีส้มกับสีแดงคือบัญชีที่ตก ซึ่งไม่มีใครเอามาโพสต์ ความเสี่ยงสูงก็ช่วยให้โชคทำงานด้วย ถ้าเสี่ยงไม้ละ 0.5% อินดิเคเตอร์ตัวเดิมแทบไม่ถึงเป้าทันเวลาเลย",il_pf_b_tip:"คนขายโชว์แค่จุดสีทอง ใบเซอร์ทุกใบเป็นของจริง เลยดูเหมือนหลักฐาน สิ่งที่ถูกซ่อนไว้คือต้องซื้อไปกี่บัญชีกว่าจะได้มา",il_pf_rules:"กฎที่ใช้: ขั้นแรกผ่านที่ +8% ขั้นที่สอง +5% ตกเมื่อขาดทุนรวม 10% หรือขาดทุน 5% ในวันเดียว ขั้นละ 30 วัน ถอนครั้งแรกที่ +4% เทรดวันละ 3 ไม้ เสี่ยงไม้ละ 2% หักค่าสเปรดเล็กน้อย กฎของแต่ละเฟิร์มต่างกันไป แต่หลักการเหมือนกัน",il_f_qp:"เป็นเงินถอนหรือใบเซอร์จากพร็อพเฟิร์มไหม?",il_f_qp_tip:"คนขายอินดิเคเตอร์ คอร์ส หรือกลุ่มสัญญาณ มักเอาของพวกนี้มาโชว์เป็นหลักฐาน ถ้าเป็นเงินถอนจากพร็อพเฟิร์ม ต้องถามเพิ่มอีกข้อก่อน คือต้องใช้กี่บัญชีกว่าจะได้มา",il_f_e_prop:"ได้ไม่กี่บัญชีจากที่ซื้อเยอะ หรือไม่ยอมโชว์? แยกจากโชคไม่ออก",il_f_e_prop_tip:"โชคอย่างเดียวก็ทำให้บางชาเลนจ์ได้เงินถอนได้ จะได้กี่บัญชีขึ้นอยู่กับกฎของเฟิร์มและความเสี่ยงที่ใช้ ถ้าได้เงินถอนไม่กี่บัญชีจากที่ซื้อมาเยอะ หรือคนขายซ่อนบัญชีที่ตกไว้ ก็พิสูจน์ไม่ได้ว่าอินดิเคเตอร์ใช้ได้ ต่อให้มันใช้ได้จริงก็ตาม อย่าจ่ายเงินเพราะหลักฐานแค่นี้ ถ้ามี Edge จริง จะเห็นเงินถอนในหลายบัญชี มากกว่าที่โชคทำได้ชัดเจน ข้อถัดไปจะให้ดูว่าโชคอย่างเดียวทำได้แค่ไหน",il_f_pask:"ถาม: ซื้อไปกี่บัญชี?",il_f_pask_tip:"ชาเลนจ์พร็อพเฟิร์มคือลอตเตอรี่ราคาถูก ซื้อมากพอ แม้แต่การโยนเหรียญก็ได้เงินถอน ขอดูทุกบัญชี รวมบัญชีที่ตกด้วย ไม่ใช่ดูแค่ใบเซอร์",il_f_pcount:"นับ: เงินถอน ÷ จำนวนบัญชี",il_f_pcount_tip:"เอาเงินถอนทุกครั้งมาเทียบกับทุกบัญชีที่เทรดด้วยอินดิเคเตอร์ตัวเดียวกัน รวมบัญชีที่ตกด้วย ถ้าต้องซื้อเป็นกองกว่าจะได้เงินถอนสักครั้ง เงินถอนนั้นก็แทบไม่มีความหมาย"});
 /* start-up check as step-by-step lessons (‹ ›) instead of quiz questions */
 Object.assign(I18N.en,{il_h:"Illusion {i} of {n}",il_bt_hint:"Press › (or the → key) to see the next part, ‹ to go back.",il_bj:"Go to part {i} of {n}",
 ro_jk_p:"Every trader who lasts learned this the hard way. Answer 2 quick questions, then step through 6 short animations with ‹ › (about two minutes) and you'll know how to keep yours alive.",
-il_b1_made:"made today",il_b1_q:"Account size: ?",
-il_b1_0:"$1,000 in one day sounds like a lot. But one number is missing: how big is the account? Press › to find out.",
-il_b1_3:"Same $1,000, very different stories. Always turn a money amount into a percent of the account. Check any claim yourself below.",
-il_b2_0:"Say someone really could make 10% every trading day. Start with $1,000 and press › to watch it grow.",il_b2_start:"Start",
+il_b1_made:"made today",
 gq3:"Two groups of 100 traders use the same strategy. One group risks 20% per trade, the other 1%. After 200 trades, which group still has more traders in the game?",
 gq3_k:"Survive first. Big risk knocks most traders out before their edge can work. Small risk keeps you in the game.",
 il_cr_trade:"Trade",il_cr_trades:"trades",il_cr_alive:"Still in the game",
 il_cr2_up:"Ahead",il_cr2_dn:"Behind",il_cr2_x10:"Grew 10× or more",il_cr2_out:"Out: lost 90%",
 il_cr_surv:"Traders still in the game",il_cr_surv_tip:"Each line counts how many of the 100 traders in a group are still trading. A trader is out once the account has lost 90%: from there it would need +900% just to get back.",
 il_b3_0:"Each dot is one trader. The strategy is good: it wins 45% of trades, and each win pays 1.5 times what a loss costs, so it makes money over time. Both groups get exactly the same trades. The only difference is the risk per trade. A trader is out of the game once the account has lost 90%. Press › to start trading.",
-il_b3_1:"10 trades in. Still in the game: {a} of 100 at 20% risk, {b} of 100 at 1%. At 20% risk, four losses in a row already wipe out 59% of the account. At 1%, the same four losses cost about 4%.",
-il_b3_2:"50 trades in. Still in the game: {a} at 20% risk, {b} at 1%. Every strategy has losing streaks, good ones too. At 20% each streak knocks more traders out. At 1% it's a small dent.",
-il_b3_3:"200 trades. Still in the game: {a} of 100 at 20% risk, {b} of 100 at 1%.",
-il_b3_4:"The question was never who makes the most. It's who is still trading at the end. Yes, {rich} of the 20% traders grew 10× or more: those are the screenshots you see online. But {outA} of 100 were knocked out, and nobody knows in advance which dot they will be. At 1%, {outB} were knocked out and {aheadB} of 100 ended ahead: the same strategy, given time to work.",
 il_m_a:"Trader A",il_m_b:"Trader B",il_m_a_s:"A",il_m_b_s:"B",il_m_x:"Each bar is one month: up is profit, down is loss.",
-il_b4_0:"Month 1. Trader A makes +50%. Trader B makes +3%. Which one would you follow? Press › to see the rest of the year.",
-il_b4_1:"The whole year. A's big months came with big losses, and A ended the year {a}. B just repeated +3% a month and ended {b}.",
-il_b4_2:"Over many months, every trader lands in one of these four boxes. A is in “Gambling”. B is in “Professional”.",
 il_f_next:"Press › (or tap the highlighted box) to follow the arrow.",il_f_pick:"Your answer:",il_f_again:"Try another path",il_f_all:"Show the whole chart",
-il_f_hint:"Pick an answer at each question to draw the next arrow. Tap a box you've passed to go back to it.",
-il_b6_1:"Step 1: reach +8% before losing 10% in total, or 5% in one day. {n} of 100 coin-flip accounts fail here.",
-il_b6_2:"Step 2: reach +5% under the same rules. {n} more fail.",
-il_b6_3:"Funded: the first payout comes at +4%. {paid} accounts got paid, with an indicator that is a coin flip. {funded} passed but haven't been paid yet."});
+il_f_hint:"Pick an answer at each question to draw the next arrow. Tap a box you've passed to go back to it."
+});
 Object.assign(I18N.th,{il_h:"ภาพลวงตา ข้อ {i} จาก {n}",il_bt_hint:"กด › (หรือปุ่ม → บนคีย์บอร์ด) เพื่อดูช่วงถัดไป กด ‹ เพื่อย้อนกลับ",il_bj:"ไปที่ช่วง {i} จาก {n}",
 ro_jk_p:"เทรดเดอร์ที่อยู่รอดทุกคนก็เคยเจ็บมาก่อน ตอบ 2 คำถาม แล้วกด ‹ › ดูแอนิเมชันสั้นๆ 6 เรื่อง ใช้เวลาราวสองนาที แล้วเจ้าจะรู้วิธีทำให้พอร์ตอยู่รอด",
-il_b1_made:"กำไรวันนี้",il_b1_q:"ขนาดพอร์ต: ?",
-il_b1_0:"วันเดียวได้ $1,000 ฟังดูเยอะ แต่ยังขาดตัวเลขอีกตัว: พอร์ตใหญ่แค่ไหน? กด › เพื่อดูคำตอบ",
-il_b1_3:"$1,000 เท่ากัน แต่เรื่องต่างกันมาก แปลงจำนวนเงินเป็นเปอร์เซ็นต์ของพอร์ตทุกครั้ง ลองเช็กตัวเลขที่เห็นด้วยตัวเองได้ด้านล่าง",
-il_b2_0:"สมมติว่ามีคนทำกำไรได้ 10% ทุกวันเทรดจริงๆ เริ่มจาก $1,000 แล้วกด › เพื่อดูว่าเงินจะโตแค่ไหน",il_b2_start:"เริ่มต้น",
+il_b1_made:"กำไรวันนี้",
 gq3:"เทรดเดอร์สองกลุ่ม กลุ่มละ 100 คน ใช้กลยุทธ์เดียวกัน กลุ่มหนึ่งเสี่ยงไม้ละ 20% อีกกลุ่มเสี่ยงไม้ละ 1% ผ่านไป 200 ไม้ กลุ่มไหนเหลือคนอยู่ในเกมมากกว่า?",
 gq3_k:"เอาตัวรอดก่อน ความเสี่ยงสูงทำให้คนส่วนใหญ่ตกรอบก่อนที่ Edge จะได้ทำงาน ความเสี่ยงต่ำทำให้คุณยังอยู่ในเกม",
 il_cr_trade:"ไม้ที่",il_cr_trades:"ไม้",il_cr_alive:"ยังอยู่ในเกม",
 il_cr2_up:"กำไร",il_cr2_dn:"ขาดทุน",il_cr2_x10:"โต 10 เท่าขึ้นไป",il_cr2_out:"ตกรอบ: เสียไป 90%",
 il_cr_surv:"จำนวนเทรดเดอร์ที่ยังอยู่ในเกม",il_cr_surv_tip:"แต่ละเส้นนับว่าเทรดเดอร์ 100 คนในกลุ่มยังเทรดอยู่กี่คน ใครพอร์ตเสียไป 90% ถือว่าตกรอบ เพราะต้องกำไร +900% แค่จะกลับทุน",
 il_b3_0:"แต่ละจุดคือเทรดเดอร์หนึ่งคน กลยุทธ์นี้ดี: ชนะ 45% ของไม้ และไม้ที่ชนะได้ 1.5 เท่าของที่ไม้แพ้เสีย จึงทำกำไรได้ในระยะยาว ทั้งสองกลุ่มได้ไม้เหมือนกันทุกไม้ ต่างกันแค่ความเสี่ยงต่อไม้ ใครพอร์ตเสียไป 90% ถือว่าตกรอบ กด › เพื่อเริ่มเทรด",
-il_b3_1:"ผ่านไป 10 ไม้ ยังอยู่ในเกม: กลุ่ม 20% เหลือ {a} จาก 100 คน กลุ่ม 1% เหลือ {b} จาก 100 คน ที่ความเสี่ยง 20% แพ้ติดกันแค่ 4 ไม้ พอร์ตก็หายไป 59% ส่วนที่ 1% แพ้ 4 ไม้เดียวกันเสียแค่ราว 4%",
-il_b3_2:"ผ่านไป 50 ไม้ ยังอยู่ในเกม: กลุ่ม 20% เหลือ {a} คน กลุ่ม 1% เหลือ {b} คน ทุกกลยุทธ์มีช่วงแพ้ติดกัน กลยุทธ์ที่ดีก็เช่นกัน ที่ 20% แต่ละช่วงทำให้คนตกรอบเพิ่ม ที่ 1% เป็นแค่รอยบุบเล็กๆ",
-il_b3_3:"ครบ 200 ไม้ ยังอยู่ในเกม: กลุ่ม 20% เหลือ {a} จาก 100 คน กลุ่ม 1% เหลือ {b} จาก 100 คน",
-il_b3_4:"คำถามไม่ใช่ใครได้เยอะที่สุด แต่คือใครยังเทรดอยู่ตอนจบ จริงอยู่ กลุ่ม 20% มี {rich} คนที่พอร์ตโต 10 เท่าขึ้นไป นั่นคือภาพหน้าจอที่เห็นกันในโซเชียล แต่ {outA} ใน 100 คนตกรอบไปแล้ว และไม่มีใครรู้ล่วงหน้าว่าตัวเองจะเป็นจุดไหน ส่วนกลุ่ม 1% ตกรอบ {outB} คน และ {aheadB} ใน 100 คนจบแบบมีกำไร กลยุทธ์เดียวกัน แค่ได้มีเวลาทำงาน",
 il_m_a:"เทรดเดอร์ A",il_m_b:"เทรดเดอร์ B",il_m_a_s:"A",il_m_b_s:"B",il_m_x:"แต่ละแท่งคือหนึ่งเดือน แท่งขึ้นคือกำไร แท่งลงคือขาดทุน",
-il_b4_0:"เดือนแรก เทรดเดอร์ A ได้ +50% เทรดเดอร์ B ได้ +3% คุณจะตามใคร? กด › เพื่อดูทั้งปี",
-il_b4_1:"ครบทั้งปี เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก A จบปีที่ {a} ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีที่ {b}",
-il_b4_2:"เมื่อดูหลายๆ เดือน เทรดเดอร์ทุกคนจะไปอยู่ในกล่องใดกล่องหนึ่งในสี่กล่องนี้ A อยู่ในกล่อง “การพนัน” B อยู่ในกล่อง “มืออาชีพ”",
 il_f_next:"กด › (หรือแตะกล่องที่ไฮไลต์) เพื่อไปตามลูกศร",il_f_pick:"คำตอบของคุณ:",il_f_again:"ลองเส้นทางอื่น",il_f_all:"ดูแผนภาพทั้งหมด",
-il_f_hint:"เลือกคำตอบในแต่ละคำถามเพื่อวาดลูกศรต่อไป แตะกล่องที่ผ่านมาแล้วเพื่อย้อนกลับไปจุดนั้น",
-il_b6_1:"ขั้นที่ 1: ทำกำไรให้ถึง +8% ก่อนจะขาดทุนรวม 10% หรือขาดทุน 5% ในวันเดียว บัญชีแบบโยนเหรียญ {n} จาก 100 บัญชีตกรอบตรงนี้",
-il_b6_2:"ขั้นที่ 2: ทำให้ถึง +5% ภายใต้กฎเดิม ตกรอบเพิ่มอีก {n} บัญชี",
-il_b6_3:"ได้บัญชีจริง: ถอนเงินครั้งแรกได้เมื่อกำไรถึง +4% มี {paid} บัญชีได้เงินถอน ทั้งที่อินดิเคเตอร์เป็นแค่การโยนเหรียญ อีก {funded} บัญชีผ่านแล้วแต่ยังไม่ได้ถอน"});
-Object.assign(I18N.en,{"il_v2_0": "Start with $1,000. Now grow it 10% every trading day. Press ›", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
-Object.assign(I18N.th,{"il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด กด ›", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
+il_f_hint:"เลือกคำตอบในแต่ละคำถามเพื่อวาดลูกศรต่อไป แตะกล่องที่ผ่านมาแล้วเพื่อย้อนกลับไปจุดนั้น"
+});
+Object.assign(I18N.en,{"il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day. Press ›", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
+Object.assign(I18N.th,{"il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด กด ›", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
 Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot? Press ›", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different. Press ›", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow? Press ›", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙 Press ›", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts"});
 Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม? กด ›", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง กด ›", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร? กด ›", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A อยู่กล่อง “การพนัน” 🎰 B อยู่กล่อง “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙 กด ›", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
@@ -3378,13 +3333,20 @@ function calcOut(){
 /* ----- animation helpers: everything snaps to its end state when animations are off ----- */
 const calm=()=>document.documentElement.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ease=p=>1-Math.pow(1-p,3);
-let gen=0,timers=[];
-function stopAnim(){gen++;timers.forEach(clearTimeout);timers=[];}
-function later(ms,fn){if(calm()){fn();return;}const g=gen;timers.push(setTimeout(()=>{if(g===gen)fn();},ms));}
+let gen=0,timers=[],busy=0;
+/* busy counts the waits and tweens still running; the Skip button shows while it is above 0 */
+function syncSkip(){let k=$('il-skip');
+  if(!k){const nav=$('gate-go')&&$('gate-go').parentNode;if(!nav||!busy)return;k=document.createElement('button');k.type='button';k.id='il-skip';k.className='ilskip';k.addEventListener('click',()=>{if(busy)setBeat(cur.b,false);});nav.insertBefore(k,$('gate-go'));}
+  if(busy)k.textContent=t('il_skip')+' ⏭';k.hidden=!busy;
+  /* once a beat has finished moving, bring its end state into view again (captions and parts can change size as it lands) */
+  if(!busy&&fEl){const e=fEl;fEl=null;requestAnimationFrame(()=>{if(e.isConnected&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});});}}
+let fEl=null;
+function stopAnim(){gen++;timers.forEach(clearTimeout);timers=[];busy=0;fEl=null;syncSkip();}
+function later(ms,fn){if(calm()){fn();return;}const g=gen;busy++;syncSkip();timers.push(setTimeout(()=>{if(g!==gen)return;busy--;fn();syncSkip();},ms));}
 function tween(ms,fn,done){
   if(calm()||!ms){fn(1);if(done)done();return;}
-  const g=gen,t0=performance.now(),tick=now=>{if(g!==gen)return;const p=Math.min(1,(now-t0)/ms);fn(p);if(p<1)requestAnimationFrame(tick);else if(done)done();};
-  requestAnimationFrame(tick);}
+  const g=gen,t0=performance.now(),tick=now=>{if(g!==gen)return;const p=Math.min(1,(now-t0)/ms);fn(p);if(p<1)requestAnimationFrame(tick);else{busy--;if(done)done();syncSkip();}};
+  busy++;syncSkip();requestAnimationFrame(tick);}
 /* [data-b] parts appear once the lesson reaches that beat; bars with data-w grow to their width once visible */
 const reveal=(st,b)=>st.querySelectorAll('[data-b]').forEach(n=>n.classList.toggle('on',+n.dataset.b<=b));
 const setBars=(st,min)=>st.querySelectorAll('i[data-w]').forEach(x=>{const h=x.closest('.bx');x.style.width=(!h||h.classList.contains('on')?x.dataset.w:(min||0))+'%';});
@@ -3407,8 +3369,8 @@ const L1={n:4,focus:(st,b)=>b===0?null:{el:b===3?st.querySelector('.bx[data-b="3
   apply(st,b,anim){reveal(st,b);
     const A=st.querySelector('[data-g=a]').children,B=st.querySelector('[data-g=b]').children;
     for(let i=0;i<10;i++)A[i].className=b>=1&&!(anim&&b===1)?'f':'';B[0].className=b>=2?'s':'';
-    if(anim&&b===1)for(let i=0;i<10;i++)later(350+i*120,()=>{A[i].className='f';});
-    if(anim&&b===0){const el=$('il1-amt');tween(900,p=>{el.textContent=fmt$(1000*ease(p));});}}};
+    if(anim&&b===1)for(let i=0;i<10;i++)later(250+i*70,()=>{A[i].className='f';});
+    const el=$('il1-amt');if(anim&&b===0)tween(700,p=>{el.textContent=fmt$(1000*ease(p));});else el.textContent=fmt$(1000);}};
 
 /* ===== 2. 10% a day, compounded: a growth line that keeps zooming out, and what the money could buy =====
    Beats 1-4: the chart top follows the balance, so earlier days flatten toward zero (the "zoom out").
@@ -3450,13 +3412,13 @@ const L2={n:6,focus:(st,b)=>({el:$('g-box'),at:0}),
     if(d0===d1){draw(d1);land();return;}
     emo.textContent=CST[b-1][1];
     later(0,()=>{const c=$('il-cap');if(c)c.textContent=t('il_v2_go');});
-    tween([0,1300,1700,2100,2300,3600][b],p=>draw(d0+(d1-d0)*p),land);}};
+    tween([0,900,1100,1300,1400,2200][b],p=>draw(d0+(d1-d0)*p),land);}};
 
 /* ===== 3. same strategy, 20% vs 1% risk: who is still in the game? =====
    100 pairs of traders; both traders in a pair get the same wins and losses. 45% winners paying 1.5R.
    A trader is out once the account has lost 90%, and stops trading. */
 let crSeed=1,crS=null,crA=null;
-const CK=[0,10,50,200,200],CDUR=[0,1700,2400,3400,0];
+const CK=[0,10,50,200,200],CDUR=[0,1100,1500,2000,0];
 function crowdSim(seed){
   const rnd=seeded(seed),H=200,N=100,G=[[],[]];
   for(let i=0;i<N;i++){const W=[];for(let k=0;k<H;k++)W.push(rnd()<0.45);
@@ -3464,6 +3426,8 @@ function crowdSim(seed){
       for(let k=1;k<=H;k++){if(!out){x*=W[k-1]?1+r*1.5:1-r;if(x<=0.1)out=k;}v[k]=x;}G[g].push({v,out});});}
   return G;}
 const isOut=(tr,k)=>tr.out&&tr.out<=k;
+/* skip the rare runs that tell the wrong story (almost nobody, or almost everybody, out at 20%): 25-60 of 100 left */
+function crPick(){for(let n=0;n<50;n++,crSeed++){const G=crowdSim(crSeed),a=G[0].filter(tr=>!isOut(tr,200)).length;if(a>=25&&a<=60)return G;}return crowdSim(crSeed);}
 const crC=(tr,k)=>isOut(tr,k)?'out':k===0?'eq':tr.v[k]>=10?'x10':tr.v[k]>=1?'up':'dn';
 const SVX=k=>34+k/200*270,SVY=s=>12+(100-s);
 const survPath=(A,K)=>{let d='';for(let k=0;k<=K;k++)d+=(k?'L':'M')+SVX(k).toFixed(1)+' '+SVY(A[k]);return d;};
@@ -3474,7 +3438,7 @@ function crDraw(st,kf){
   st.querySelectorAll('.crl').forEach(p=>p.setAttribute('d',survPath(crA[+p.dataset.g],k)));}
 const L3={n:5,focus:(st,b)=>({el:st.querySelector(b===4?'.crsurv':'.crowd'),at:0}),
   title:()=>t('gq3'),
-  html(){crS=crowdSim(crSeed);crA=crS.map(G=>{const a=new Int16Array(201);for(let k=0;k<=200;k++)a[k]=G.filter(tr=>!isOut(tr,k)).length;return a;});
+  html(){crS=crPick();crA=crS.map(G=>{const a=new Int16Array(201);for(let k=0;k<=200;k++)a[k]=G.filter(tr=>!isOut(tr,k)).length;return a;});
     const grp=g=>`<div class="crg"><div class="crh"><b>${esc(t(g?'il_cr_lo':'il_cr_hi'))}</b></div>
       <div class="crdots" aria-hidden="true">${'<i class="cd" data-c="eq"></i>'.repeat(100)}</div>
       <div class="crsv"><span>${esc(t('il_cr_alive'))}</span><b><span data-al="${g}">100</span> / 100</b></div></div>`;
@@ -3531,8 +3495,8 @@ const L4={n:4,focus:(st,b)=>({el:b===2?st.querySelector('.q4'):st.querySelector(
     <div class="bx" data-b="2">${quad(true)}</div>`+WHY(['il_b4_1x','il_s4_p','gq4_k']),
   cap:b=>b===1?t('il_v4_1',{a:sp(cum(MA,12)),b:sp(cum(MB,12))}):t(['il_v4_0','','il_v4_2','gq4_k'][b]),
   apply(st,b,anim){reveal(st,b);
-    if(anim&&b===0){runSet(st,0,false);later(500,()=>runSet(st,1,true));}
-    else if(anim&&b===1){runSet(st,1,false);for(let n=2;n<=12;n++)later((n-1)*520,()=>runSet(st,n,true));}
+    if(anim&&b===0){runSet(st,0,false);later(350,()=>runSet(st,1,true));}
+    else if(anim&&b===1){runSet(st,1,false);for(let n=2;n<=12;n++)later((n-1)*240,()=>runSet(st,n,true));}
     else runSet(st,b?12:1,false);}};
 
 /* ===== 5. the flowchart, revealed one arrow at a time by the answers you pick ===== */
@@ -3600,14 +3564,16 @@ function propSim(seed,N){
   const step=(tg,days)=>{let b=1;for(let d=0;d<days;d++){const s0=b;for(let k=0;k<3;k++){b+=0.02*((rnd()<0.5?1:-1)-0.05);if(b<=0.9||b<=s0-0.05)return false;if(b>=1+tg)return true;}}return false;};
   const out=[];for(let i=0;i<N;i++)out.push(!step(0.08,30)?'fail':!step(0.05,30)?'fail2':!step(0.04,60)?'funded':'paid');return out;}
 function propRate(){if(prRate===null){const r=propSim(9001,5000);prRate=r.filter(x=>x==='paid').length/r.length;}return prRate;}
+/* keep runs near the average (about 7 paid in 100): 4-11 paid */
+function prPick(){for(let n=0;n<50;n++,prSeed++){const r=propSim(prSeed,100),k=r.filter(x=>x==='paid').length;if(k>=4&&k<=11)return r;}return propSim(prSeed,100);}
 const prCount=()=>{const c={paid:0,funded:0,fail2:0,fail:0};prR.forEach(x=>c[x]++);return c;};
 /* tier k holds the accounts that reached step k; in it, the ones that stop there change colour at beat k+1 */
 const PT=[x=>true,x=>x!=='fail',x=>x==='funded'||x==='paid',x=>x==='paid'];
 const PEND=[x=>x==='fail'?'blow':'',x=>x==='fail2'?'blow':'',x=>x==='paid'?'x10':'',x=>'x10'];
 function pfPaint(st,b){st.querySelectorAll('[data-pt]').forEach(d=>{const k=+d.dataset.pt;[...d.children].forEach(c=>{const x=prR[+c.dataset.i],e=PEND[k](x);c.dataset.c=k===3?'x10':b>k?(e||(k<2?'up':'eq')):'eq';});});}
-const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st.querySelector(`.bx[data-b="${b}"]`),at:b>=1&&b<=3?1300:0}),
+const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st.querySelector(`.bx[data-b="${b}"]`),at:b>=1&&b<=3?800:0}),
   title:()=>t('gq6'),
-  html(){prR=propSim(prSeed,100);const c=prCount(),p=propRate(),idx=[...prR.keys()];
+  html(){prR=prPick();const c=prCount(),p=propRate(),idx=[...prR.keys()];
     const tier=k=>{const ids=idx.filter(i=>PT[k](prR[i]));
       return`<div class="pft bx" data-b="${k}"><div class="pft-h"><span>${esc(t('il_v6_t'+k))}</span><b>${ids.length}</b></div>
         <div class="pft-d${k===3?' big':''}" data-pt="${k}" aria-hidden="true">${ids.map((i,j)=>`<i class="cd" data-i="${i}" style="--i:${j}"></i>`).join('')}${k===3&&!ids.length?'<span class="pf0">😶</span>':''}</div></div>`;};
@@ -3625,8 +3591,8 @@ const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st
   apply(st,b,anim){setBars(st,2);
     if(anim&&b>=1&&b<=3){reveal(st,b-1);pfPaint(st,b-1);
       const d=st.querySelector(`[data-pt="${b-1}"]`),ch=[...d.children].filter(x=>PEND[b-1](prR[+x.dataset.i])&&b-1<3);
-      const gap=Math.min(45,1100/Math.max(1,ch.length));ch.forEach((x,j)=>later(j*gap,()=>{x.dataset.c=PEND[b-1](prR[+x.dataset.i]);}));later(ch.length*gap,()=>pfPaint(st,b));
-      later(ch.length*gap+350,()=>{reveal(st,b);setBars(st,2);});}
+      const gap=Math.min(25,600/Math.max(1,ch.length));ch.forEach((x,j)=>later(j*gap,()=>{x.dataset.c=PEND[b-1](prR[+x.dataset.i]);}));later(ch.length*gap,()=>pfPaint(st,b));
+      later(ch.length*gap+250,()=>{reveal(st,b);setBars(st,2);});}
     else{reveal(st,b);pfPaint(st,b);setBars(st,2);}}};
 
 /* ----- lesson player ----- */
@@ -3642,7 +3608,7 @@ function updUI(){
   if(c){c.innerHTML=L.flow?L.cap():esc(L.cap(cur.b));c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}
   const d=$('il-dots');if(d&&!L.flow)d.innerHTML=Array.from({length:L.n},(_,j)=>`<button type="button" data-bj="${j}" aria-label="${esc(t('il_bj',{i:j+1,n:L.n}))}"${j===cur.b?' aria-current="step"':''}></button>`).join('');}
 function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();cur.b=b;if(b===L.n-1)seen[cur.i]=1;L.apply(st,b,anim);updUI();onChange();
-  if(L.focus){const f=L.focus(st,b);if(f&&f.el)later(anim?f.at||0:0,()=>{if(f.el.scrollIntoView)f.el.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});});}}
+  if(L.focus){const f=L.focus(st,b);fEl=anim&&f&&f.el||null;if(f&&f.el)later(anim?f.at||0:0,()=>{if(f.el.scrollIntoView)f.el.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});});}}
 function step(d){const L=LS[cur.i];if(!L||!$('il-st'))return false;if(L.flow)return fStep(d);const nb=cur.b+d;if(nb<0||nb>=L.n)return false;setBeat(nb,d>0);return true;}
 function canNext(){const L=LS[cur.i];return!(L&&L.flow&&fPath&&fOuts(fLast()).length>1);}
 function restage(){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();st.innerHTML=L.html();L.apply(st,cur.b,false);updUI();}
@@ -3660,6 +3626,7 @@ function show(node){const tp=$('itip');tcur=node;tp.textContent=t(node.dataset.i
 function hide(){tcur=null;$('itip').hidden=true;document.querySelectorAll('.itp.on').forEach(x=>x.classList.remove('on'));}
 let touch=false;
 function act(T){
+  if((busy&&T.closest('#il-st')&&!T.closest('button,a,input,select,summary,details,[data-itip]'))){if(busy)setBeat(cur.b,false);return true;}
   if(T.closest('#il-pshuffle')){prSeed++;restage();const b=$('il-pshuffle');if(b)b.focus();return true;}
   if(T.closest('#il-shuffle')){crSeed++;restage();const b=$('il-shuffle');if(b)b.focus();return true;}
   const bj=T.closest('[data-bj]');if(bj){const b=+bj.dataset.bj;if(b!==cur.b)setBeat(b,b===cur.b+1);const f=$('il-dots')&&$('il-dots').children[b];if(f)f.focus();return true;}
