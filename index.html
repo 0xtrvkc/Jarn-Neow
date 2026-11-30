@@ -296,7 +296,8 @@ html[data-mode=play] .unsetnote .btn{padding:.35rem .9rem}
 
 
 
-.ilcalc{border:2px solid var(--line);border-radius:16px;padding:.7rem .9rem;background:var(--card);margin-top:.4rem}
+.ilcalc{border:2px solid var(--line);border-radius:16px;padding:.45rem .85rem;background:var(--card);margin-top:.4rem}
+.ilcalc[open]{padding:.7rem .9rem}
 .ilcalc-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-bottom:.7rem}.ilcalc-f label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.92em}
 .ilcalc-f .numwrap{width:100%}.ilcalc-f .numwrap input{width:100%;text-align:left}
 .ilres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.ilres>div{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:.45rem .6rem}
@@ -606,6 +607,8 @@ html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{anima
 .pfc{border:2px solid var(--ok);border-radius:10px;padding:.3rem;text-align:center;font-size:.75rem;background:#d6f5e4;color:#14532d}.pfc.none{border-color:var(--grid);background:none;font-size:1.3rem}
 .bx.on .pfc{animation:gwpop .45s cubic-bezier(.3,1.6,.5,1) both}.bx.on .pfc:nth-child(3){animation-delay:.15s}.bx.on .pfc:nth-child(4){animation-delay:.3s}.bx.on .pfc:nth-child(n+5){animation-delay:.45s}
 .pfhid{border:2px dashed var(--bad);border-radius:12px;padding:.45rem;font-size:.85rem;opacity:.85}.pfhid .crdots{gap:3px;margin:.35rem 0 0}
+/* the hidden accounts fill their box instead of a 260px block; a fixed column count on wide screens, so a narrower stage makes the dots smaller, not the box taller */
+.pfhid .crdots{max-width:none;grid-template-columns:repeat(auto-fill,minmax(12px,1fr))}@media(min-width:521px){.pfhid .crdots{grid-template-columns:repeat(15,minmax(0,1fr));gap:5px}}
 html.noanim .acg-g i,html.noanim .bx.on .acg-e,html.noanim .pft.bx.on .pft-d .cd,html.noanim .bx.on .pfc,html.noanim .fcwk.end{animation:none!important}
 html.noanim .fcwk,html.noanim .crdots .cd{transition:none}
 /* skip button in the nav bar while a lesson animates (shows after a short delay, so quick moves don't flash it) */
@@ -3462,7 +3465,7 @@ const L1={n:4,focus:(st,b)=>b===0?null:{el:b===3?st.querySelector('.bx[data-b="3
   title:()=>t('gq1'),
   html:()=>`<div class="bigamt"><b id="il1-amt">$1,000</b><span>${esc(t('il_b1_made'))}</span></div>
     <div class="acgp">${acGrid('a',10000)}${acGrid('b',1000000)}</div>
-    <p class="small muted bx acg-k" data-b="1">▦ ${esc(t('il_v1_cell'))}</p>
+    <p class="small muted bx acg-k" data-b="1" data-sc="0-2">▦ ${esc(t('il_v1_cell'))}</p>
     <div class="bx" data-b="3" data-sc="3-3">${calc()}</div>
     `+WHY(['il_acc_a_tip','il_acc_b_tip','gq1_k']),
   cap:b=>t('il_v1_'+b),
@@ -3740,11 +3743,22 @@ function updUI(){
    It is measured with every caption of the lesson, so the size stays put while you step through a scene. */
 function boxNat(){const bx=document.querySelector('#gate .gate-box');if(!bx)return 0;const m=bx.style.minHeight;bx.style.minHeight='0';const h=bx.getBoundingClientRect().height;bx.style.minHeight=m;return h;}
 function availH(){const g=$('gate');if(!g)return innerHeight;const cs=getComputedStyle(g);return g.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);}
-function fitStage(){const st=$('il-st'),L=LS[cur.i],c=$('il-cap');if(!st||!L)return;
+/* steady sizes: pressing Continue never resizes a picture that stays on screen.
+   A lesson whose pictures stay between beats gets one size, measured over every beat's caption and scene.
+   A lesson made only of whole scenes that replace each other sizes each scene on its own, over the beats that show it.
+   It is measured again only when that changes, or the window, language or fonts change, or the lesson is redrawn (shuffle). */
+let fitKey='';
+function fitStage(force){const st=$('il-st'),L=LS[cur.i],c=$('il-cap');if(!st||!L)return;
   if(L.flow){fView(false);return;}
+  const scs=[...st.querySelectorAll('[data-sc]')].map(n=>[n,...n.dataset.sc.split('-').map(Number)]),scene=b=>scs.forEach(([n,a,z])=>n.classList.toggle('scoff',b<a||b>z));
+  const sig=b=>scs.map(([n,a,z])=>b<a||b>z?0:1).join(''),
+    keeps=[...st.children].some(n=>!n.dataset.sc&&!n.matches('details.ilwhy')&&n.offsetHeight>20),
+    beats=Array.from({length:L.n},(_,b)=>b).filter(b=>keeps||sig(b)===sig(cur.b));
+  const key=[cur.i,keeps?'all':sig(cur.b),innerWidth,innerHeight,document.documentElement.lang,document.fonts?document.fonts.status:''].join('|');
+  if(!force&&key===fitKey&&st.dataset.fit)return;fitKey=key;st.dataset.fit='1';
   st.style.zoom='';st.style.width='';st.style.marginLeft='';
   const av=availH(),keep=c?c.innerHTML:'',W=st.getBoundingClientRect().width;
-  const over=()=>{let o=-1e9;for(let b=0;b<L.n;b++){if(c)c.textContent=L.cap(b);o=Math.max(o,boxNat()-av);}return o;};
+  const over=()=>{let o=-1e9;for(const b of beats){if(c)c.textContent=L.cap(b);scene(b);o=Math.max(o,boxNat()-av);}scene(cur.b);return o;};
   const setW=w=>{st.style.width=w.toFixed(1)+'px';st.style.marginLeft=((W-w)/2).toFixed(1)+'px';};
   let o=over();
   if(o>1){
@@ -3759,7 +3773,7 @@ function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide(
 function step(d){const L=LS[cur.i];if(!L||!$('il-st'))return false;if(L.flow)return fStep(d);const nb=cur.b+d;if(nb<0||nb>=L.n)return false;setBeat(nb,d>0);return true;}
 function atEnd(){const L=LS[cur.i];if(!L)return false;return L.flow?!!fPath&&!fOuts(fLast()).length:cur.b===L.n-1;}
 function canNext(){const L=LS[cur.i];return!(L&&L.flow&&fPath&&fOuts(fLast()).length>1);}
-function restage(){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();st.innerHTML=L.html();L.apply(st,cur.b,false);updUI();fitStage();
+function restage(){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();st.innerHTML=L.html();L.apply(st,cur.b,false);updUI();fitStage(true);
   st.classList.remove('shufin');void st.offsetWidth;st.classList.add('shufin');}
 function summaryHtml(gk){
   const QS=Array.from({length:NQ},(_,k)=>k+1),lvl=gk==='ok'?'ok':gk==='nn'?'bad':'warn';
