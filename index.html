@@ -677,18 +677,18 @@ html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
 @media(max-height:720px){#gate.stories #gate-qt.clamp{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;max-height:2.9em}}
 @media(max-height:640px){.gate.stories .gtop>.spr{display:none!important}.gate.stories .gtop{justify-content:flex-end;margin-bottom:.25rem}
   .gate.stories .gtop .seg button{height:1.75rem;font-size:.76rem;padding:0 .55rem}}
-/* flowchart: the boxes you can go to next are dashed ghosts; tap one (or its answer pill) */
-.fc2 .fcn.fcn.nx{opacity:.85;visibility:visible;border-style:dashed;border-color:var(--p1);cursor:pointer;animation:fcnx 1.6s ease-in-out infinite}
-@keyframes fcnx{50%{box-shadow:0 0 0 5px var(--p2)}}
+/* flowchart: the boxes you can go to next look like buttons (solid edge, raised shadow); tap one (or its answer pill) */
+.fc2 .fcn.fcn.nx{opacity:1;visibility:visible;border-style:solid;border-color:var(--p1);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--p1);animation:fcnx 1.8s ease-in-out infinite;transition:transform .1s,box-shadow .1s}
+@keyframes fcnx{50%{box-shadow:0 4px 0 var(--p1),0 0 0 5px var(--p2)}}
+.fc2 .fcn.fcn.nx:active{transform:translateY(3px);box-shadow:0 1px 0 var(--p1)}
 .fc2.fcshake .fcn.fcn.nx{animation:fcnudge .45s ease}
 #il-st.shufin [data-sc]:not(.scoff){animation:shufin .45s ease}
 @keyframes shufin{0%{opacity:.15;transform:scale(.97)}100%{opacity:1;transform:none}}
 html.noanim #il-st.shufin [data-sc]{animation:none}
 @media (prefers-reduced-motion:reduce){#il-st.shufin [data-sc]{animation:none}}
 @keyframes fcnudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.fc2 .fcn.fcn.nx:hover{opacity:1;transform:translateY(-2px)}
-.fc2 .fcn.fcn.nx::after{content:'👆';position:absolute;right:-4px;bottom:-16px;font-size:24px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 0 #fff);animation:fctap 1.1s ease-in-out infinite}
-.fc2 .fcn.fcn.nx~.fcn.nx::after{animation-delay:.55s}
+.fc2 .fcn.fcn.nx:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--p1)}
+.fc2.hint .fcn.fcn.nx:not(.nx~.nx)::after{content:'👆';position:absolute;right:-4px;bottom:-16px;font-size:24px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 0 #fff);animation:fctap 1.1s ease-in-out infinite}
 @keyframes fctap{0%,100%{transform:translateY(0) scale(1)}50%{transform:translate(-3px,-6px) scale(1.1)}}
 html.noanim .fc2 .fcn.fcn.nx::after{animation:none}
 @media (prefers-reduced-motion:reduce){.fc2 .fcn.fcn.nx::after{animation:none}}
@@ -3605,10 +3605,11 @@ let fPath=null,fAll=false,fK=1,fRO=null,fSz='';
 const fSig=b=>b.offsetWidth+'x'+b.offsetHeight+':'+b.parentElement.clientWidth+':'+[...b.querySelectorAll('.fcn')].map(n=>n.offsetLeft+','+n.offsetTop+','+n.offsetWidth+','+n.offsetHeight).join(';');
 const FI={start:'🤑',qp:'🏆',pask:'🙋',pcount:'🧮',e_prop:'🎲',q1:'❓',ask:'🙋',pct:'📊',conv:'🧮',q2:'📈',how:'🙋',q4:'📅',q3:'📅',e_real:'✅',e_wait:'⏳',e_luck:'🎰',e_rare:'🦄'};
 const fOuts=n=>FE.map((e,j)=>[e,j]).filter(x=>x[0][0]===n);
+let fTap=false;const fTapped=()=>{if(fTap)return true;try{return fTap=localStorage.getItem('jn_fctap')==='1';}catch(e){return false;}};
 const fLast=()=>fPath[fPath.length-1];
 function fEdges(){const s=new Set();for(let j=1;j<fPath.length;j++)FE.forEach((e,x)=>{if(e[0]===fPath[j-1]&&e[1]===fPath[j])s.add(x);});return s;}
 function flow(){
-  return`<div class="fcw"><div class="fc2" id="fc2"><svg class="fcsvg" aria-hidden="true"></svg>${FN.map(([k,cls,area])=>`<div class="fcn ${cls}" data-n="${k}" style="grid-area:${area}"><span class="fci" aria-hidden="true">${FI[k]}</span>${esc(t('il_f_'+k))}</div>`).join('')}<span class="fcwk" id="fc-wk" aria-hidden="true">🚶</span></div></div>`;}
+  return`<div class="fcw"><div class="fc2${fTapped()?'':' hint'}" id="fc2"><svg class="fcsvg" aria-hidden="true"></svg>${FN.map(([k,cls,area])=>`<div class="fcn ${cls}" data-n="${k}" style="grid-area:${area}"><span class="fci" aria-hidden="true">${FI[k]}</span>${esc(t('il_f_'+k))}</div>`).join('')}<span class="fcwk" id="fc-wk" aria-hidden="true">🚶</span></div></div>`;}
 function drawFlow(){
   const box=$('fc2');if(!box||!box.offsetParent)return;const wrap=box.parentElement,FW=520;
   /* phones: lay the chart out at full width, then shrink it to fit (no sideways scrolling) */
@@ -3641,7 +3642,7 @@ function fPaint(nw){
   if(nw>=0&&!calm()){const p=box.querySelector('path[data-e="'+nw+'"]');if(p&&p.getTotalLength){const L=p.getTotalLength();p.removeAttribute('marker-end');
     p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .4s ease';p.style.strokeDashoffset='0';
     later(400,()=>{p.setAttribute('marker-end','url(#fcar)');p.style.strokeDasharray='';p.style.strokeDashoffset='';p.style.transition='';});}}}
-function fGo(j){stopAnim();fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).length)seen[5]=1;updUI();fPaint(j);onChange();}
+function fGo(j){stopAnim();if(!fTapped()){try{localStorage.setItem('jn_fctap','1');}catch(e){}fTap=true;const b=$('fc2');if(b)b.classList.remove('hint');}fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).length)seen[5]=1;updUI();fPaint(j);onChange();}
 function fNudge(){const b=$('fc2');if(!b)return;b.classList.remove('fcshake');void b.offsetWidth;b.classList.add('fcshake');}
 function fBackTo(i){stopAnim();fPath=fPath.slice(0,i+1);fAll=false;updUI();fPaint(-1);onChange();}
 /* the chart sits in a window as tall as the screen allows; it slides so the box you are on and the boxes you can
