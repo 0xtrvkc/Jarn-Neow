@@ -532,6 +532,29 @@ html[data-mode=desk] .gstest{border-width:1px;border-radius:2px}
 /* start-up check lessons: parts appear beat by beat (‹ ›) */
 #gate .gate-box.wide .gnav{position:sticky;bottom:-2rem;z-index:3;background:var(--card);margin:1rem -1.4rem -1.4rem;padding:.8rem 1.4rem 1.4rem;border-top:2px solid var(--grid)}
 #gate .gnav .btn{min-width:7.5rem}
+#gate:has(.stage.s2) .bcap{min-height:3.2em}
+.gw-top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin:.2rem 0 .35rem}
+.gw-day{font-weight:700;color:var(--muted)}.gw-day b{color:var(--ink);font-size:1.25em;font-variant-numeric:tabular-nums}.gw-day small{opacity:.7}
+.gw-amt{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1;color:var(--okInk,var(--ok));font-variant-numeric:tabular-nums}
+.gw-box{position:relative;border:var(--bw,2px) solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
+.gw-box svg{display:block;width:100%;height:auto}
+.gw-grid line{stroke:var(--line);stroke-opacity:.12;stroke-dasharray:3 4}
+.gw-line{fill:none;stroke:var(--ok);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.gw-dot{fill:var(--p3,#ffcb2f);stroke:var(--line);stroke-width:2}
+.gw-tl{font-size:10px;fill:var(--muted);font-weight:600}
+.gw-rich{opacity:0;transition:opacity .4s}.gw-rich.on{opacity:1}.gw-rich line{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4}.gw-rich text{font-size:10.5px;font-weight:700;fill:var(--bad)}
+.gw-rich.hit line{stroke-width:3.5;stroke-dasharray:none}
+.gw-obj{position:absolute;left:4%;top:8%;font-size:clamp(2.6rem,11vw,4.2rem);line-height:1;pointer-events:none}
+.gw-obj.pop{animation:gwpop .55s cubic-bezier(.3,1.6,.5,1) both}@keyframes gwpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.gw-stamp{position:absolute;left:42%;top:72%;white-space:nowrap;transform:translate(-50%,-50%) rotate(-12deg) scale(2.2);opacity:0;border:4px solid var(--bad);color:var(--bad);background:color-mix(in srgb,var(--card,#fff) 85%,transparent);padding:.15em .5em;border-radius:10px;font-weight:800;font-size:clamp(1.3rem,6vw,2rem);letter-spacing:.06em;pointer-events:none}
+.gw-stamp.on{animation:gwstamp .4s .15s cubic-bezier(.4,1.7,.6,1) both}@keyframes gwstamp{to{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+.gw-box.shake{animation:shake .5s .25s both}
+.gw-shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin:.5rem 0}
+.gw-shelf span{display:grid;justify-items:center;background:var(--card,#fff);border:2px solid var(--line);border-radius:12px;padding:.25rem .1rem}
+.gw-shelf i{font-style:normal;font-size:1.5rem;line-height:1.1}.gw-shelf small{font-size:.62rem;font-weight:700;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums}
+.ilwhy{margin-top:.3rem}.ilwhy summary{cursor:pointer;font-weight:700;color:var(--accent,var(--p1))}.ilwhy p{margin:.4rem 0}
+html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{animation:none!important}html.noanim .gw-stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}
+@media (prefers-reduced-motion:reduce){.gw-stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}}
 .stage{position:relative;margin:.3rem 0 .2rem}
 .bx{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .bx.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
@@ -2712,6 +2735,8 @@ il_f_hint:"เลือกคำตอบในแต่ละคำถามเ
 il_b6_1:"ขั้นที่ 1: ทำกำไรให้ถึง +8% ก่อนจะขาดทุนรวม 10% หรือขาดทุน 5% ในวันเดียว บัญชีแบบโยนเหรียญ {n} จาก 100 บัญชีตกรอบตรงนี้",
 il_b6_2:"ขั้นที่ 2: ทำให้ถึง +5% ภายใต้กฎเดิม ตกรอบเพิ่มอีก {n} บัญชี",
 il_b6_3:"ได้บัญชีจริง: ถอนเงินครั้งแรกได้เมื่อกำไรถึง +4% มี {paid} บัญชีได้เงินถอน ทั้งที่อินดิเคเตอร์เป็นแค่การโยนเหรียญ อีก {funded} บัญชีผ่านแล้วแต่ยังไม่ได้ถอน"});
+Object.assign(I18N.en,{"il_v2_0": "Start with $1,000. Now grow it 10% every trading day. Press ›", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
+Object.assign(I18N.th,{"il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด กด ›", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
 Object.assign(I18N.th,{dtab_risk:"คำนวณความเสี่ยง",dtab_lab:"สนามทดลองทองคำ",lab_loading:"กำลังโหลดสนามทดลองทองคำ…",lab_load_err:"โหลดสนามทดลองทองคำไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บอีกครั้ง",desk_loading:"กำลังโหลดโหมดผู้เชี่ยวชาญ…",desk_load_err:"โหลดโหมดผู้เชี่ยวชาญไม่สำเร็จ ตรวจการเชื่อมต่อแล้วกดผู้เชี่ยวชาญอีกครั้ง ถ้าเปิด index.html จากเครื่อง ให้วาง expert.js ไว้ในโฟลเดอร์เดียวกัน"});
 function t(k,v){
@@ -3333,17 +3358,46 @@ const L1={n:4,title:()=>t('gq1'),
   apply(st,b,anim){reveal(st,b);setBars(st);st.querySelector('.bigq').classList.toggle('on',b>=1);
     if(anim&&b===0){const el=$('il1-amt');tween(900,p=>{el.textContent=fmt$(1000*ease(p));});}}};
 
-/* ===== 2. 10% a day, compounded ===== */
-const CST=[[5,'il_c_week'],[22,'il_c_month'],[66,'il_c_3m'],[132,'il_c_6m'],[250,'il_c_year']],CMX=Math.log10(1000*Math.pow(1.1,250));
-const cw=v=>Math.max(4,(Math.log10(v)-3)/(CMX-3)*100);
+/* ===== 2. 10% a day, compounded: a growth line that keeps zooming out, and what the money could buy =====
+   Beats 1-4: the chart top follows the balance, so earlier days flatten toward zero (the "zoom out").
+   Beat 5: the chart stops at about $0.8 trillion; the line passes the richest-person line and leaves the box. */
+const CST=[[0,'💵'],[5,'📱'],[22,'🛵'],[66,'🏠'],[132,'✈️'],[250,'🌍']],GCAP=8e11,GRICH=5e11;
+const gv=d=>1000*Math.pow(1.1,d);
+const GX=d=>14+d/250*292,GY=(v,top)=>148-Math.min(v/top,1.4)*132;
+const gTop=d=>Math.max(1250,Math.min(gv(d)*1.25,GCAP));
 const L2={n:6,title:()=>t('gq2'),
-  html:()=>`<div class="ilcomp">${tip('il_c_tip',`<span class="ilcl">${esc(t('il_b2_start'))}</span><span class="ilcb"><i style="width:4%"></i></span><b>$1,000</b>`,'ilcrow')}
-    ${CST.map(([d,k],j)=>`<div class="bx" data-b="${j+1}">`+tip('il_c_tip_'+k.slice(5),`<span class="ilcl">${esc(t(k))}</span><span class="ilcb"><i data-w="${cw(1000*Math.pow(1.1,d))}" style="width:4%"></i></span><b data-d="${d}">${big$(1000*Math.pow(1.1,d))}</b>`,'ilcrow')+`</div>`).join('')}</div>
-    <p class="small muted bx" data-b="2">${esc(t('il_c_axis'))}</p><p class="ilkey bx" data-b="5">${esc(t('il_s2_k'))}</p>`,
-  cap:b=>b?t('il_c_tip_'+CST[b-1][1].slice(5)):t('il_b2_0'),
-  apply(st,b,anim){reveal(st,b);setBars(st,4);
-    if(anim&&b>0){const el=st.querySelector(`.bx[data-b="${b}"] b[data-d]`),d1=+el.dataset.d,d0=b>1?CST[b-2][0]:0;
-      tween(1100,p=>{el.textContent=big$(1000*Math.pow(1.1,d0+(d1-d0)*ease(p)));});}}};
+  html:()=>`<div class="gw">
+    <div class="gw-top"><span class="gw-day">${esc(t('il_v2_day'))} <b id="g-day">0</b><small>/250</small></span><b class="gw-amt" id="g-amt">$1,000</b></div>
+    <div class="gw-box" id="g-box"><svg viewBox="0 0 320 160" aria-hidden="true"><defs><clipPath id="g-clip"><rect x="0" y="0" width="320" height="160"/></clipPath>
+      <linearGradient id="g-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ok)" stop-opacity=".45"/><stop offset="1" stop-color="var(--ok)" stop-opacity="0"/></linearGradient></defs>
+      <g class="gw-grid">${[0,1,2,3].map(i=>`<line x1="14" x2="306" y1="${16+i*44}" y2="${16+i*44}"/>`).join('')}</g>
+      <g class="gw-rich" id="g-rich"><line x1="14" x2="306" y1="0" y2="0"/><text x="302" y="14" text-anchor="end">🏆 ${esc(t('il_v2_rich'))}</text></g>
+      <g clip-path="url(#g-clip)"><path id="g-area" fill="url(#g-fill)"/><path id="g-line" class="gw-line"/><circle id="g-dot" class="gw-dot" r="6"/></g>
+      <text class="gw-tl" x="306" y="12" text-anchor="end" id="g-topl"></text></svg>
+      <div class="gw-obj" id="g-obj"><span id="g-emo">💵</span></div>
+      <div class="gw-stamp" id="g-stamp">${esc(t('il_v2_no'))}</div></div>
+    <div class="gw-shelf" aria-hidden="true">${CST.map(([d,e],j)=>`<span class="bx" data-b="${j}"><i>${e}</i><small>${esc(big$(gv(d)))}</small></span>`).join('')}</div>
+    <details class="ilwhy"><summary>${esc(t('il_why'))}</summary><p>${esc(t('il_c_tip'))}</p><p>${esc(t('il_s2_k'))}</p></details></div>`,
+  cap:b=>t('il_v2_'+b,{v:big$(gv(CST[b][0]))}),
+  apply(st,b,anim){reveal(st,anim&&b>0?b-1:b);
+    const box=$('g-box'),stamp=$('g-stamp'),rich=$('g-rich'),emo=$('g-emo');
+    box.classList.remove('shake');stamp.classList.toggle('on',false);rich.classList.toggle('on',b===5);
+    const draw=d=>{const top=b===5?GCAP:gTop(d),n=Math.ceil(d);let p='';
+      for(let k=0;k<=n;k++){const x=Math.min(k,d);p+=(k?'L':'M')+GX(x).toFixed(1)+' '+GY(gv(x),top).toFixed(1);}
+      const ex=GX(d),ey=GY(gv(d),top);
+      $('g-line').setAttribute('d',p);$('g-area').setAttribute('d',p+`L${ex.toFixed(1)} 148L${GX(0)} 148Z`);
+      const dot=$('g-dot');dot.setAttribute('cx',ex);dot.setAttribute('cy',Math.max(ey,-20));
+      $('g-day').textContent=Math.round(d);$('g-amt').textContent=big$(gv(d));
+      $('g-topl').textContent=t('il_v2_top',{v:big$(top)});
+      if(b===5){const ry=GY(GRICH,GCAP);rich.setAttribute('transform',`translate(0 ${ry})`);rich.classList.toggle('hit',gv(d)>=GRICH);}};
+    const d1=CST[b][0],d0=anim&&b>0?CST[b-1][0]:d1;
+    emo.parentNode.classList.remove('pop');
+    const land=()=>{reveal(st,b);const c=$('il-cap');if(c&&c.textContent!==L2.cap(b)){c.textContent=L2.cap(b);c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}emo.textContent=CST[b][1];void emo.offsetWidth;emo.parentNode.classList.add('pop');
+      if(b===5){stamp.classList.add('on');if(!calm()){void box.offsetWidth;box.classList.add('shake');}}};
+    if(d0===d1){draw(d1);land();return;}
+    emo.textContent=CST[b-1][1];
+    later(0,()=>{const c=$('il-cap');if(c)c.textContent=t('il_v2_go');});
+    tween([0,1300,1700,2100,2300,3600][b],p=>draw(d0+(d1-d0)*p),land);}};
 
 /* ===== 3. same strategy, 20% vs 1% risk: who is still in the game? =====
    100 pairs of traders; both traders in a pair get the same wins and losses. 45% winners paying 1.5R.
