@@ -644,12 +644,12 @@ html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
 .gprog i.now{background:linear-gradient(var(--accent),var(--accent)) no-repeat var(--grid);background-size:var(--f,100%) 100%}
 .gate.stories .gprog i{height:7px}
 #gate.stories .gate-box>.gnav.gnav{justify-content:center;align-items:center;padding-top:.65rem;min-height:3.6rem}
-.gate.stories .gnav .btn{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
-.gate.stories .gnav .btn:focus-visible{position:static;width:auto;height:auto;min-width:7.5rem;clip-path:none;padding:revert;border:revert}
-.gate.stories .gnav::after{content:attr(data-hint);font-size:.85rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.35}
-.gate.stories .gnav.pulse::after{color:var(--accent);animation:hintp 1.5s ease-in-out infinite}
-@keyframes hintp{50%{opacity:.45}}
-.gate.stories .gnav:has(.btn:focus-visible)::after{display:none}
+.gate.stories .gnav{gap:.5rem}
+#gate.stories .gnav #gate-back{flex:none;min-width:0;width:3.2rem;padding:0;font-size:1.3rem}
+#gate.stories .gnav #gate-go{flex:1;min-width:0;margin-left:0;min-height:3rem;flex-direction:column;gap:0;line-height:1.2;padding:.45rem 1rem}
+#gate.stories .gnav #gate-go[disabled]{font-size:.9rem;font-weight:700}
+#gate-go .gnx-k{display:block}
+#gate-go .gnx-t{display:block;max-width:100%;font-size:.76rem;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gate.stories #gate-sq{-webkit-user-select:none;user-select:none}
 .gate.stories #gate-sq input,.gate.stories #gate-sq details p{-webkit-user-select:text;user-select:text}
 /* lessons fit on one screen: a compact header here, and the stage shrinks to fit when needed (fitStage) */
@@ -696,7 +696,7 @@ html.noanim .fc2 .fcn.fcn.nx::after{animation:none}
 .fcp path.nx.nx{opacity:1;stroke:var(--p1);stroke-dasharray:6 5}
 .fclab.nx.nx{opacity:1;pointer-events:auto;cursor:pointer}
 .fclab.nx rect{fill:var(--p1);stroke:transparent;stroke-width:18}
-html.noanim .fc2 .fcn.fcn.nx,html.noanim .gate.stories .gnav.pulse::after{animation:none}
+html.noanim .fc2 .fcn.fcn.nx{animation:none}
 /* illusion 4: two balance lines */
 .lnk{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .6rem;font-weight:700;margin:.15rem 0 .35rem}
 .lnk em{font-style:normal;font-variant-numeric:tabular-nums}.lnk em[data-s=up]{color:#127a3e}.lnk em[data-s=dn]{color:#c42b31}
@@ -2127,7 +2127,7 @@ il_f_e_rare:"Very rare. Check the risk per trade before believing it.",il_f_e_ra
 il_f_q4:"Steady for 12+ months?",il_f_q4_tip:"Consistency is the proof. A small number that repeats every month beats a big number that happened once.",
 il_f_e_real:"Realistic and believable.",il_f_e_real_tip:"Small, steady results over a long time are what real skill looks like. Still check the risk per trade.",
 il_f_e_wait:"Too early to tell. Keep watching.",il_f_e_wait_tip:"Maybe skill, maybe luck. Only more months will tell, so don't risk money on it yet.",
-gw_step:"Step {i} of {n}",gw_next:"Next",gw_back:"Back",gw_start:"Start: fill in my numbers",gw_skip:"Seen this before? Skip to the summary",gw_skip_s:"Skip to summary ⏭",
+gw_step:"Step {i} of {n}",gw_next:"Next",gw_back:"Back",gw_cont:"Continue",gw_nextil:"Next illusion",gw_tosum:"See the summary",gw_start:"Start: fill in my numbers",gw_skip:"Seen this before? Skip to the summary",gw_skip_s:"Skip to summary ⏭",
 gq1:"A trader made $1,000 today. Is that a lot?",gq1_k:"A money amount means nothing until you know the account size.",
 gq2:"Someone shows +10% in one day. Could they keep doing that every day?",gq2_k:"If it's a lot, it isn't consistent: 10% a day can't last.",
 gq3:"Two traders took exactly the same 40 trades. One of them posted a +465% screenshot. Who had more money at the end?",gq3_k:"Big screenshots come from big risk, and big risk gives the profit back.",
@@ -2547,7 +2547,7 @@ il_f_e_rare:"หายากมาก ตรวจความเสี่ยง
 il_f_q4:"สม่ำเสมอ 12 เดือนขึ้นไป?",il_f_q4_tip:"ความสม่ำเสมอคือหลักฐาน ตัวเลขเล็กที่เกิดซ้ำทุกเดือน ดีกว่าตัวเลขใหญ่ที่เกิดครั้งเดียว",
 il_f_e_real:"สมจริงและน่าเชื่อ",il_f_e_real_tip:"ผลลัพธ์เล็กแต่สม่ำเสมอในระยะยาว คือหน้าตาของฝีมือจริง แต่ยังควรตรวจความเสี่ยงต่อไม้",
 il_f_e_wait:"ยังเร็วไปที่จะสรุป ดูต่อไป",il_f_e_wait_tip:"อาจเป็นฝีมือ อาจเป็นโชค ต้องรอดูอีกหลายเดือนจึงจะรู้ อย่าเพิ่งเอาเงินไปเสี่ยงตาม",
-gw_step:"ขั้นที่ {i} จาก {n}",gw_next:"ถัดไป",gw_back:"ย้อนกลับ",gw_start:"เริ่ม: กรอกตัวเลขของฉัน",gw_skip:"เคยทำแล้ว? ข้ามไปที่สรุป",gw_skip_s:"ข้ามไปสรุป ⏭",
+gw_step:"ขั้นที่ {i} จาก {n}",gw_next:"ถัดไป",gw_back:"ย้อนกลับ",gw_cont:"ไปต่อ",gw_nextil:"ภาพลวงตาข้อถัดไป",gw_tosum:"ดูสรุป",gw_start:"เริ่ม: กรอกตัวเลขของฉัน",gw_skip:"เคยทำแล้ว? ข้ามไปที่สรุป",gw_skip_s:"ข้ามไปสรุป ⏭",
 gq1:"เทรดเดอร์คนหนึ่งได้กำไร $1,000 วันนี้ ถือว่าเยอะไหม?",gq1_k:"จำนวนเงินไม่มีความหมาย จนกว่าจะรู้ขนาดพอร์ต",
 gq2:"มีคนโชว์กำไร +10% ในวันเดียว เขาจะทำแบบนี้ได้ทุกวันไหม?",gq2_k:"ถ้ากำไรเยอะ มักไม่สม่ำเสมอ: 10% ต่อวันอยู่ได้ไม่นาน",
 gq3:"เทรดเดอร์สองคนเทรด 40 ไม้เหมือนกันทุกไม้ คนหนึ่งโพสต์ภาพหน้าจอ +465% สุดท้ายใครมีเงินมากกว่า?",gq3_k:"ภาพหน้าจอกำไรก้อนโตมาจากความเสี่ยงสูง และความเสี่ยงสูงจะคืนกำไรกลับไป",
@@ -3752,6 +3752,7 @@ function fitStage(){const st=$('il-st'),L=LS[cur.i],c=$('il-cap');if(!st||!L)ret
 function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();cur.b=b;if(b===L.n-1)seen[cur.i]=1;L.apply(st,b,anim);updUI();fitStage();onChange();
   if(L.focus){const f=L.focus(st,b);fEl=anim&&f&&f.el||null;if(f&&f.el)later(anim?f.at||0:0,()=>{if(f.el.scrollIntoView)f.el.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});});}}
 function step(d){const L=LS[cur.i];if(!L||!$('il-st'))return false;if(L.flow)return fStep(d);const nb=cur.b+d;if(nb<0||nb>=L.n)return false;setBeat(nb,d>0);return true;}
+function atEnd(){const L=LS[cur.i];if(!L)return false;return L.flow?!!fPath&&!fOuts(fLast()).length:cur.b===L.n-1;}
 function canNext(){const L=LS[cur.i];return!(L&&L.flow&&fPath&&fOuts(fLast()).length>1);}
 function restage(){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();st.innerHTML=L.html();L.apply(st,cur.b,false);updUI();fitStage();
   st.classList.remove('shufin');void st.offsetWidth;st.classList.add('shufin');}
@@ -3806,7 +3807,7 @@ function renderInto(el,i,gk,anim){
 function part(){const L=LS[cur.i];if(!L)return 0;if(L.flow)return fPath&&!fOuts(fLast()).length?1:Math.min(.85,(fPath?fPath.length:1)/7);return(cur.b+1)/L.n;}
 function skip(){if(!busy)return false;const L=LS[cur.i];if(L&&L.flow){stopAnim();fPaint(-1);return true;}setBeat(cur.b,false);return true;}
 const isFlow=()=>!!(LS[cur.i]&&LS[cur.i].flow);
-return{init,renderInto,enter,step,canNext,NQ,part,skip,isFlow,nudge:fNudge,reset:()=>{for(const k in seen)delete seen[k];fPath=null;fAll=false;cur={i:0,b:0};stopAnim();},hide};
+return{init,renderInto,enter,step,canNext,atEnd,title:i=>LS[i]?LS[i].title():'',NQ,part,skip,isFlow,nudge:fNudge,reset:()=>{for(const k in seen)delete seen[k];fPath=null;fAll=false;cur={i:0,b:0};stopAnim();},hide};
 })();
 
 /* ---------- App glue ---------- */
@@ -3886,12 +3887,16 @@ function navRender(){
   $('gate-prog').innerHTML=Array.from({length:GN},(_,i)=>`<i class="${i<gstep?'done':i===gstep?'now':''}"${i===gstep?` style="--f:${fill}%"`:''}></i>`).join('');
   /* lessons: tap anywhere to go on (the left edge goes back); Back / Next stay for keyboards and screen readers */
   gate.classList.toggle('stories',les);
-  const nav=gate.querySelector('.gnav'),wait=les&&!ILL.canNext();
-  nav.dataset.hint=les?t(wait?'il_tap_fc':matchMedia('(hover:hover) and (pointer:fine)').matches?'il_click':'il_tap'):'';
-  nav.classList.toggle('pulse',les&&!tapped);
-  $('gate-back').hidden=gstep===0;$('gate-back').textContent='‹ '+t('gw_back');
-  const last=gstep===GN-1,go=$('gate-go');go.textContent=last?t('gw_start'):t('gw_next')+' ›';
-  go.disabled=gstep===0?!k:(les?!ILL.canNext():false);
+  const wait=les&&!ILL.canNext(),bk=$('gate-back');
+  bk.hidden=gstep===0;bk.textContent=les?'‹':'‹ '+t('gw_back');if(les)bk.setAttribute('aria-label',t('gw_back'));else bk.removeAttribute('aria-label');
+  const last=gstep===GN-1,go=$('gate-go');
+  /* lessons: one big Continue; it says why when you can't go on yet, and names the next illusion at the end */
+  if(!les)go.textContent=last?t('gw_start'):t('gw_next')+' ›';
+  else if(wait)go.textContent=t('il_tap_fc');
+  else if(!ILL.atEnd())go.textContent=t('gw_cont')+' ›';
+  else if(gstep<ILL.NQ)go.innerHTML=`<span class="gnx-k">${esc(t('gw_nextil'))} ›</span><span class="gnx-t">${esc(ILL.title(gstep+1))}</span>`;
+  else go.textContent=t('gw_tosum')+' ›';
+  go.disabled=gstep===0?!k:wait;
   const sk=$('gate-skip');sk.hidden=!les;sk.textContent=t('gw_skip_s');}
 function goStep(n){const back=n<gstep;gstep=n;if(n>0&&n<=ILL.NQ)ILL.enter(n,back);stepRender(!back);gate.scrollTop=0;const h=gate.querySelector(gstep?'#gate-qt':'#gate-title');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
 /* while a popup is open, everything behind it is inert: no keyboard focus, hidden from screen readers */
