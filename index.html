@@ -623,6 +623,12 @@ html.noanim .ilskip{animation:none}
   .pft-d .cd{width:10px}.pfun{gap:.3rem}
   .pfpost{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}.pfhid{font-size:.78rem;padding:.4rem}
 }
+/* Back / Next always sit at the bottom of the screen, whatever the height of the content above them */
+.gate-box{max-width:760px;display:flex;flex-direction:column;min-height:calc(100vh - 2rem);min-height:calc(100dvh - 2rem)}
+#gate .gate-box>.gnav.gnav{order:2;position:sticky;bottom:-2rem;z-index:3;background:var(--card);margin:auto -1.4rem calc(-1.4rem - var(--bw,0px));padding:.8rem 1.4rem calc(1.4rem + var(--bw,0px));border-top:2px solid var(--grid);border-radius:0 0 var(--radius) var(--radius);align-items:flex-end}
+#gate .gate-box>p:has(>#gate-skip){order:1;margin:0 0 .6rem!important}
+.gate-box>p:has(>#gate-skip[hidden]){display:none}
+.gate-box>#gate-s0,.gate-box>#gate-sq,.gate-box>#gate-intro{margin-bottom:1rem}
 .stage{position:relative;margin:.3rem 0 .2rem}
 .bx{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .bx.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
