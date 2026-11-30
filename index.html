@@ -301,23 +301,23 @@ html[data-mode=play] .unsetnote .btn{padding:.35rem .9rem}
 .ilcl{font-weight:600;font-size:.92em}.ilcb{height:22px;border:2px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}.ilcb i{display:block;height:100%;background:linear-gradient(90deg,var(--p3),var(--p2))}
 .ilcrow b{text-align:right;font-variant-numeric:tabular-nums}
 .q4{display:grid;grid-template-columns:1.3rem 1.6rem minmax(0,1fr);gap:.35rem .4rem;margin-top:.7rem;align-items:stretch}
-.qbox{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);gap:3px}
-html[data-mode=desk] .qbox{border-radius:2px;border-width:1px;gap:1px}
-.qc{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem;min-height:7.5rem;color:#2a0a45;outline-offset:-4px}
-.qc b{font-size:1.15rem}.qc span{font-size:.92em}
-.qc.ok{background:#d6f5e4}.qc.meh{background:#fff1cc}.qc.bad{background:#ffdcdc}
-.qc.none{background:repeating-linear-gradient(45deg,#f3f0fb,#f3f0fb 9px,#ffffff 9px,#ffffff 18px);color:#5d5594}
-.qax{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--muted)}
-.qline{flex:1;position:relative;background:var(--muted);border-radius:3px}
-.qx .qline{height:3px;min-width:1.5rem}
-.qx .qline::after{content:"";position:absolute;right:-3px;top:50%;transform:translateY(-50%);border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid var(--muted)}
-.qy{flex-direction:column;justify-content:space-between}
-.qy .qe{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-.qy .qline{width:3px;min-height:1.5rem;margin-top:6px}
-.qy .qline::after{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--muted)}
-.qyt{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;font-size:.85rem;color:var(--ink);align-self:center}
-.qxt{text-align:center;font-weight:700;font-size:.85rem;color:var(--ink)}
-@media (max-width:760px){.q4{grid-template-columns:1.1rem 1.3rem minmax(0,1fr)}.qc{padding:.6rem;min-height:6rem}.qc b{font-size:1rem}.qax{font-size:.72rem}.qx .qe:last-child{text-align:right}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width:760px){.q4{grid-template-columns:1.1rem 1.3rem minmax(0,1fr)}}
 .fcw{transition:height .35s ease;overflow:hidden;contain:inline-size;margin-top:.8rem;padding:2px 2px .4rem}
 .fc2{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px;row-gap:46px;min-width:620px;--fcl:var(--line)}
 html[data-mode=desk] .fc2{--fcl:var(--muted)}
@@ -401,7 +401,7 @@ html[data-mode=desk] #d-main .dgrid .card>.wi{align-self:stretch}
 .card.wion .chart{outline:1px dashed var(--accent);outline-offset:3px}
 @media (max-width:700px){.wis{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr) 4.4rem}}
 .kv th{text-align:right;font-weight:500;color:var(--muted);font-size:.85em;padding:.22rem 0 .22rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}
-.kv th:first-child{text-align:left;padding-left:0}.kv.mt td.n{padding-left:.7rem}
+.kv th:first-child{text-align:left;padding-left:0}
 .ml{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;color:#fff;font-weight:700;font-size:.85em;border:2px solid var(--line);vertical-align:middle;background:var(--none);flex:none}
 .ml[data-v=ok]{background:var(--ok)}.ml[data-v=warn]{background:var(--warn);color:#2b1c00}.ml[data-v=bad]{background:var(--bad)}
 .act{border:2px solid var(--line);border-radius:18px;padding:.9rem 1rem;margin:.8rem 0;background:var(--soft)}
@@ -572,15 +572,15 @@ html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{anima
 .crdots .cd{transition:transform .5s ease,opacity .5s ease,background .3s}
 .cd[data-c=out]{transform:translateY(5px) scale(.45)}
 .rc{border:2px solid var(--line);border-radius:14px;background:var(--soft);padding:.5rem .6rem .2rem;margin:.4rem 0 .6rem}
-.rcl{display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:center;gap:.3rem;height:58px;border-bottom:2px dashed var(--grid)}
-.rcn{font-size:1.15rem}.rct{position:relative;height:100%}
-.rc0{position:absolute;top:0;bottom:0;border-left:2px dotted var(--muted)}
-.rcr{position:absolute;bottom:4px;transform:translateX(-50%);display:grid;justify-items:center;transition:left .45s cubic-bezier(.4,1.3,.6,1)}
-.rcr i{font-style:normal;font-size:1.7rem;line-height:1;display:block;transform:scaleX(-1)}.rcr em{font-style:normal;font-weight:700;font-size:.68rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rcr.win i::after{content:"👑";position:absolute;top:-.8em;left:50%;transform:translateX(-50%) scaleX(-1);font-size:.8em}.rcr.sad i{filter:grayscale(.6)}
-.rcp{position:absolute;top:0;transform:translateX(-50%);font-weight:800;font-size:.8rem;opacity:0;pointer-events:none}.rcp[data-s=up]{color:var(--okInk,var(--ok))}.rcp[data-s=dn]{color:#c42b31}
-.rcp.on{animation:rcp .5s ease both}@keyframes rcp{0%{opacity:0;transform:translate(-50%,8px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
-.rcx{position:relative;height:1.3rem;margin-left:1.9rem}.rcx span{position:absolute;transform:translateX(-50%);font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
+
+
+
+
+
+
+
+@keyframes rcp{0%{opacity:0;transform:translate(-50%,8px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+
 .fci{display:block;font-size:1.35rem;line-height:1.1}
 .fcwk{position:absolute;z-index:3;font-size:1.5rem;line-height:1;pointer-events:none;transition:left .45s ease .35s,top .45s ease .35s}.fcwk.end{animation:fcwk .6s .8s ease 2}
 @keyframes fcwk{50%{transform:translateY(-8px)}}
@@ -598,8 +598,8 @@ html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{anima
 .pfc{border:2px solid var(--ok);border-radius:10px;padding:.3rem;text-align:center;font-size:.75rem;background:#d6f5e4;color:#14532d}.pfc.none{border-color:var(--grid);background:none;font-size:1.3rem}
 .bx.on .pfc{animation:gwpop .45s cubic-bezier(.3,1.6,.5,1) both}.bx.on .pfc:nth-child(3){animation-delay:.15s}.bx.on .pfc:nth-child(4){animation-delay:.3s}.bx.on .pfc:nth-child(n+5){animation-delay:.45s}
 .pfhid{border:2px dashed var(--bad);border-radius:12px;padding:.45rem;font-size:.85rem;opacity:.85}.pfhid .crdots{gap:3px;margin:.35rem 0 0}
-html.noanim .acg-g i,html.noanim .bx.on .acg-e,html.noanim .pft.bx.on .pft-d .cd,html.noanim .bx.on .pfc,html.noanim .rcp.on,html.noanim .fcwk.end{animation:none!important}
-html.noanim .rcr,html.noanim .fcwk,html.noanim .crdots .cd{transition:none}
+html.noanim .acg-g i,html.noanim .bx.on .acg-e,html.noanim .pft.bx.on .pft-d .cd,html.noanim .bx.on .pfc,html.noanim .fcwk.end{animation:none!important}
+html.noanim .fcwk,html.noanim .crdots .cd{transition:none}
 /* skip button in the nav bar while a lesson animates (shows after a short delay, so quick moves don't flash it) */
 .ilskip{position:absolute;bottom:calc(100% + .5rem);left:50%;translate:-50% 0;z-index:4;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);border:2px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;padding:.35rem .8rem;cursor:pointer;animation:skipin .2s .45s both}
 @keyframes skipin{from{opacity:0;transform:translateY(4px)}}
@@ -617,9 +617,9 @@ html.noanim .ilskip{animation:none}
   .crtk b{font-size:1.6rem}
   .s3 .crowd{margin:.4rem 0}.s3 .crdots{gap:2px;margin:.35rem 0}
   .s3 .crsv{flex-wrap:wrap;gap:0 .3rem;padding-top:.25rem}.s3 .crsv span{font-size:.72rem}.s3 .crsv b{font-size:1.05rem;white-space:nowrap}
-  .rc{margin:.3rem 0 .4rem}.rcl{height:46px}.rcr i{font-size:1.45rem}
-  .mth{gap:.35rem}.mbars{height:56px}.mlab{font-size:.85rem}
-  .s4 .q4{margin-top:.3rem}.s4 .qc{padding:.45rem .5rem;min-height:4.6rem;gap:.1rem}.s4 .qc b{font-size:.9rem}.s4 .qc span{font-size:.78rem;line-height:1.25}
+  .rc{margin:.3rem 0 .4rem}
+  
+  .s4 .q4{margin-top:.3rem}
   .pft-d .cd{width:10px}.pfun{gap:.3rem}
   .pfpost{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}.pfhid{font-size:.78rem;padding:.4rem}
 }
@@ -651,19 +651,34 @@ html.noanim .ilskip{animation:none}
 .fclab.nx.nx{opacity:1;pointer-events:auto;cursor:pointer}
 .fclab.nx rect{fill:var(--p1);stroke:transparent;stroke-width:18}
 html.noanim .fc2 .fcn.fcn.nx,html.noanim .gate.stories .gnav.pulse::after{animation:none}
+/* illusion 4: two balance lines */
+.lnk{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .6rem;font-weight:700;margin:.15rem 0 .35rem}
+.lnk em{font-style:normal;font-variant-numeric:tabular-nums}.lnk em[data-s=up]{color:#127a3e}.lnk em[data-s=dn]{color:#c42b31}
+.lnbox{border:2px solid var(--line);border-radius:14px;background:var(--soft);overflow:hidden}
+.lnbox svg{display:block;width:100%;height:auto}
+.ln-grid line{stroke:var(--grid);stroke-width:1}.ln-grid line.ln-start{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.ln-grid text,.ln-ax text{fill:var(--muted);font:700 9px var(--font)}
+.ln-red{fill:var(--bad);opacity:.1}.ln-redt{fill:#c42b31;font:700 9px var(--font)}
+.ln-l{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.ln-l.bad{stroke:var(--bad)}.ln-l.ok{stroke:var(--ok)}
+.ln-r{font-size:17px}.ln-crown{font-size:13px;opacity:0;transition:opacity .3s}.lnbox.end .ln-crown{opacity:1}
+.lnst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0 .4rem}
+.lnc{border:2px solid var(--line);border-radius:12px;padding:.45rem .6rem;display:grid;gap:.15rem;font-size:.85rem;line-height:1.3}
+.lnc.bad{background:#ffdcdc;color:#4d0d10}.lnc.ok{background:#d6f5e4;color:#14532d}
+.lnc strong{font-size:1.02rem}
+.lnst.bx.on .lnc strong{animation:gwpop .5s .25s cubic-bezier(.3,1.6,.5,1) both}.lnst.bx.on .lnc.ok strong{animation-delay:.5s}
 .stage{position:relative;margin:.3rem 0 .2rem}
 .bx{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .bx.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
 .bcap{min-height:4.9em;background:var(--soft);border:2px solid var(--line);border-left-width:7px;border-left-color:var(--p1);border-radius:14px;padding:.6rem .85rem;margin:.5rem 0 .7rem;font-weight:600;line-height:1.45;scroll-margin:1rem 0 6rem}
 .bcap.in{animation:capin .35s ease}@keyframes capin{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}
 html[data-mode=desk] .bcap{border-width:1px;border-left-width:4px;border-radius:2px}
-.bdots{display:flex;justify-content:center;gap:.2rem;margin:.6rem 0 .1rem}
-.bdots button{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
-.bdots button::before{content:"";width:10px;height:10px;border-radius:9px;background:var(--grid);transition:width .25s,background .25s}
-.bdots button[aria-current]::before{width:24px;background:var(--accent)}
-.bdots button:hover::before{background:var(--muted)}.bdots button[aria-current]:hover::before{background:var(--accent)}
-.ilhint{text-align:center;margin:.2rem 0 0}
-html.noanim .stage *,html.noanim .bcap,html.noanim .bdots *{transition:none!important;animation:none!important}
+
+
+
+
+
+
+html.noanim .stage *,html.noanim .bcap{transition:none!important;animation:none!important}
 /* 1 */
 .bigamt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem .8rem;margin:.2rem 0 .9rem;text-align:center}
 .bigamt b{font-size:3.2rem;line-height:1;color:var(--okInk,var(--ok));font-variant-numeric:tabular-nums}
@@ -681,18 +696,18 @@ html.noanim .stage *,html.noanim .bcap,html.noanim .bdots *{transition:none!impo
 .crax path{stroke:var(--grid);stroke-width:1;fill:none}.crl{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.crl[data-g="0"]{stroke:var(--bad)}.crl[data-g="1"]{stroke:var(--ok)}
 .ilst{border:2px solid var(--line);border-radius:14px;padding:.55rem .7rem;background:var(--card)}
 /* 4: twelve months */
-.mth{display:grid;gap:.9rem;margin:.2rem 0 .6rem}
-.mrow{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 4.4rem;gap:.6rem;align-items:center}
-.mlab{font-size:.95rem}.mtot{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;font-size:1.1rem}.mtot[data-s=up]{color:var(--okInk,var(--ok))}.mtot[data-s=dn]{color:#c42b31}
-.mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:104px;position:relative;border-radius:10px;background:var(--soft);padding:0 3px}
-.mbars::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--grid)}
-.mb{position:relative}.mb i{position:absolute;left:10%;right:10%;border-radius:3px;transform:scaleY(0);transition:transform .35s ease}
-.mb i.u{bottom:50%;transform-origin:bottom;background:var(--ok)}.mb i.d{top:50%;transform-origin:top;background:var(--bad)}
-.mb em{position:absolute;left:-4px;right:-4px;text-align:center;font:700 .62rem/1 var(--font);font-style:normal;color:var(--muted);opacity:0;transition:opacity .3s}
-.mb.on i{transform:scaleY(1)}.mb.on em{opacity:1}
-.qmk{align-self:flex-start;display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--card);font-weight:700;margin-top:.35rem;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .5s}
-.bx.on .qmk{transform:scale(1)}
-@media (max-width:520px){.mrow{grid-template-columns:minmax(0,1fr) auto}.mrow .mbars{grid-column:1/-1;grid-row:2}.mb em{display:none}.bigamt b{font-size:2.6rem}}
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width:520px){.bigamt b{font-size:2.6rem}}
 /* 5: the flowchart grows one arrow at a time */
 .fc2 .fcn{transition:opacity .35s ease,box-shadow .25s}
 .fc2 .fcn.on{transition-delay:.3s,0s}
@@ -2079,7 +2094,7 @@ il_cr_hi:"Risk 20% per trade",il_cr_lo:"Risk 1% per trade",
 il_cr_shuffle:"Shuffle: 100 new traders",
 gq4:"What makes a trading result believable?",
 gq4_k:"One result proves little. Results that repeat over many months are what count.",
-il_s4_p:"A big month can be real, and so can a small one. One month alone can't tell skill from luck; what happens over many months can. Where a trader lands over time:"
+il_s4_p:"A big month can be real, and so can a small one. One month alone can't tell skill from luck; what happens over many months can. Big swings both ways usually mean big risk; small gains that repeat month after month are what skill looks like."
 },
 th:{
 brand:"จารย์เหนียว",mode_play:"มือใหม่",
@@ -2499,7 +2514,7 @@ il_cr_hi:"เสี่ยงไม้ละ 20%",il_cr_lo:"เสี่ยงไ
 il_cr_shuffle:"สุ่มใหม่: เทรดเดอร์อีก 100 คน",
 gq4:"อะไรทำให้ผลการเทรดน่าเชื่อถือ?",
 gq4_k:"ผลลัพธ์ครั้งเดียวพิสูจน์ได้น้อย ผลที่เกิดซ้ำได้หลายเดือนต่างหากที่สำคัญ",
-il_s4_p:"เดือนที่ได้เยอะอาจเป็นของจริง เดือนที่ได้น้อยก็เช่นกัน เดือนเดียวแยกฝีมือกับโชคไม่ได้ แต่ผลในหลายๆ เดือนแยกได้ เมื่อเวลาผ่านไป เทรดเดอร์จะไปอยู่ในกล่องไหน:"
+il_s4_p:"เดือนที่ได้เยอะอาจเป็นของจริง เดือนที่ได้น้อยก็เช่นกัน เดือนเดียวแยกฝีมือกับโชคไม่ได้ แต่ผลในหลายๆ เดือนแยกได้ ขึ้นลงแรงทั้งสองทางมักแปลว่าเสี่ยงสูง กำไรเล็กๆ ที่เกิดซ้ำทุกเดือนคือหน้าตาของฝีมือ"
 }};
 Object.assign(I18N.en,{
 p_type:"Strategy type",st_fixed:"Fixed stop",st_fixed_d:"One trade at a time, a stop loss on every trade",
@@ -2763,10 +2778,10 @@ il_m_a:"เทรดเดอร์ A",il_m_b:"เทรดเดอร์ B",il
 il_f_next:"👆 แตะกล่องเส้นประเพื่อไปตามลูกศร",il_f_pick:"👆 แตะคำตอบของคุณบนแผนภาพ",il_f_again:"ลองเส้นทางอื่น",il_f_all:"ดูแผนภาพทั้งหมด",
 il_f_hint:"เลือกคำตอบในแต่ละคำถามเพื่อวาดลูกศรต่อไป แตะกล่องที่ผ่านมาแล้วเพื่อย้อนกลับไปจุดนั้น"
 });
-Object.assign(I18N.en,{"il_tap": "👆 Tap to continue · left edge = back","il_click": "Click (or →) to continue · left edge (or ←) = back","il_tap_fc": "👆 Tap your answer on the chart","il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day.", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
-Object.assign(I18N.th,{"il_tap": "👆 แตะเพื่อไปต่อ · ขอบซ้าย = ย้อนกลับ","il_click": "คลิก (หรือ →) เพื่อไปต่อ · ขอบซ้าย (หรือ ←) = ย้อนกลับ","il_tap_fc": "👆 แตะคำตอบของคุณบนแผนภาพ","il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
+Object.assign(I18N.en,{"il_v4_red": "Below $1,000 = losing money","il_v4_sa": "Big swings, up and down","il_v4_sb": "Small gains, every month","il_v4_go": "📅 Month by month…","il_tap": "👆 Tap to continue · left edge = back","il_click": "Click (or →) to continue · left edge (or ←) = back","il_tap_fc": "👆 Tap your answer on the chart","il_skip": "Skip","il_v2_0": "Start with $1,000. Now grow it 10% every trading day.", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
+Object.assign(I18N.th,{"il_v4_red": "ต่ำกว่า $1,000 = ขาดทุน","il_v4_sa": "แกว่งแรง ขึ้นลงสลับกัน","il_v4_sb": "กำไรน้อยๆ ทุกเดือน","il_v4_go": "📅 ทีละเดือน…","il_tap": "👆 แตะเพื่อไปต่อ · ขอบซ้าย = ย้อนกลับ","il_click": "คลิก (หรือ →) เพื่อไปต่อ · ขอบซ้าย (หรือ ←) = ย้อนกลับ","il_tap_fc": "👆 แตะคำตอบของคุณบนแผนภาพ","il_skip": "ข้าม","il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
 Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot?", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different.", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow?", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts"});
-Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม?", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร?", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A อยู่กล่อง “การพนัน” 🎰 B อยู่กล่อง “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
+Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม?", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร?", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A คือ “การพนัน” 🎰 B คือ “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
 Object.assign(I18N.th,{dtab_risk:"คำนวณความเสี่ยง",dtab_lab:"สนามทดลองทองคำ",lab_loading:"กำลังโหลดสนามทดลองทองคำ…",lab_load_err:"โหลดสนามทดลองทองคำไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บอีกครั้ง",desk_loading:"กำลังโหลดโหมดผู้เชี่ยวชาญ…",desk_load_err:"โหลดโหมดผู้เชี่ยวชาญไม่สำเร็จ ตรวจการเชื่อมต่อแล้วกดผู้เชี่ยวชาญอีกครั้ง ถ้าเปิด index.html จากเครื่อง ให้วาง expert.js ไว้ในโฟลเดอร์เดียวกัน"});
 function t(k,v){
@@ -3490,42 +3505,38 @@ const L3={n:5,focus:(st,b)=>({el:st.querySelector(b===4?'.crsurv':'.crowd'),at:0
 /* ===== 4. one big month vs. a steady year ===== */
 const MA=[50,-25,30,-35,40,-30,20,-25,35,-40,25,-20],MB=Array(12).fill(3);
 const cum=(M,n)=>M.slice(0,n).reduce((x,r)=>x*(1+r/100),1)-1;
-function quad(mk){
-  const c=(k,cls,m)=>tip('il_q_'+k+'_tip',`<b>${esc(t('il_q_'+k))}</b><span>${esc(t('il_q_'+k+'_s'))}</span>${m?`<span class="qmk" data-m="${m}">${esc(t('il_m_'+m+'_s'))}</span>`:''}`,'qc '+cls);
-  return`<div class="q4" role="group" aria-label="${esc(t('il_q_y'))} / ${esc(t('il_q_x'))}">
-    <div class="qyt" aria-hidden="true">${esc(t('il_q_y'))}</div>
-    <div class="qax qy" aria-hidden="true"><span class="qe">${esc(t('il_q_steady_s'))}</span><span class="qline"></span><span class="qe">${esc(t('il_q_jumpy_s'))}</span></div>
-    <div class="qbox">${c('pro','ok',mk&&'b')}${c('none','none')}${c('noedge','meh')}${c('gamble','bad',mk&&'a')}</div>
-    <span></span><span></span>
-    <div class="qax qx" aria-hidden="true"><span class="qe">${esc(t('il_q_small_s'))}</span><span class="qline"></span><span class="qe">${esc(t('il_q_big_s'))}</span></div>
-    <span></span><span></span><div class="qxt" aria-hidden="true">${esc(t('il_q_x'))}</div></div>`;}
-function mrow(k,M){
-  return`<div class="mrow" data-r="${k}"><b class="mlab">${esc(t('il_m_'+k))}</b><div class="mbars" aria-hidden="true">${M.map((r,j)=>{const h=Math.abs(r)/50*42,u=r>=0;
-    return`<span class="mb" data-m="${j}"><i class="${u?'u':'d'}" style="height:${h}%"></i><em style="${u?'bottom':'top'}:calc(50% + ${h}% + 1px)">${u?'+':MINUS}${Math.abs(r)}</em></span>`;}).join('')}</div><span class="mtot" data-mt="${k}"></span></div>`;}
-function setMonths(st,n){st.querySelectorAll('.mb').forEach(m=>m.classList.toggle('on',+m.dataset.m<n));
-  st.querySelectorAll('[data-mt]').forEach(e=>{const v=cum(e.dataset.mt==='a'?MA:MB,n);e.textContent=sp(v);e.dataset.s=v>=0?'up':'dn';});}
-/* two runners: the position on the track is the balance (start = $1,000) */
-const RX=v=>Math.max(2,Math.min(98,(v-0.5)/1.1*100));
-const rBal=(M,n)=>1+cum(M,n);
-function runLane(k){return`<div class="rcl"><b class="rcn">${esc(t('il_m_'+k+'_s'))}</b><div class="rct"><span class="rc0" style="left:${RX(1)}%"></span>
-  <span class="rcr" data-rr="${k}" style="left:${RX(1)}%"><i>🏃</i><em data-rv="${k}">$1,000</em></span><span class="rcp" data-rp="${k}"></span></div></div>`;}
-function runSet(st,n,pop){
-  [['a',MA],['b',MB]].forEach(([k,M])=>{const v=rBal(M,n),r=st.querySelector(`[data-rr="${k}"]`);r.style.left=RX(v)+'%';
-    st.querySelector(`[data-rv="${k}"]`).textContent=fmt$(1000*v);r.classList.toggle('win',n===12&&k==='b');r.classList.toggle('sad',n===12&&k==='a');
-    const pp=st.querySelector(`[data-rp="${k}"]`);if(pop&&n>0){const m=M[n-1];pp.textContent=(m>=0?'+':MINUS)+Math.abs(m)+'%';pp.dataset.s=m>=0?'up':'dn';pp.style.left=RX(v)+'%';
-      pp.classList.remove('on');void pp.offsetWidth;pp.classList.add('on');}else pp.classList.remove('on');});
-  const m=$('rc-m');if(m)m.textContent=n;setMonths(st,n);}
-const L4={n:4,focus:(st,b)=>({el:b===2?st.querySelector('.q4'):st.querySelector('.rc'),at:0}),
+/* two balance lines over 12 months: A rides a rollercoaster, B climbs a staircase (start = $1,000) */
+const LX=m=>40+m/12*262,LY=v=>150-(Math.min(1.62,Math.max(.58,v))-.6)*128;
+const balAt=(M,m)=>{const k=Math.floor(m+1e-9),f=m-k,a=1+cum(M,k);return f>1e-6&&k<12?a+(1+cum(M,k+1)-a)*f:a;};
+function lnPath(M,m){let d='';for(let k=0;k<=Math.floor(m+1e-9);k++)d+=(k?'L':'M')+LX(k).toFixed(1)+' '+LY(1+cum(M,k)).toFixed(1);
+  if(m%1>1e-6)d+='L'+LX(m).toFixed(1)+' '+LY(balAt(M,m)).toFixed(1);return d;}
+function lnDraw(m){
+  [['a',MA,-7],['b',MB,17]].forEach(([k,M,dy])=>{const v=balAt(M,m),x=LX(m),y=LY(v);
+    $('ln-'+k).setAttribute('d',lnPath(M,m));const r=$('lr-'+k);r.setAttribute('x',x.toFixed(1));r.setAttribute('y',(y+dy).toFixed(1));
+    const e=$('lv-'+k);e.textContent=fmt$(1000*v)+' ('+sp(v-1)+')';e.dataset.s=v>=1?'up':'dn';});
+  $('lr-c').setAttribute('x',LX(m).toFixed(1));$('lr-c').setAttribute('y',(LY(balAt(MB,m))-4).toFixed(1));
+  $('ln-box').classList.toggle('end',m>=12);$('rc-m').textContent=Math.floor(m+1e-6);}
+const L4={n:4,focus:(st,b)=>({el:st.querySelector(b===2?'.lnst':'.lnbox'),at:0}),
   title:()=>t('gq4'),
-  html:()=>`<p class="crtk"><span>${esc(t('il_v4_m'))}</span> <b id="rc-m">0</b> <span>/ 12</span></p>
-    <div class="rc">${runLane('a')}${runLane('b')}<div class="rcx" aria-hidden="true"><span style="left:${RX(1)}%">🏁 $1,000</span></div></div>
-    <div class="mth">${mrow('a',MA)}${mrow('b',MB)}</div>
-    <div class="bx" data-b="2">${quad(true)}</div>`+WHY(['il_b4_1x','il_s4_p','gq4_k']),
+  html:()=>{const y1=LY(1),grid=[1.5,1].map(v=>`<line x1="40" x2="302" y1="${LY(v)}" y2="${LY(v)}"${v===1?' class="ln-start"':''}/><text x="35" y="${LY(v)+3}" text-anchor="end">${v===1?'🏁 ':''}${fmt$(1000*v)}</text>`).join('');
+    return`<p class="crtk"><span>${esc(t('il_v4_m'))}</span> <b id="rc-m">0</b> <span>/ 12</span></p>
+    <div class="lnk"><span><b>🎢 ${esc(t('il_m_a_s'))}</b> <em id="lv-a">$1,000</em></span><span><b>🧗 ${esc(t('il_m_b_s'))}</b> <em id="lv-b">$1,000</em></span></div>
+    <div class="lnbox" id="ln-box"><svg viewBox="0 0 320 172" aria-hidden="true">
+      <rect class="ln-red" x="40" y="${y1}" width="262" height="${158-y1}"/><text class="ln-redt" x="44" y="153">${esc(t('il_v4_red'))}</text>
+      <g class="ln-grid">${grid}</g>
+      <g class="ln-ax">${[0,3,6,9,12].map(m=>`<text x="${LX(m)}" y="168" text-anchor="middle">${m}</text>`).join('')}</g>
+      <path id="ln-b" class="ln-l ok"/><path id="ln-a" class="ln-l bad"/>
+      <text id="lr-a" class="ln-r" text-anchor="middle">🎢</text><text id="lr-b" class="ln-r" text-anchor="middle">🧗</text><text id="lr-c" class="ln-r ln-crown" text-anchor="middle">👑</text></svg></div>
+    <div class="lnst bx" data-b="2">
+      <div class="lnc bad"><b>🎢 ${esc(t('il_m_a_s'))}</b><span>${esc(t('il_v4_sa'))}</span><strong>🎰 ${esc(t('il_q_gamble'))}</strong></div>
+      <div class="lnc ok"><b>🧗 ${esc(t('il_m_b_s'))}</b><span>${esc(t('il_v4_sb'))}</span><strong>🧑‍💼 ${esc(t('il_q_pro'))}</strong></div></div>`+WHY(['il_b4_1x','il_s4_p','gq4_k']);},
   cap:b=>b===1?t('il_v4_1',{a:sp(cum(MA,12)),b:sp(cum(MB,12))}):t(['il_v4_0','','il_v4_2','gq4_k'][b]),
   apply(st,b,anim){reveal(st,b);
-    if(anim&&b===0){runSet(st,0,false);later(350,()=>runSet(st,1,true));}
-    else if(anim&&b===1){runSet(st,1,false);for(let n=2;n<=12;n++)later((n-1)*240,()=>runSet(st,n,true));}
-    else runSet(st,b?12:1,false);}};
+    const m1=b===0?1:12,m0=anim?(b===0?0:b===1?1:12):m1;
+    if(m0===m1){lnDraw(m1);return;}
+    lnDraw(m0);
+    if(b===1)later(0,()=>{const c=$('il-cap');if(c)c.textContent=t('il_v4_go');});
+    tween(b===0?800:2600,p=>lnDraw(m0+(m1-m0)*(b===0?ease(p):p)),()=>{const c=$('il-cap'),txt=L4.cap(b);if(c&&c.textContent!==txt){c.textContent=txt;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}});}};
 
 /* ===== 5. the flowchart, revealed one arrow at a time by the answers you pick ===== */
 const FN=[['start','start','1/1/2/5'],['qp','fq','2/1/3/5'],['q1','fq','3/1/4/4'],['pask','','3/4/4/5'],['ask','','4/1/5/3'],['pct','ghost','4/3/5/4'],['pcount','','4/4/5/5'],['conv','','5/1/6/3'],['e_prop','end bad','5/4/6/5'],['q2','fq','6/1/7/5'],
