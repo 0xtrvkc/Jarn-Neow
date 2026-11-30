@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jarn Neow – Will your strategy survive?</title>
 <meta name="description" content="A free risk-management calculator for forex traders: does your strategy have an edge, and will your account survive it?">
-<link rel="canonical" href="https://0xtrvkc.github.io/Jarn-Neow/">
+<link rel="canonical" href="https://jarn-neow.vercel.app/">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="theme-color" content="#1c0a2e" id="theme-color">
@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="Jarn Neow">
 <meta property="og:title" content="Jarn Neow – Will your forex strategy survive?">
 <meta property="og:description" content="Free risk check for forex traders: edge, chance of ruin, drawdowns and safe position size. English and Thai. กลยุทธ์ของคุณจะรอดไหม? เช็กความเสี่ยงฟรี">
-<meta property="og:url" content="https://0xtrvkc.github.io/Jarn-Neow/">
-<meta property="og:image" content="https://0xtrvkc.github.io/Jarn-Neow/og.png?v=2">
+<meta property="og:url" content="https://jarn-neow.vercel.app/">
+<meta property="og:image" content="https://jarn-neow.vercel.app/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jarn Neow, the pixel-art spirit doctor, asks: Will your strategy survive? Free forex risk check in English and Thai.">
@@ -2931,7 +2931,7 @@ function copy(text,btn){
   const ok=()=>flash(btn,'md_copied');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,()=>fallback());else fallback();
   function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}}
-const appUrl=()=>location.protocol==='file:'?'https://0xtrvkc.github.io/Jarn-Neow/':location.href.split('#')[0];
+const appUrl=()=>location.protocol==='file:'?'https://jarn-neow.vercel.app/':location.href.split('#')[0];
 /* labels from the page itself, so the report matches the form word for word */
 const label=id=>{const l=document.querySelector('label[for="'+id+'"]');return l?l.textContent.trim():id;};
 const optText=id=>{const s=$(id);return s&&s.selectedIndex>=0?s.options[s.selectedIndex].textContent.trim():'';};
