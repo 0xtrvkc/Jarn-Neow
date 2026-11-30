@@ -635,7 +635,7 @@ html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
 }
 /* Back / Next always sit at the bottom of the screen, whatever the height of the content above them */
 .gate-box{max-width:760px;display:flex;flex-direction:column;min-height:calc(100vh - 2rem);min-height:calc(100dvh - 2rem)}
-#gate .gate-box>.gnav.gnav{order:2;position:sticky;bottom:-2rem;z-index:3;background:var(--card);margin:auto -1.4rem calc(-1.4rem - var(--bw,0px));padding:.8rem 1.4rem calc(1.4rem + var(--bw,0px));border-top:2px solid var(--grid);border-radius:0 0 var(--radius) var(--radius);align-items:flex-end}
+#gate .gate-box>.gnav.gnav{order:2;position:sticky;bottom:-2rem;z-index:3;background:var(--card);margin:auto calc(-1*var(--gp,1.4rem)) calc(-1*var(--gp,1.4rem) - var(--bw,0px));padding:.8rem var(--gp,1.4rem) calc(var(--gp,1.4rem) + var(--bw,0px));border-top:2px solid var(--grid);border-radius:0 0 var(--radius) var(--radius);align-items:flex-end}
 #gate .gate-box>p:has(>#gate-skip){order:1;margin:0 0 .6rem!important}
 .gate-box>p:has(>#gate-skip[hidden]){display:none}
 .gate-box>#gate-s0,.gate-box>#gate-sq,.gate-box>#gate-intro{margin-bottom:1rem}
@@ -651,6 +651,31 @@ html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
 .gate.stories .gnav:has(.btn:focus-visible)::after{display:none}
 .gate.stories #gate-sq{-webkit-user-select:none;user-select:none}
 .gate.stories #gate-sq input,.gate.stories #gate-sq details p{-webkit-user-select:text;user-select:text}
+/* lessons fit on one screen: a compact header here, and the stage shrinks to fit when needed (fitStage) */
+.gate.stories{padding:.6rem .6rem 0}
+.gate.stories .gate-box{--gp:1.1rem;padding:.75rem var(--gp) var(--gp);min-height:calc(100vh - .6rem - var(--bw,0px));min-height:calc(100dvh - .6rem - var(--bw,0px))}
+#gate.stories .gate-box>.gnav.gnav{bottom:0;min-height:3rem;padding-top:.45rem}
+.gate.stories .gtop{margin-bottom:.3rem}.gate.stories .gprog{margin-bottom:.3rem}
+.gate.stories #gate-step{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.gate.stories .gkick{margin-bottom:.15rem}
+#gate.stories:has(#il-st) #gate-qt{font-size:1.3rem;line-height:1.25;margin:0 0 .15rem}
+.gate.stories .bcap{min-height:0;margin:.35rem 0 .5rem}
+/* "skip to the summary" moves up onto the "Illusion x of 6" line */
+.gate.stories .gtop,.gate.stories #gate-intro,.gate.stories #gate-prog,.gate.stories #gate-step{order:-2}
+#gate.stories .gate-box>p:has(>#gate-skip){order:-1;height:0;margin:0!important;position:relative;z-index:2}
+#gate.stories #gate-skip{position:absolute;right:0;top:0;display:block;min-height:1.5rem;height:auto;font-size:.8rem;line-height:1.5;padding:0 0 .15rem .6rem;background:var(--card)}
+.gate.stories .stage{transform-origin:top center}
+@media(max-width:520px){.gate.stories{padding:.4rem .4rem 0}.gate.stories .gate-box{--gp:.8rem;padding-top:.55rem;min-height:calc(100dvh - .4rem - var(--bw,0px))}
+  .pft-d .cd.cd{font-size:12px}.pft-d.big .cd.cd{font-size:20px}.pft{padding:.25rem .45rem}.pft-d{margin-top:.15rem}
+  #gate.stories:has(#il-st) #gate-qt{font-size:1.08rem}.gate.stories .gtop .seg button{height:2rem;font-size:.82rem;padding:0 .65rem}
+  .gate.stories .bcap{padding:.4rem .65rem;font-size:.92rem}}
+.scoff{display:none!important}
+.fcw.cut{-webkit-mask-image:linear-gradient(transparent,#000 28px);mask-image:linear-gradient(transparent,#000 28px)}
+/* short screens: a slimmer top bar during lessons */
+/* short screens: once you have read the question, it shrinks to two lines */
+@media(max-height:720px){#gate.stories #gate-qt.clamp{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;max-height:2.9em}}
+@media(max-height:640px){.gate.stories .gtop>.spr{display:none!important}.gate.stories .gtop{justify-content:flex-end;margin-bottom:.25rem}
+  .gate.stories .gtop .seg button{height:1.75rem;font-size:.76rem;padding:0 .55rem}}
 /* flowchart: the boxes you can go to next are dashed ghosts; tap one (or its answer pill) */
 .fc2 .fcn.fcn.nx{opacity:.85;visibility:visible;border-style:dashed;border-color:var(--p1);cursor:pointer;animation:fcnx 1.6s ease-in-out infinite}
 @keyframes fcnx{50%{box-shadow:0 0 0 5px var(--p2)}}
@@ -2094,7 +2119,7 @@ il_f_e_rare:"Very rare. Check the risk per trade before believing it.",il_f_e_ra
 il_f_q4:"Steady for 12+ months?",il_f_q4_tip:"Consistency is the proof. A small number that repeats every month beats a big number that happened once.",
 il_f_e_real:"Realistic and believable.",il_f_e_real_tip:"Small, steady results over a long time are what real skill looks like. Still check the risk per trade.",
 il_f_e_wait:"Too early to tell. Keep watching.",il_f_e_wait_tip:"Maybe skill, maybe luck. Only more months will tell, so don't risk money on it yet.",
-gw_step:"Step {i} of {n}",gw_next:"Next",gw_back:"Back",gw_start:"Start: fill in my numbers",gw_skip:"Seen this before? Skip to the summary",
+gw_step:"Step {i} of {n}",gw_next:"Next",gw_back:"Back",gw_start:"Start: fill in my numbers",gw_skip:"Seen this before? Skip to the summary",gw_skip_s:"Skip to summary ⏭",
 gq1:"A trader made $1,000 today. Is that a lot?",gq1_k:"A money amount means nothing until you know the account size.",
 gq2:"Someone shows +10% in one day. Could they keep doing that every day?",gq2_k:"If it's a lot, it isn't consistent: 10% a day can't last.",
 gq3:"Two traders took exactly the same 40 trades. One of them posted a +465% screenshot. Who had more money at the end?",gq3_k:"Big screenshots come from big risk, and big risk gives the profit back.",
@@ -2514,7 +2539,7 @@ il_f_e_rare:"หายากมาก ตรวจความเสี่ยง
 il_f_q4:"สม่ำเสมอ 12 เดือนขึ้นไป?",il_f_q4_tip:"ความสม่ำเสมอคือหลักฐาน ตัวเลขเล็กที่เกิดซ้ำทุกเดือน ดีกว่าตัวเลขใหญ่ที่เกิดครั้งเดียว",
 il_f_e_real:"สมจริงและน่าเชื่อ",il_f_e_real_tip:"ผลลัพธ์เล็กแต่สม่ำเสมอในระยะยาว คือหน้าตาของฝีมือจริง แต่ยังควรตรวจความเสี่ยงต่อไม้",
 il_f_e_wait:"ยังเร็วไปที่จะสรุป ดูต่อไป",il_f_e_wait_tip:"อาจเป็นฝีมือ อาจเป็นโชค ต้องรอดูอีกหลายเดือนจึงจะรู้ อย่าเพิ่งเอาเงินไปเสี่ยงตาม",
-gw_step:"ขั้นที่ {i} จาก {n}",gw_next:"ถัดไป",gw_back:"ย้อนกลับ",gw_start:"เริ่ม: กรอกตัวเลขของฉัน",gw_skip:"เคยทำแล้ว? ข้ามไปที่สรุป",
+gw_step:"ขั้นที่ {i} จาก {n}",gw_next:"ถัดไป",gw_back:"ย้อนกลับ",gw_start:"เริ่ม: กรอกตัวเลขของฉัน",gw_skip:"เคยทำแล้ว? ข้ามไปที่สรุป",gw_skip_s:"ข้ามไปสรุป ⏭",
 gq1:"เทรดเดอร์คนหนึ่งได้กำไร $1,000 วันนี้ ถือว่าเยอะไหม?",gq1_k:"จำนวนเงินไม่มีความหมาย จนกว่าจะรู้ขนาดพอร์ต",
 gq2:"มีคนโชว์กำไร +10% ในวันเดียว เขาจะทำแบบนี้ได้ทุกวันไหม?",gq2_k:"ถ้ากำไรเยอะ มักไม่สม่ำเสมอ: 10% ต่อวันอยู่ได้ไม่นาน",
 gq3:"เทรดเดอร์สองคนเทรด 40 ไม้เหมือนกันทุกไม้ คนหนึ่งโพสต์ภาพหน้าจอ +465% สุดท้ายใครมีเงินมากกว่า?",gq3_k:"ภาพหน้าจอกำไรก้อนโตมาจากความเสี่ยงสูง และความเสี่ยงสูงจะคืนกำไรกลับไป",
@@ -3406,7 +3431,9 @@ function tween(ms,fn,done){
   const g=gen,t0=performance.now(),tick=now=>{if(g!==gen)return;const p=Math.min(1,(now-t0)/ms);fn(p);if(p<1)requestAnimationFrame(tick);else{busy--;if(done)done();syncSkip();}};
   busy++;syncSkip();requestAnimationFrame(tick);}
 /* [data-b] parts appear once the lesson reaches that beat; bars with data-w grow to their width once visible */
-const reveal=(st,b)=>st.querySelectorAll('[data-b]').forEach(n=>n.classList.toggle('on',+n.dataset.b<=b));
+const reveal=(st,b)=>{st.querySelectorAll('[data-b]').forEach(n=>n.classList.toggle('on',+n.dataset.b<=b));
+  /* [data-sc="a-z"] parts are whole scenes, shown only on beats a to z, so a long lesson never needs scrolling */
+  st.querySelectorAll('[data-sc]').forEach(n=>{const[a,z]=n.dataset.sc.split('-').map(Number);n.classList.toggle('scoff',b<a||b>z);});};
 const setBars=(st,min)=>st.querySelectorAll('i[data-w]').forEach(x=>{const h=x.closest('.bx');x.style.width=(!h||h.classList.contains('on')?x.dataset.w:(min||0))+'%';});
 const seeded=seed=>{let a=seed|0;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};};
 
@@ -3421,7 +3448,7 @@ const L1={n:4,focus:(st,b)=>b===0?null:{el:b===3?st.querySelector('.bx[data-b="3
   html:()=>`<div class="bigamt"><b id="il1-amt">$1,000</b><span>${esc(t('il_b1_made'))}</span></div>
     <div class="acgp">${acGrid('a',10000)}${acGrid('b',1000000)}</div>
     <p class="small muted bx acg-k" data-b="1">▦ ${esc(t('il_v1_cell'))}</p>
-    <div class="bx" data-b="3">${calc()}</div>
+    <div class="bx" data-b="3" data-sc="3-3">${calc()}</div>
     `+WHY(['il_acc_a_tip','il_acc_b_tip','gq1_k']),
   cap:b=>t('il_v1_'+b),
   apply(st,b,anim){reveal(st,b);
@@ -3508,16 +3535,16 @@ const L3={n:5,focus:(st,b)=>({el:st.querySelector(b===4?'.crsurv':'.crowd'),at:0
     const grp=g=>`<div class="crg"><div class="crh"><b>${esc(t(g?'il_cr_lo':'il_cr_hi'))}</b></div>
       <div class="crdots" aria-hidden="true">${'<i class="cd" data-c="eq"></i>'.repeat(100)}</div>
       <div class="crsv"><span>${esc(t('il_cr_alive'))}</span><b><span data-al="${g}">100</span> / 100</b></div></div>`;
-    return`<p class="crtk"><span>${esc(t('il_cr_trade'))}</span> <b id="cr-k">0</b> <span>/ 200</span></p>
+    return`<div data-sc="0-3"><p class="crtk"><span>${esc(t('il_cr_trade'))}</span> <b id="cr-k">0</b> <span>/ 200</span></p>
     <div class="crowd">${grp(0)}${grp(1)}</div>
-    <ul class="crleg crleg2">${['up','dn','x10','out'].map(x=>`<li><i class="cd" data-c="${x}"></i><span>${esc(t('il_cr2_'+x))}</span></li>`).join('')}</ul>
-    ${tip('il_cr_surv_tip',`<p class="crct">${esc(t('il_cr_surv'))}</p><svg class="crsurv" viewBox="0 0 312 136" aria-hidden="true">
+    <ul class="crleg crleg2">${['up','dn','x10','out'].map(x=>`<li><i class="cd" data-c="${x}"></i><span>${esc(t('il_cr2_'+x))}</span></li>`).join('')}</ul></div>
+    <div data-sc="4-4">${tip('il_cr_surv_tip',`<p class="crct">${esc(t('il_cr_surv'))}</p><svg class="crsurv" viewBox="0 0 312 136" aria-hidden="true">
       <g class="crax"><path d="M34 12H304M34 62H304M34 112H304"/></g>
       <text x="28" y="15" text-anchor="end">100</text><text x="28" y="65" text-anchor="end">50</text><text x="28" y="115" text-anchor="end">0</text>
       <text x="34" y="130">0</text><text x="304" y="130" text-anchor="end">200 ${esc(t('il_cr_trades'))}</text>
       <path class="crl" data-g="0" d=""/><path class="crl" data-g="1" d=""/></svg>
-      <div class="legend"><span><i style="background:var(--bad)"></i>${esc(t('il_cr_hi'))}</span><span><i style="background:var(--ok)"></i>${esc(t('il_cr_lo'))}</span></div>`,'ilst')}
-    <div class="bx" data-b="4"><button type="button" class="btn alt crbtn" id="il-shuffle">🎲 ${esc(t('il_cr_shuffle'))}</button></div>`+WHY(['il_b3_0','il_cr_surv_tip','gq3_k']);},
+      <div class="legend"><span><i style="background:var(--bad)"></i>${esc(t('il_cr_hi'))}</span><span><i style="background:var(--ok)"></i>${esc(t('il_cr_lo'))}</span></div>`,'ilst')}</div>
+    <div class="bx" data-b="4" data-sc="4-4"><button type="button" class="btn alt crbtn" id="il-shuffle">🎲 ${esc(t('il_cr_shuffle'))}</button></div>`+WHY(['il_b3_0','il_cr_surv_tip','gq3_k']);},
   cap(b){const A=crA;
     if(b===0)return t('il_v3_0');
     if(b<4)return t('il_v3_'+b,{a:A[0][CK[b]],b:A[1][CK[b]]});
@@ -3553,7 +3580,7 @@ const L4={n:7,focus:(st,b)=>({el:st.querySelector(b===5?'.lnst':'.lnbox'),at:0})
       <g class="ln-ax">${[0,3,6,9,12].map(m=>`<text x="${LX(m)}" y="168" text-anchor="middle">${m}</text>`).join('')}</g>
       <path id="ln-b" class="ln-l ok"/><path id="ln-a" class="ln-l bad"/>
       <text id="lr-a" class="ln-r" text-anchor="middle">🎢</text><text id="lr-b" class="ln-r" text-anchor="middle">🧗</text><text id="lr-c" class="ln-r ln-crown" text-anchor="middle">👑</text></svg></div>
-    <div class="lnst bx" data-b="5">
+    <div class="lnst bx" data-b="5" data-sc="5-6">
       <div class="lnc bad"><b>🎢 ${esc(t('il_m_a_s'))}</b><span>${esc(t('il_v4_sa'))}</span><strong>🎰 ${esc(t('il_q_gamble'))}</strong></div>
       <div class="lnc ok"><b>🧗 ${esc(t('il_m_b_s'))}</b><span>${esc(t('il_v4_sb'))}</span><strong>🧑‍💼 ${esc(t('il_q_pro'))}</strong></div></div>`+WHY(['il_b4_1x','il_s4_p','gq4_k']);},
   cap:b=>b===0?t('il_v4_0'):b<=4?t(b===4?'il_v4_1':'il_v4_m'+LM4[b],{a:sp(cum(MA,LM4[b])),b:sp(cum(MB,LM4[b]))}):t(b===5?'il_v4_2':'gq4_k'),
@@ -3580,7 +3607,7 @@ function flow(){
 function drawFlow(){
   const box=$('fc2');if(!box||!box.offsetParent)return;const wrap=box.parentElement,FW=520;
   /* phones: lay the chart out at full width, then shrink it to fit (no sideways scrolling) */
-  box.classList.remove('fit');box.style.transform='';wrap.style.height='';
+  box.classList.remove('fit');box.style.transition='none';box.style.transform='';wrap.style.height='';
   const avail=wrap.clientWidth-4,k=avail<620?avail/FW:1;fK=k;
   if(k<1){box.classList.add('fit');box.style.transform='scale('+k+')';wrap.style.height=(box.offsetHeight*k+10)+'px';}
   const hint=wrap.nextElementSibling;if(hint&&hint.classList.contains('fcswipe'))hint.hidden=k===1;
@@ -3604,18 +3631,26 @@ function fPaint(nw){
   box.querySelectorAll('.fcn').forEach(n=>{const k=n.dataset.n,here=k===cur;n.classList.toggle('on',on.has(k));n.classList.toggle('cur',here&&!end);n.classList.toggle('done',here&&end);
     n.classList.toggle('back',on.has(k)&&!here);n.classList.toggle('nx',nxN.has(k));if(nxN.has(k)){n.setAttribute('role','button');n.tabIndex=0;}else{n.removeAttribute('role');n.removeAttribute('tabindex');}});
   box.querySelectorAll('[data-e]').forEach(p=>{p.classList.toggle('on',eon.has(+p.dataset.e));p.classList.toggle('nx',nxE.has(+p.dataset.e));});
-  /* the chart only grows as far down as the boxes shown so far */
-  let mb=0;box.querySelectorAll(fAll?'.fcn':'.fcn.on,.fcn.nx').forEach(n=>{mb=Math.max(mb,n.offsetTop+n.offsetHeight);});
-  if(mb)box.parentElement.style.height=(mb*fK+12)+'px';
+  fView(nw>=0);
   const wk=$('fc-wk'),cn=box.querySelector('[data-n="'+cur+'"]');if(wk&&cn){wk.classList.toggle('end',end);wk.style.left=(cn.offsetLeft+cn.offsetWidth-14)+'px';wk.style.top=(cn.offsetTop-20)+'px';}
   if(nw>=0&&!calm()){const p=box.querySelector('path[data-e="'+nw+'"]');if(p&&p.getTotalLength){const L=p.getTotalLength();p.removeAttribute('marker-end');
     p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .4s ease';p.style.strokeDashoffset='0';
     later(400,()=>{p.setAttribute('marker-end','url(#fcar)');p.style.strokeDasharray='';p.style.strokeDashoffset='';p.style.transition='';});}}}
-function fGo(j){stopAnim();fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).length)seen[5]=1;fPaint(j);updUI();onChange();
-  /* keep the box you just reached, and the answers after it, in view */
-  const box=$('fc2'),n=box&&box.querySelector('[data-n="'+fLast()+'"]');if(n&&n.scrollIntoView)later(450,()=>n.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'}));}
+function fGo(j){stopAnim();fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).length)seen[5]=1;updUI();fPaint(j);onChange();}
 function fNudge(){const b=$('fc2');if(!b)return;b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');}
-function fBackTo(i){stopAnim();fPath=fPath.slice(0,i+1);fAll=false;fPaint(-1);updUI();onChange();}
+function fBackTo(i){stopAnim();fPath=fPath.slice(0,i+1);fAll=false;updUI();fPaint(-1);onChange();}
+/* the chart sits in a window as tall as the screen allows; it slides so the box you are on and the boxes you can
+   pick stay in view. "Show the whole chart" shrinks the chart until all of it fits. */
+function fView(anim){const box=$('fc2');if(!box)return;const wrap=box.parentElement;
+  let mb=0,lo=1e9,hi=0;box.querySelectorAll(fAll?'.fcn':'.fcn.on,.fcn.nx').forEach(n=>{mb=Math.max(mb,n.offsetTop+n.offsetHeight);});
+  box.querySelectorAll('.fcn.cur,.fcn.done,.fcn.nx').forEach(n=>{lo=Math.min(lo,n.offsetTop-28);hi=Math.max(hi,n.offsetTop+n.offsetHeight+22);});
+  const room=Math.max(150,availH()-(boxNat()-wrap.offsetHeight)-2);
+  let k=fK,off=0;
+  if(fAll)k=Math.min(fK,(room-12)/mb);else if(mb*k+12>room){off=Math.max(0,hi*k-(room-12));if(lo<1e9)off=Math.min(off,Math.max(0,lo*k));}
+  wrap.style.height=Math.min(mb*k+12,room).toFixed(1)+'px';wrap.classList.toggle('cut',off>2);
+  const tx=Math.max(0,(wrap.clientWidth-4-box.offsetWidth*k)/2);
+  box.style.transformOrigin='0 0';box.style.transition=anim&&!calm()?'transform .45s ease':'none';
+  box.style.transform=k<1||off||tx?`translate(${tx.toFixed(1)}px,${(-off).toFixed(1)}px) scale(${k})`:'';}
 const L5={flow:true,title:()=>t('il_s5_t'),html:flow,
   cap(){const n=fLast(),outs=fOuts(n);let h=`<b class="fccur">${FI[n]} ${esc(t('il_f_'+n))}</b>`;
     if(outs.length>1)h+=`<p class="small muted fcnext">${esc(t('il_f_pick'))}</p>`;
@@ -3651,10 +3686,10 @@ const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st
     const buy=[1,5,10,20,50].map(n=>{const q=1-Math.pow(1-p,n);
       return tip('il_pf_buy_tip',`<span class="ilcl">${esc(t('il_pf_buy',{n}))}</span><span class="ilcb"><i data-w="${Math.max(2,q*100)}" style="width:2%"></i></span><b>${pctS(q)}</b>`,'ilcrow');}).join('');
     const cards=Array.from({length:Math.min(c.paid,8)},()=>`<div class="pfc">✅ <b>${esc(t('il_v6_cert'))}</b></div>`).join('')||`<div class="pfc none">😶</div>`;
-    return`<div class="pfun">${[0,1,2,3].map(tier).join('')}</div><p class="pfleg" aria-hidden="true">${esc(t('il_v6_leg'))}</p>
-    <div class="bx pfpost" data-b="4"><div class="pfph"><div class="pfph-h">📱 ${esc(t('il_pf_post'))}</div>${cards}</div>
+    return`<div data-sc="0-3"><div class="pfun">${[0,1,2,3].map(tier).join('')}</div><p class="pfleg" aria-hidden="true">${esc(t('il_v6_leg'))}</p></div>
+    <div class="bx pfpost" data-b="4" data-sc="4-4"><div class="pfph"><div class="pfph-h">📱 ${esc(t('il_pf_post'))}</div>${cards}</div>
       <div class="pfhid"><b>🙈 ${esc(t('il_v6_hid',{n:100-c.paid}))}</b><div class="crdots" aria-hidden="true">${'<i class="cd" data-c="hid"></i>'.repeat(100-c.paid)}</div></div></div>
-    <div class="bx" data-b="5"><p class="crct">${esc(t('il_pf_buy_t'))}</p><div class="ilcomp">${buy}</div>
+    <div class="bx" data-b="5" data-sc="5-5"><p class="crct">${esc(t('il_pf_buy_t'))}</p><div class="ilcomp">${buy}</div>
       <button type="button" class="btn alt crbtn" id="il-pshuffle">🎲 ${esc(t('il_pf_shuffle'))}</button></div>`+WHY(['il_s6_p','il_pf_rules','il_pf_a_tip','il_pf_b_tip']);},
   cap(b){const c=prCount();
     if(b===3&&!c.paid)return t('il_pf_none');
@@ -3675,10 +3710,28 @@ function lessonHtml(i){
   return`<p class="gkick">${esc(t('il_h',{i,n:NQ}))}</p><h2 id="gate-qt">${esc(L.title())}</h2>`+(L.flow?'':cap)+
     `<div class="stage s${i}" id="il-st">${body}</div>`+(L.flow?cap:'');}
 function updUI(){
-  const L=LS[cur.i];if(!L)return;const c=$('il-cap');
+  const L=LS[cur.i];if(!L)return;const c=$('il-cap'),q=$('gate-qt');if(q)q.classList.toggle('clamp',L.flow?!!fPath&&fPath.length>1:cur.b>0);
   if(c){c.innerHTML=L.flow?L.cap():esc(L.cap(cur.b));c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}
   const d=$('il-dots');if(d&&!L.flow)d.innerHTML=Array.from({length:L.n},(_,j)=>`<button type="button" data-bj="${j}" aria-label="${esc(t('il_bj',{i:j+1,n:L.n}))}"${j===cur.b?' aria-current="step"':''}></button>`).join('');}
-function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();cur.b=b;if(b===L.n-1)seen[cur.i]=1;L.apply(st,b,anim);updUI();onChange();
+/* keep every beat on one screen: if the page would scroll, shrink the stage just enough (never below 62%).
+   It is measured with every caption of the lesson, so the size stays put while you step through a scene. */
+function boxNat(){const bx=document.querySelector('#gate .gate-box');if(!bx)return 0;const m=bx.style.minHeight;bx.style.minHeight='0';const h=bx.getBoundingClientRect().height;bx.style.minHeight=m;return h;}
+function availH(){const g=$('gate');if(!g)return innerHeight;const cs=getComputedStyle(g);return g.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);}
+function fitStage(){const st=$('il-st'),L=LS[cur.i],c=$('il-cap');if(!st||!L)return;
+  if(L.flow){fView(false);return;}
+  st.style.zoom='';st.style.width='';st.style.marginLeft='';
+  const av=availH(),keep=c?c.innerHTML:'',W=st.getBoundingClientRect().width;
+  const over=()=>{let o=-1e9;for(let b=0;b<L.n;b++){if(c)c.textContent=L.cap(b);o=Math.max(o,boxNat()-av);}return o;};
+  const setW=w=>{st.style.width=w.toFixed(1)+'px';st.style.marginLeft=((W-w)/2).toFixed(1)+'px';};
+  let o=over();
+  if(o>1){
+    /* first make the stage narrower: pictures that follow the width get shorter, text keeps its size */
+    const minW=Math.min(W,Math.max(330,W*.6));setW(minW);o=over();
+    if(o<=1){let lo=minW,hi=W;for(let n=0;n<6;n++){const m=(lo+hi)/2;setW(m);if(over()<=1)lo=m;else hi=m;}setW(lo);o=0;}
+    /* still too tall: scale the whole stage evenly (never below 70%) */
+    if(o>1){const h=st.getBoundingClientRect().height,z=Math.max(.7,(h-o)/h);st.style.zoom=z.toFixed(3);st.style.marginLeft=((W-minW*z)/2/z).toFixed(1)+'px';}}
+  if(c)c.innerHTML=keep;}
+function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();cur.b=b;if(b===L.n-1)seen[cur.i]=1;L.apply(st,b,anim);updUI();fitStage();onChange();
   if(L.focus){const f=L.focus(st,b);fEl=anim&&f&&f.el||null;if(f&&f.el)later(anim?f.at||0:0,()=>{if(f.el.scrollIntoView)f.el.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});});}}
 function step(d){const L=LS[cur.i];if(!L||!$('il-st'))return false;if(L.flow)return fStep(d);const nb=cur.b+d;if(nb<0||nb>=L.n)return false;setBeat(nb,d>0);return true;}
 function canNext(){const L=LS[cur.i];return!(L&&L.flow&&fPath&&fOuts(fLast()).length>1);}
@@ -3702,7 +3755,7 @@ function act(T){
   const bj=T.closest('[data-bj]');if(bj){const b=+bj.dataset.bj;if(b!==cur.b)setBeat(b,b===cur.b+1);const f=$('il-dots')&&$('il-dots').children[b];if(f)f.focus();return true;}
   const fe=T.closest('[data-fe]');if(fe){fGo(+fe.dataset.fe);const f=$('il-cap')&&$('il-cap').querySelector('button');if(f)f.focus({preventScroll:true});return true;}
   if(T.closest('[data-fr]')){fBackTo(0);const s=$('fc2');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});return true;}
-  if(T.closest('[data-fall]')){fAll=true;fPaint(-1);updUI();return true;}
+  if(T.closest('[data-fall]')){fAll=true;updUI();fPaint(-1);return true;}
   const nx=T.closest('#fc2 .fcn.nx');if(nx){const o=fOuts(fLast()).find(x=>x[0][1]===nx.dataset.n);if(o){fGo(o[1]);return true;}}
   const lb=T.closest('#fc2 .fclab.nx');if(lb){fGo(+lb.dataset.e);return true;}
   return false;}
@@ -3718,7 +3771,7 @@ function bind(el){
   el.addEventListener('scroll',()=>{if(tcur)place(tcur);},{passive:true});
   el.addEventListener('input',e=>{if(e.target.id==='il-p')cv.profit=parseFloat(e.target.value);else if(e.target.id==='il-b')cv.bal=parseFloat(e.target.value);else return;calcOut();});
   el.addEventListener('change',e=>{if(e.target.id==='il-per'){cv.per=e.target.value;calcOut();}});}
-function init(cb){if(cb)onChange=cb;host=$('gate');bind(host);addEventListener('resize',()=>{if($('fc2'))drawFlow();});addEventListener('scroll',()=>{if(tcur)place(tcur);},{passive:true});addEventListener('resize',()=>{if(tcur)place(tcur);});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});}
+function init(cb){if(cb)onChange=cb;host=$('gate');bind(host);addEventListener('resize',()=>{if($('fc2'))drawFlow();else fitStage();});addEventListener('scroll',()=>{if(tcur)place(tcur);},{passive:true});addEventListener('resize',()=>{if(tcur)place(tcur);});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});}
 function renderInto(el,i,gk,anim){
   hide();stopAnim();const dd=el.querySelector('details.ilcalc'),open=dd?dd.open:false;
   if(i>NQ){el.innerHTML=summaryHtml(gk);return;}
@@ -3728,7 +3781,7 @@ function renderInto(el,i,gk,anim){
   if(L.flow){requestAnimationFrame(drawFlow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawFlow);
     /* the arrows are drawn from where the boxes sit, so redraw them whenever the chart changes size (scrollbar, zoom, text re-wrap) */
     if('ResizeObserver' in window){if(fRO)fRO.disconnect();const fb=$('fc2');fRO=new ResizeObserver(()=>{const b=$('fc2');if(!b||!b.isConnected){fRO.disconnect();return;}if(fSig(b)!==fSz)requestAnimationFrame(drawFlow);});fRO.observe(fb);fRO.observe(fb.parentElement);fb.querySelectorAll('.fcn').forEach(n=>fRO.observe(n));}}
-  else L.apply($('il-st'),cur.b,!!anim&&cur.b===0);
+  else{L.apply($('il-st'),cur.b,!!anim&&cur.b===0);requestAnimationFrame(fitStage);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStage);}
   updUI();}
 /* for the gate's tap-to-continue: how far through this lesson, finish a running animation, hint at the chart */
 function part(){const L=LS[cur.i];if(!L)return 0;if(L.flow)return fPath&&!fOuts(fLast()).length?1:Math.min(.85,(fPath?fPath.length:1)/7);return(cur.b+1)/L.n;}
@@ -3820,7 +3873,7 @@ function navRender(){
   $('gate-back').hidden=gstep===0;$('gate-back').textContent='‹ '+t('gw_back');
   const last=gstep===GN-1,go=$('gate-go');go.textContent=last?t('gw_start'):t('gw_next')+' ›';
   go.disabled=gstep===0?!k:(les?!ILL.canNext():false);
-  const sk=$('gate-skip');sk.hidden=!les;sk.textContent=t('gw_skip');}
+  const sk=$('gate-skip');sk.hidden=!les;sk.textContent=t('gw_skip_s');}
 function goStep(n){const back=n<gstep;gstep=n;if(n>0&&n<=ILL.NQ)ILL.enter(n,back);stepRender(!back);gate.scrollTop=0;const h=gate.querySelector(gstep?'#gate-qt':'#gate-title');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
 /* while a popup is open, everything behind it is inert: no keyboard focus, hidden from screen readers */
 function syncInert(){const sc=$('scope'),g=$('gate'),pi=$('pitch'),rd=$('ready'),fb=$('fb'),top=!sc.hidden?sc:!g.hidden?g:!pi.hidden?pi:!rd.hidden?rd:!fb.hidden&&fb.getAttribute('aria-modal')==='true'?fb:null;
