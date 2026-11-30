@@ -645,8 +645,8 @@ html.noanim .cd[data-c=x10]::after{animation:none;opacity:0}
 .gate.stories .gprog i{height:7px}
 #gate.stories .gate-box>.gnav.gnav{justify-content:center;align-items:center;padding-top:.65rem;min-height:3.6rem}
 .gate.stories .gnav{gap:.5rem}
-#gate.stories .gnav #gate-back{flex:none;min-width:0;width:3.2rem;padding:0;font-size:1.3rem}
-#gate.stories .gnav #gate-go{flex:1;min-width:0;margin-left:0;min-height:3rem;flex-direction:column;gap:0;line-height:1.2;padding:.45rem 1rem}
+#gate.stories .gnav #gate-back{flex:none;min-width:0;width:3.3rem;height:3.3rem;padding:0;font-size:1.3rem}
+#gate.stories .gnav #gate-go{flex:1;min-width:0;margin-left:0;height:3.3rem;overflow:hidden;flex-direction:column;gap:0;line-height:1.2;padding:.45rem 1rem}
 #gate.stories .gnav #gate-go[disabled]{font-size:.9rem;font-weight:700}
 #gate-go .gnx-k{display:block}
 #gate-go .gnx-t{display:block;max-width:100%;font-size:.76rem;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3671,9 +3671,7 @@ function fView(anim){const box=$('fc2');if(!box)return;const wrap=box.parentElem
   wrap.classList.toggle('cut',scroll&&go>2);}
 const L5={flow:true,title:()=>t('il_s5_t'),html:flow,
   cap(){const n=fLast(),outs=fOuts(n);let h=`<b class="fccur">${FI[n]} ${esc(t('il_f_'+n))}</b>`;
-    if(outs.length>1)h+=`<p class="small muted fcnext">${esc(t('il_f_pick'))}</p>`;
-    else if(!outs.length)h+=`<div class="fcch"><button type="button" class="btn alt" data-fr>↺ ${esc(t('il_f_again'))}</button>${fAll?'':`<button type="button" class="btn alt" data-fall>${esc(t('il_f_all'))}</button>`}</div>`;
-    else h+=`<p class="small muted fcnext">${esc(t('il_f_next'))}</p>`;
+    if(!outs.length)h+=`<div class="fcch"><button type="button" class="btn alt" data-fr>↺ ${esc(t('il_f_again'))}</button>${fAll?'':`<button type="button" class="btn alt" data-fall>${esc(t('il_f_all'))}</button>`}</div>`;
     return h+`<details class="ilwhy"><summary>${esc(t('il_why'))}</summary><p>${esc(t('il_f_'+n+'_tip'))}</p></details>`;}};
 function fStep(d){
   if(d>0){const o=fOuts(fLast());if(o.length!==1)return o.length>1;fGo(o[0][1]);return true;}
