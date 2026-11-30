@@ -555,6 +555,51 @@ html[data-mode=desk] .gstest{border-width:1px;border-radius:2px}
 .ilwhy{margin-top:.3rem}.ilwhy summary{cursor:pointer;font-weight:700;color:var(--accent,var(--p1))}.ilwhy p{margin:.4rem 0}
 html.noanim .gw-obj.pop,html.noanim .gw-stamp.on,html.noanim .gw-box.shake{animation:none!important}html.noanim .gw-stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}
 @media (prefers-reduced-motion:reduce){.gw-stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}}
+.bcap.stick{position:sticky;top:.25rem;z-index:6;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.stage .acgp,.stage .crowd,.stage .crsurv,.stage .rc,.stage .q4,.stage .pft,.stage .bx,.stage .gw-box{scroll-margin:7rem 0 6.5rem}
+@media(max-width:520px){.s3 .crowd{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.s3 .crg{padding:.45rem}.s3 .crdots{gap:3px}.s3 .crh b{font-size:.85rem}.s3 .crsv{font-size:.8rem}.s3 .crsv b{font-size:1.2rem}}
+.acgp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.acg{border:2px solid var(--line);border-radius:14px;padding:.55rem;background:var(--card)}
+.acg-h{display:flex;justify-content:space-between;gap:.3rem;font-weight:700;font-size:.85rem;flex-wrap:wrap}.acg-h b{font-size:1rem}
+.acg-g{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:.45rem 0}
+.acg-g i{aspect-ratio:1;border-radius:2px;background:var(--track);transition:background .2s,transform .3s}
+.acg-g i.f{background:var(--bad);animation:acgf .35s ease both}@keyframes acgf{0%{transform:scale(1.6)}100%{transform:none}}
+.acg-g i.s{background:linear-gradient(90deg,var(--ok) 0 10%,var(--track) 10%);box-shadow:0 0 0 3px var(--p2);animation:acgs 1.2s ease-in-out infinite}
+@keyframes acgs{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--p2) 30%,transparent)}}
+.acg-r{display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap}.acg-r b{font-size:1.6rem;line-height:1}.acg-r span{font-weight:600;color:var(--muted);font-size:.85rem}
+.acg-e{font-size:1.8rem!important;margin-left:auto;line-height:1}.bx.on .acg-e{animation:gwpop .5s 1.5s cubic-bezier(.3,1.6,.5,1) both}.acg.bx[data-b="2"].on .acg-e{animation-delay:.5s}
+.acg-k{text-align:center;margin:.4rem 0}
+.crdots .cd{transition:transform .5s ease,opacity .5s ease,background .3s}
+.cd[data-c=out]{transform:translateY(5px) scale(.45)}
+.rc{border:2px solid var(--line);border-radius:14px;background:var(--soft);padding:.5rem .6rem .2rem;margin:.4rem 0 .6rem}
+.rcl{display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:center;gap:.3rem;height:58px;border-bottom:2px dashed var(--grid)}
+.rcn{font-size:1.15rem}.rct{position:relative;height:100%}
+.rc0{position:absolute;top:0;bottom:0;border-left:2px dotted var(--muted)}
+.rcr{position:absolute;bottom:4px;transform:translateX(-50%);display:grid;justify-items:center;transition:left .45s cubic-bezier(.4,1.3,.6,1)}
+.rcr i{font-style:normal;font-size:1.7rem;line-height:1;display:block;transform:scaleX(-1)}.rcr em{font-style:normal;font-weight:700;font-size:.68rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcr.win i::after{content:"👑";position:absolute;top:-.8em;left:50%;transform:translateX(-50%) scaleX(-1);font-size:.8em}.rcr.sad i{filter:grayscale(.6)}
+.rcp{position:absolute;top:0;transform:translateX(-50%);font-weight:800;font-size:.8rem;opacity:0;pointer-events:none}.rcp[data-s=up]{color:var(--okInk,var(--ok))}.rcp[data-s=dn]{color:var(--bad)}
+.rcp.on{animation:rcp .5s ease both}@keyframes rcp{0%{opacity:0;transform:translate(-50%,8px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+.rcx{position:relative;height:1.3rem;margin-left:1.9rem}.rcx span{position:absolute;transform:translateX(-50%);font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.fci{display:block;font-size:1.35rem;line-height:1.1}
+.fcwk{position:absolute;z-index:3;font-size:1.5rem;line-height:1;pointer-events:none;transition:left .45s ease .35s,top .45s ease .35s}.fcwk.end{animation:fcwk .6s .8s ease 2}
+@keyframes fcwk{50%{transform:translateY(-8px)}}
+.pfun{display:grid;gap:.35rem;justify-items:center;margin:.3rem 0 .6rem}
+.pft{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:.35rem .5rem}
+.pft[data-b="1"]{width:88%}.pft[data-b="2"]{width:76%}.pft[data-b="3"]{width:64%}
+.pft-h{display:flex;justify-content:space-between;gap:.4rem;font-weight:700;font-size:.85rem}.pft-h b{font-size:1.05rem}
+.pft-d{display:flex;flex-wrap:wrap;gap:3px;margin-top:.3rem;justify-content:center}.pft-d .cd{width:11px;transition:background .3s,transform .4s,opacity .4s}
+.pft-d .cd[data-c=blow],.pft-d .cd[data-c=dn]{transform:translateY(4px) scale(.7);opacity:.55}
+.pft-d.big .cd{width:22px}.pf0{font-size:1.5rem}
+.pft.bx.on .pft-d .cd{animation:cdpop .3s calc(var(--i)*18ms) both}@keyframes cdpop{from{transform:scale(0)}}
+.pfpost{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.6rem;align-items:start;margin:.4rem 0 .6rem}
+.pfph{border:3px solid var(--line);border-radius:22px;padding:.5rem .45rem .8rem;background:var(--card);display:grid;gap:.35rem}
+.pfph-h{font-weight:700;font-size:.75rem;text-align:center;border-bottom:2px solid var(--grid);padding-bottom:.3rem}
+.pfc{border:2px solid var(--ok);border-radius:10px;padding:.3rem;text-align:center;font-size:.75rem;background:#d6f5e4;color:#14532d}.pfc.none{border-color:var(--grid);background:none;font-size:1.3rem}
+.bx.on .pfc{animation:gwpop .45s cubic-bezier(.3,1.6,.5,1) both}.bx.on .pfc:nth-child(3){animation-delay:.15s}.bx.on .pfc:nth-child(4){animation-delay:.3s}.bx.on .pfc:nth-child(n+5){animation-delay:.45s}
+.pfhid{border:2px dashed var(--bad);border-radius:12px;padding:.45rem;font-size:.85rem;opacity:.85}.pfhid .crdots{gap:3px;margin:.35rem 0 0}
+html.noanim .acg-g i,html.noanim .bx.on .acg-e,html.noanim .pft.bx.on .pft-d .cd,html.noanim .bx.on .pfc,html.noanim .rcp.on,html.noanim .fcwk.end{animation:none!important}
+html.noanim .rcr,html.noanim .fcwk,html.noanim .crdots .cd{transition:none}
 .stage{position:relative;margin:.3rem 0 .2rem}
 .bx{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .bx.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
@@ -2737,6 +2782,8 @@ il_b6_2:"ขั้นที่ 2: ทำให้ถึง +5% ภายใต�
 il_b6_3:"ได้บัญชีจริง: ถอนเงินครั้งแรกได้เมื่อกำไรถึง +4% มี {paid} บัญชีได้เงินถอน ทั้งที่อินดิเคเตอร์เป็นแค่การโยนเหรียญ อีก {funded} บัญชีผ่านแล้วแต่ยังไม่ได้ถอน"});
 Object.assign(I18N.en,{"il_v2_0": "Start with $1,000. Now grow it 10% every trading day. Press ›", "il_v2_1": "1 week: {v}. That buys a new phone 📱", "il_v2_2": "1 month: {v}. A motorbike 🛵", "il_v2_3": "3 months: {v}. A house 🏠", "il_v2_4": "6 months: {v}. A fleet of private jets ✈️", "il_v2_5": "1 year: {v}. More than anyone on Earth owns. 10% a day can’t last.", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "Day", "il_v2_rich": "Richest person on Earth", "il_v2_no": "IMPOSSIBLE", "il_v2_top": "top: {v}", "il_why": "Why?"});
 Object.assign(I18N.th,{"il_v2_0": "เริ่มจาก $1,000 แล้วให้โต 10% ทุกวันเทรด กด ›", "il_v2_1": "1 สัปดาห์: {v} ซื้อมือถือใหม่ได้ 📱", "il_v2_2": "1 เดือน: {v} ซื้อมอเตอร์ไซค์ได้ 🛵", "il_v2_3": "3 เดือน: {v} ซื้อบ้านได้ 🏠", "il_v2_4": "6 เดือน: {v} ซื้อเครื่องบินส่วนตัวได้ทั้งฝูง ✈️", "il_v2_5": "1 ปี: {v} มากกว่าที่ใครในโลกมี กำไร 10% ทุกวันจึงอยู่ได้ไม่นาน", "il_v2_go": "⏩ +10%… +10%… +10%…", "il_v2_day": "วันที่", "il_v2_rich": "คนรวยที่สุดในโลก", "il_v2_no": "เป็นไปไม่ได้", "il_v2_top": "ยอดกราฟ: {v}", "il_why": "ทำไม?"});
+Object.assign(I18N.en,{"il_v1_0": "Made $1,000 today. Is that a lot? Press ›", "il_v1_1": "$10,000 account: $1,000 fills 10 boxes. 10% in one day 😱", "il_v1_2": "$1,000,000 account: $1,000 is a tenth of one box. Just 0.1% 🙂", "il_v1_3": "Same $1,000. Always ask: what % of the account?", "il_v1_cell": "1 box = 1% of the account", "il_v3_0": "Same good strategy, same trades. Only the risk is different. Press ›", "il_v3_1": "10 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_2": "50 trades. Losing streaks knock out the 20% group. 20% → {a}, 1% → {b}", "il_v3_3": "200 trades. Still in: 20% → {a}, 1% → {b}", "il_v3_4": "Not who made the most. Who is still here. 20%: {outA} out 💀 1%: {outB} out", "il_v4_m": "Month", "il_v4_0": "Month 1: A +50% 🚀 B +3%. Who would you follow? Press ›", "il_v4_1": "12 months: A {a} 📉 B {b} 📈 Steady wins.", "il_v4_2": "Over time: A is “Gambling” 🎰 B is “Professional” 🧑‍💼", "il_b4_1x": "A’s big months came with big losses. B repeated +3% a month and finished far ahead.", "il_v6_0": "Someone buys 100 prop-firm challenges. Their indicator is a coin flip 🪙 Press ›", "il_v6_1": "Step 1: {n} fail ❌", "il_v6_2": "Step 2: {n} more fail ❌", "il_v6_3": "{paid} get paid 💵 by pure luck.", "il_v6_4": "They post the {paid} payouts. The other {hid} stay hidden 🙈", "il_v6_5": "Buy enough tickets and a “proof” is almost certain. A payout alone proves nothing.", "il_v6_t0": "🎟️ Challenges bought", "il_v6_t1": "Passed step 1", "il_v6_t2": "Passed step 2", "il_v6_t3": "💵 Got paid", "il_v6_cert": "PAYOUT", "il_v6_hid": "Not shown: {n} accounts"});
+Object.assign(I18N.th,{"il_v1_0": "วันนี้ได้กำไร $1,000 เยอะไหม? กด ›", "il_v1_1": "พอร์ต $10,000: $1,000 กินไป 10 ช่อง คือ 10% ในวันเดียว 😱", "il_v1_2": "พอร์ต $1,000,000: $1,000 ไม่ถึงช่องเดียว แค่ 0.1% 🙂", "il_v1_3": "$1,000 เท่ากัน ถามทุกครั้ง: คิดเป็นกี่ % ของพอร์ต?", "il_v1_cell": "1 ช่อง = 1% ของพอร์ต", "il_v3_0": "กลยุทธ์ดีเหมือนกัน ไม้เดียวกัน ต่างกันแค่ความเสี่ยง กด ›", "il_v3_1": "10 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_2": "50 ไม้ ช่วงแพ้ติดกันทำกลุ่ม 20% ตกรอบ: 20% → {a} คน, 1% → {b} คน", "il_v3_3": "ครบ 200 ไม้ ยังอยู่ในเกม: 20% → {a} คน, 1% → {b} คน", "il_v3_4": "ไม่ใช่ใครได้มากสุด แต่ใครยังอยู่ กลุ่ม 20% ตกรอบ {outA} คน 💀 กลุ่ม 1% ตกรอบ {outB} คน", "il_v4_m": "เดือนที่", "il_v4_0": "เดือนแรก: A +50% 🚀 B +3% คุณจะตามใคร? กด ›", "il_v4_1": "12 เดือน: A {a} 📉 B {b} 📈 สม่ำเสมอชนะ", "il_v4_2": "ระยะยาว: A อยู่กล่อง “การพนัน” 🎰 B อยู่กล่อง “มืออาชีพ” 🧑‍💼", "il_b4_1x": "เดือนที่ A ได้เยอะมาพร้อมเดือนที่ขาดทุนหนัก ส่วน B ได้ +3% ซ้ำทุกเดือน และจบปีนำไปไกล", "il_v6_0": "มีคนซื้อชาเลนจ์พร็อพเฟิร์ม 100 บัญชี อินดิเคเตอร์ของเขาแค่โยนเหรียญ 🪙 กด ›", "il_v6_1": "ขั้น 1: ตกรอบ {n} บัญชี ❌", "il_v6_2": "ขั้น 2: ตกรอบเพิ่มอีก {n} บัญชี ❌", "il_v6_3": "{paid} บัญชีได้เงินถอน 💵 ด้วยโชคล้วนๆ", "il_v6_4": "เขาโพสต์แค่ {paid} ใบที่ได้เงิน อีก {hid} บัญชีถูกซ่อนไว้ 🙈", "il_v6_5": "ซื้อมากพอ ยังไงก็ได้ “หลักฐาน” เงินถอนอย่างเดียวพิสูจน์อะไรไม่ได้", "il_v6_t0": "🎟️ ชาเลนจ์ที่ซื้อ", "il_v6_t1": "ผ่านขั้น 1", "il_v6_t2": "ผ่านขั้น 2", "il_v6_t3": "💵 ได้เงินถอน", "il_v6_cert": "ได้เงินถอน", "il_v6_hid": "ไม่ได้โชว์: {n} บัญชี"});
 Object.assign(I18N.en,{dtab_risk:"Risk calculator",dtab_lab:"Gold playground",lab_loading:"Loading the gold playground…",lab_load_err:"The gold playground couldn't load. Check your connection and open the tab again.",desk_loading:"Loading Expert mode…",desk_load_err:"Expert mode couldn't load. Check your connection and switch to Expert again. If you opened index.html from your computer, keep expert.js in the same folder."});
 Object.assign(I18N.th,{dtab_risk:"คำนวณความเสี่ยง",dtab_lab:"สนามทดลองทองคำ",lab_loading:"กำลังโหลดสนามทดลองทองคำ…",lab_load_err:"โหลดสนามทดลองทองคำไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บอีกครั้ง",desk_loading:"กำลังโหลดโหมดผู้เชี่ยวชาญ…",desk_load_err:"โหลดโหมดผู้เชี่ยวชาญไม่สำเร็จ ตรวจการเชื่อมต่อแล้วกดผู้เชี่ยวชาญอีกครั้ง ถ้าเปิด index.html จากเครื่อง ให้วาง expert.js ไว้ในโฟลเดอร์เดียวกัน"});
 function t(k,v){
@@ -3343,19 +3390,24 @@ const reveal=(st,b)=>st.querySelectorAll('[data-b]').forEach(n=>n.classList.togg
 const setBars=(st,min)=>st.querySelectorAll('i[data-w]').forEach(x=>{const h=x.closest('.bx');x.style.width=(!h||h.classList.contains('on')?x.dataset.w:(min||0))+'%';});
 const seeded=seed=>{let a=seed|0;return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};};
 
-/* ===== 1. a money amount needs the account size ===== */
-function accCard(k,bal,c,b){const p=1000/bal;
-  return`<div class="bx" data-b="${b}">`+tip('il_acc_'+k+'_tip',`
-    <div class="ilacc-h"><span>${esc(t('il_acc_'+k))}</span><b>${fmt$(bal)}</b></div>
-    <div class="ilbar" aria-hidden="true"><i data-w="${Math.max(p*100,0.6)}" style="width:0;background:${c}"></i></div>
-    <div class="ilacc-r"><span>${esc(t('il_made'))} <b>$1,000</b></span><span class="ilbig" style="color:${k==='b'?'var(--okInk,var(--ok))':c}">${pctS(p)} <small>${esc(t('il_perday'))}</small></span></div>
-    <p class="small">${esc(t('il_acc_'+k+'_m',{m:pctS(p*22)}))}</p>`,'ilacc')+`</div>`;}
-const L1={n:4,title:()=>t('gq1'),
-  html:()=>`<div class="bigamt"><b id="il1-amt">$1,000</b><span>${esc(t('il_b1_made'))}</span><span class="bigq">${esc(t('il_b1_q'))}</span></div>
-    <div class="ilpair">${accCard('a',10000,'var(--bad)',1)}${accCard('b',1000000,'var(--ok)',2)}</div>
-    <div class="bx" data-b="3"><p class="ilkey" style="margin-top:0">${esc(t('gq1_k'))}</p>${calc()}</div>`,
-  cap:b=>t(['il_b1_0','il_acc_a_tip','il_acc_b_tip','il_b1_3'][b]),
-  apply(st,b,anim){reveal(st,b);setBars(st);st.querySelector('.bigq').classList.toggle('on',b>=1);
+const WHY=keys=>`<details class="ilwhy"><summary>${esc(t('il_why'))}</summary>${keys.map(k=>`<p>${esc(t(k))}</p>`).join('')}</details>`;
+/* ===== 1. a money amount needs the account size: the same $1,000 on two 100-box grids (1 box = 1% of the account) ===== */
+function acGrid(k,bal){const a=k==='a';
+  return`<div class="acg bx" data-b="${a?1:2}"><div class="acg-h"><span>${esc(t('il_acc_'+k))}</span><b>${fmt$(bal)}</b></div>
+    <div class="acg-g" data-g="${k}" aria-hidden="true">${'<i></i>'.repeat(100)}</div>
+    <div class="acg-r"><b style="color:${a?'var(--bad)':'var(--okInk,var(--ok))'}">${pctS(1000/bal)}</b><span>${esc(t('il_perday'))}</span><span class="acg-e">${a?'😱':'🙂'}</span></div></div>`;}
+const L1={n:4,focus:(st,b)=>b===0?null:{el:b===3?st.querySelector('.bx[data-b="3"]'):st.querySelector('.acgp'),at:b===1?200:0},
+  title:()=>t('gq1'),
+  html:()=>`<div class="bigamt"><b id="il1-amt">$1,000</b><span>${esc(t('il_b1_made'))}</span></div>
+    <div class="acgp">${acGrid('a',10000)}${acGrid('b',1000000)}</div>
+    <p class="small muted bx acg-k" data-b="1">▦ ${esc(t('il_v1_cell'))}</p>
+    <div class="bx" data-b="3">${calc()}</div>
+    `+WHY(['il_acc_a_tip','il_acc_b_tip','gq1_k']),
+  cap:b=>t('il_v1_'+b),
+  apply(st,b,anim){reveal(st,b);
+    const A=st.querySelector('[data-g=a]').children,B=st.querySelector('[data-g=b]').children;
+    for(let i=0;i<10;i++)A[i].className=b>=1&&!(anim&&b===1)?'f':'';B[0].className=b>=2?'s':'';
+    if(anim&&b===1)for(let i=0;i<10;i++)later(350+i*120,()=>{A[i].className='f';});
     if(anim&&b===0){const el=$('il1-amt');tween(900,p=>{el.textContent=fmt$(1000*ease(p));});}}};
 
 /* ===== 2. 10% a day, compounded: a growth line that keeps zooming out, and what the money could buy =====
@@ -3365,7 +3417,8 @@ const CST=[[0,'💵'],[5,'📱'],[22,'🛵'],[66,'🏠'],[132,'✈️'],[250,'�
 const gv=d=>1000*Math.pow(1.1,d);
 const GX=d=>14+d/250*292,GY=(v,top)=>148-Math.min(v/top,1.4)*132;
 const gTop=d=>Math.max(1250,Math.min(gv(d)*1.25,GCAP));
-const L2={n:6,title:()=>t('gq2'),
+const L2={n:6,focus:(st,b)=>({el:$('g-box'),at:0}),
+  title:()=>t('gq2'),
   html:()=>`<div class="gw">
     <div class="gw-top"><span class="gw-day">${esc(t('il_v2_day'))} <b id="g-day">0</b><small>/250</small></span><b class="gw-amt" id="g-amt">$1,000</b></div>
     <div class="gw-box" id="g-box"><svg viewBox="0 0 320 160" aria-hidden="true"><defs><clipPath id="g-clip"><rect x="0" y="0" width="320" height="160"/></clipPath>
@@ -3419,7 +3472,8 @@ function crDraw(st,kf){
   st.querySelectorAll('.crdots').forEach((d,g)=>{const ds=d.children;crS[g].forEach((tr,i)=>{const c=crC(tr,k);if(ds[i].dataset.c!==c)ds[i].dataset.c=c;});});
   st.querySelectorAll('[data-al]').forEach(e=>{e.textContent=crA[+e.dataset.al][k];});
   st.querySelectorAll('.crl').forEach(p=>p.setAttribute('d',survPath(crA[+p.dataset.g],k)));}
-const L3={n:5,title:()=>t('gq3'),
+const L3={n:5,focus:(st,b)=>({el:st.querySelector(b===4?'.crsurv':'.crowd'),at:0}),
+  title:()=>t('gq3'),
   html(){crS=crowdSim(crSeed);crA=crS.map(G=>{const a=new Int16Array(201);for(let k=0;k<=200;k++)a[k]=G.filter(tr=>!isOut(tr,k)).length;return a;});
     const grp=g=>`<div class="crg"><div class="crh"><b>${esc(t(g?'il_cr_lo':'il_cr_hi'))}</b></div>
       <div class="crdots" aria-hidden="true">${'<i class="cd" data-c="eq"></i>'.repeat(100)}</div>
@@ -3433,11 +3487,11 @@ const L3={n:5,title:()=>t('gq3'),
       <text x="34" y="130">0</text><text x="304" y="130" text-anchor="end">200 ${esc(t('il_cr_trades'))}</text>
       <path class="crl" data-g="0" d=""/><path class="crl" data-g="1" d=""/></svg>
       <div class="legend"><span><i style="background:var(--bad)"></i>${esc(t('il_cr_hi'))}</span><span><i style="background:var(--ok)"></i>${esc(t('il_cr_lo'))}</span></div>`,'ilst')}
-    <div class="bx" data-b="4"><p class="ilkey">${esc(t('gq3_k'))}</p><button type="button" class="btn alt crbtn" id="il-shuffle">🎲 ${esc(t('il_cr_shuffle'))}</button></div>`;},
+    <div class="bx" data-b="4"><button type="button" class="btn alt crbtn" id="il-shuffle">🎲 ${esc(t('il_cr_shuffle'))}</button></div>`+WHY(['il_b3_0','il_cr_surv_tip','gq3_k']);},
   cap(b){const A=crA;
-    if(b===0)return t('il_b3_0');
-    if(b<4)return t('il_b3_'+b,{a:A[0][CK[b]],b:A[1][CK[b]]});
-    return t('il_b3_4',{rich:crS[0].filter(tr=>!tr.out&&tr.v[200]>=10).length,outA:100-A[0][200],outB:100-A[1][200],aheadB:crS[1].filter(tr=>tr.v[200]>=1).length});},
+    if(b===0)return t('il_v3_0');
+    if(b<4)return t('il_v3_'+b,{a:A[0][CK[b]],b:A[1][CK[b]]});
+    return t('il_v3_4',{outA:100-A[0][200],outB:100-A[1][200]});},
   apply(st,b,anim){reveal(st,b);const k1=CK[b],k0=b?CK[b-1]:0;
     if(anim&&k1>k0)tween(CDUR[b],p=>crDraw(st,k0+(k1-k0)*p));else crDraw(st,k1);}};
 
@@ -3458,12 +3512,28 @@ function mrow(k,M){
     return`<span class="mb" data-m="${j}"><i class="${u?'u':'d'}" style="height:${h}%"></i><em style="${u?'bottom':'top'}:calc(50% + ${h}% + 1px)">${u?'+':MINUS}${Math.abs(r)}</em></span>`;}).join('')}</div><span class="mtot" data-mt="${k}"></span></div>`;}
 function setMonths(st,n){st.querySelectorAll('.mb').forEach(m=>m.classList.toggle('on',+m.dataset.m<n));
   st.querySelectorAll('[data-mt]').forEach(e=>{const v=cum(e.dataset.mt==='a'?MA:MB,n);e.textContent=sp(v);e.dataset.s=v>=0?'up':'dn';});}
-const L4={n:4,title:()=>t('gq4'),
-  html:()=>`<div class="mth">${mrow('a',MA)}${mrow('b',MB)}<p class="small muted" style="margin:0">${esc(t('il_m_x'))}</p></div>
-    <div class="bx" data-b="2">${quad(true)}</div><p class="ilkey bx" data-b="3">${esc(t('il_r3'))}</p>`,
-  cap:b=>b===1?t('il_b4_1',{a:sp(cum(MA,12)),b:sp(cum(MB,12))}):t(['il_b4_0','','il_b4_2','gq4_k'][b]),
+/* two runners: the position on the track is the balance (start = $1,000) */
+const RX=v=>Math.max(2,Math.min(98,(v-0.5)/1.1*100));
+const rBal=(M,n)=>1+cum(M,n);
+function runLane(k){return`<div class="rcl"><b class="rcn">${esc(t('il_m_'+k+'_s'))}</b><div class="rct"><span class="rc0" style="left:${RX(1)}%"></span>
+  <span class="rcr" data-rr="${k}" style="left:${RX(1)}%"><i>🏃</i><em data-rv="${k}">$1,000</em></span><span class="rcp" data-rp="${k}"></span></div></div>`;}
+function runSet(st,n,pop){
+  [['a',MA],['b',MB]].forEach(([k,M])=>{const v=rBal(M,n),r=st.querySelector(`[data-rr="${k}"]`);r.style.left=RX(v)+'%';
+    st.querySelector(`[data-rv="${k}"]`).textContent=fmt$(1000*v);r.classList.toggle('win',n===12&&k==='b');r.classList.toggle('sad',n===12&&k==='a');
+    const pp=st.querySelector(`[data-rp="${k}"]`);if(pop&&n>0){const m=M[n-1];pp.textContent=(m>=0?'+':MINUS)+Math.abs(m)+'%';pp.dataset.s=m>=0?'up':'dn';pp.style.left=RX(v)+'%';
+      pp.classList.remove('on');void pp.offsetWidth;pp.classList.add('on');}else pp.classList.remove('on');});
+  const m=$('rc-m');if(m)m.textContent=n;setMonths(st,n);}
+const L4={n:4,focus:(st,b)=>({el:b===2?st.querySelector('.q4'):st.querySelector('.rc'),at:0}),
+  title:()=>t('gq4'),
+  html:()=>`<p class="crtk"><span>${esc(t('il_v4_m'))}</span> <b id="rc-m">0</b> <span>/ 12</span></p>
+    <div class="rc">${runLane('a')}${runLane('b')}<div class="rcx" aria-hidden="true"><span style="left:${RX(1)}%">🏁 $1,000</span></div></div>
+    <div class="mth">${mrow('a',MA)}${mrow('b',MB)}</div>
+    <div class="bx" data-b="2">${quad(true)}</div>`+WHY(['il_b4_1x','il_s4_p','gq4_k']),
+  cap:b=>b===1?t('il_v4_1',{a:sp(cum(MA,12)),b:sp(cum(MB,12))}):t(['il_v4_0','','il_v4_2','gq4_k'][b]),
   apply(st,b,anim){reveal(st,b);
-    if(anim&&b===1){setMonths(st,1);for(let n=2;n<=12;n++)later((n-1)*240,()=>setMonths(st,n));}else setMonths(st,b?12:1);}};
+    if(anim&&b===0){runSet(st,0,false);later(500,()=>runSet(st,1,true));}
+    else if(anim&&b===1){runSet(st,1,false);for(let n=2;n<=12;n++)later((n-1)*520,()=>runSet(st,n,true));}
+    else runSet(st,b?12:1,false);}};
 
 /* ===== 5. the flowchart, revealed one arrow at a time by the answers you pick ===== */
 const FN=[['start','start','1/1/2/5'],['qp','fq','2/1/3/5'],['q1','fq','3/1/4/4'],['pask','','3/4/4/5'],['ask','','4/1/5/3'],['pct','ghost','4/3/5/4'],['pcount','','4/4/5/5'],['conv','','5/1/6/3'],['e_prop','end bad','5/4/6/5'],['q2','fq','6/1/7/5'],
@@ -3471,11 +3541,12 @@ const FN=[['start','start','1/1/2/5'],['qp','fq','2/1/3/5'],['q1','fq','3/1/4/4'
 const FE=[['start','qp'],['qp','pask','l_yes'],['pask','pcount'],['pcount','e_prop'],['qp','q1','l_no'],['q1','ask','l_money'],['q1','pct','l_pct'],['ask','conv'],['conv','q2'],['pct','q2'],['q2','how','l_yes'],['q2','q4','l_no'],['how','q3'],
   ['q3','e_luck','l_no'],['q3','e_rare','l_yes'],['q4','e_real','l_yes'],['q4','e_wait','l_no']];
 let fPath=null,fAll=false,fK=1;
+const FI={start:'🤑',qp:'🏆',pask:'🙋',pcount:'🧮',e_prop:'🎲',q1:'❓',ask:'🙋',pct:'📊',conv:'🧮',q2:'📈',how:'🙋',q4:'📅',q3:'📅',e_real:'✅',e_wait:'⏳',e_luck:'🎰',e_rare:'🦄'};
 const fOuts=n=>FE.map((e,j)=>[e,j]).filter(x=>x[0][0]===n);
 const fLast=()=>fPath[fPath.length-1];
 function fEdges(){const s=new Set();for(let j=1;j<fPath.length;j++)FE.forEach((e,x)=>{if(e[0]===fPath[j-1]&&e[1]===fPath[j])s.add(x);});return s;}
 function flow(){
-  return`<div class="fcw"><div class="fc2" id="fc2"><svg class="fcsvg" aria-hidden="true"></svg>${FN.map(([k,cls,area])=>`<div class="fcn ${cls}" data-n="${k}" style="grid-area:${area}">${esc(t('il_f_'+k))}</div>`).join('')}</div></div><p class="small muted fcswipe" hidden>${esc(t('il_f_swipe'))}</p>`;}
+  return`<div class="fcw"><div class="fc2" id="fc2"><svg class="fcsvg" aria-hidden="true"></svg>${FN.map(([k,cls,area])=>`<div class="fcn ${cls}" data-n="${k}" style="grid-area:${area}"><span class="fci" aria-hidden="true">${FI[k]}</span>${esc(t('il_f_'+k))}</div>`).join('')}<span class="fcwk" id="fc-wk" aria-hidden="true">🚶</span></div></div><p class="small muted fcswipe" hidden>${esc(t('il_f_swipe'))}</p>`;}
 function drawFlow(){
   const box=$('fc2');if(!box||!box.offsetParent)return;const wrap=box.parentElement,FW=520;
   /* phones: lay the chart out at full width, then shrink it to fit (no sideways scrolling) */
@@ -3503,6 +3574,7 @@ function fPaint(nw){
   /* the chart only grows as far down as the boxes shown so far */
   let mb=0;box.querySelectorAll(fAll?'.fcn':'.fcn.on').forEach(n=>{mb=Math.max(mb,n.offsetTop+n.offsetHeight);});
   if(mb)box.parentElement.style.height=(mb*fK+12)+'px';
+  const wk=$('fc-wk'),cn=box.querySelector('[data-n="'+cur+'"]');if(wk&&cn){wk.classList.toggle('end',end);wk.style.left=(cn.offsetLeft+cn.offsetWidth-14)+'px';wk.style.top=(cn.offsetTop-20)+'px';}
   if(nw>=0&&!calm()){const p=box.querySelector('path[data-e="'+nw+'"]');if(p&&p.getTotalLength){const L=p.getTotalLength();p.removeAttribute('marker-end');
     p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .4s ease';p.style.strokeDashoffset='0';
     later(400,()=>{p.setAttribute('marker-end','url(#fcar)');p.style.strokeDasharray='';p.style.strokeDashoffset='';p.style.transition='';});}}}
@@ -3510,11 +3582,11 @@ function fGo(j){stopAnim();fPath.push(FE[j][1]);fAll=false;if(!fOuts(fLast()).le
   const c=$('il-cap');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});}
 function fBackTo(i){stopAnim();fPath=fPath.slice(0,i+1);fAll=false;fPaint(-1);updUI();onChange();}
 const L5={flow:true,title:()=>t('il_s5_t'),html:flow,
-  cap(){const n=fLast(),outs=fOuts(n);let h=`<b class="fccur">${esc(t('il_f_'+n))}</b> ${esc(t('il_f_'+n+'_tip'))}`;
+  cap(){const n=fLast(),outs=fOuts(n);let h=`<b class="fccur">${FI[n]} ${esc(t('il_f_'+n))}</b>`;
     if(outs.length>1)h+=`<div class="fcch" role="group" aria-label="${esc(t('il_f_pick'))}"><span>${esc(t('il_f_pick'))}</span>${outs.map(([e,j])=>`<button type="button" class="btn" data-fe="${j}">${esc(t('il_f_'+e[2]))}</button>`).join('')}</div>`;
     else if(!outs.length)h+=`<div class="fcch"><button type="button" class="btn alt" data-fr>↺ ${esc(t('il_f_again'))}</button>${fAll?'':`<button type="button" class="btn alt" data-fall>${esc(t('il_f_all'))}</button>`}</div>`;
     else h+=`<p class="small muted fcnext">${esc(t('il_f_next'))}</p>`;
-    return h;}};
+    return h+`<details class="ilwhy"><summary>${esc(t('il_why'))}</summary><p>${esc(t('il_f_'+n+'_tip'))}</p></details>`;}};
 function fStep(d){
   if(d>0){const o=fOuts(fLast());if(o.length!==1)return o.length>1;fGo(o[0][1]);return true;}
   if(fPath.length>1){fBackTo(fPath.length-2);return true;}return false;}
@@ -3528,41 +3600,49 @@ function propSim(seed,N){
   const step=(tg,days)=>{let b=1;for(let d=0;d<days;d++){const s0=b;for(let k=0;k<3;k++){b+=0.02*((rnd()<0.5?1:-1)-0.05);if(b<=0.9||b<=s0-0.05)return false;if(b>=1+tg)return true;}}return false;};
   const out=[];for(let i=0;i<N;i++)out.push(!step(0.08,30)?'fail':!step(0.05,30)?'fail2':!step(0.04,60)?'funded':'paid');return out;}
 function propRate(){if(prRate===null){const r=propSim(9001,5000);prRate=r.filter(x=>x==='paid').length/r.length;}return prRate;}
-const PCAT={paid:'x10',funded:'up',fail2:'dn',fail:'blow'},PLV={fail:1,fail2:2,funded:3,paid:3};
 const prCount=()=>{const c={paid:0,funded:0,fail2:0,fail:0};prR.forEach(x=>c[x]++);return c;};
-const L6={n:6,title:()=>t('gq6'),
-  html(){prR=propSim(prSeed,100);const c=prCount(),p=propRate();
-    const leg=['fail','fail2','funded','paid'].map(x=>`<li class="bx" data-b="${PLV[x]}"><i class="cd" data-c="${PCAT[x]}"></i><span>${esc(t('il_pf_'+x))}</span><b>${c[x]}</b></li>`).join('');
-    const A=tip('il_pf_a_tip',`<div class="crh"><b>${esc(t('il_pf_all'))}</b></div><div class="crdots" id="pf-dots" aria-hidden="true">${'<i class="cd" data-c="eq"></i>'.repeat(100)}</div><ul class="crleg">${leg}</ul>`,'crg');
-    const B=`<div class="bx" data-b="4">`+tip('il_pf_b_tip',`<div class="crh"><b>${esc(t('il_pf_post'))}</b></div><div class="crdots" aria-hidden="true">${'<i class="cd" data-c="x10"></i>'.repeat(c.paid)}</div>
-      <p class="pfshow">${c.paid?esc(t('il_pf_shown',{n:c.paid})):esc(t('il_pf_none'))}</p><div class="pfhide"><p>${esc(t('il_pf_hidden',{n:100-c.paid}))}</p><div class="crdots" aria-hidden="true">${'<i class="cd" data-c="hid"></i>'.repeat(100-c.paid)}</div></div>`,'crg')+`</div>`;
+/* tier k holds the accounts that reached step k; in it, the ones that stop there change colour at beat k+1 */
+const PT=[x=>true,x=>x!=='fail',x=>x==='funded'||x==='paid',x=>x==='paid'];
+const PEND=[x=>x==='fail'?'blow':'',x=>x==='fail2'?'blow':'',x=>x==='paid'?'x10':'',x=>'x10'];
+function pfPaint(st,b){st.querySelectorAll('[data-pt]').forEach(d=>{const k=+d.dataset.pt;[...d.children].forEach(c=>{const x=prR[+c.dataset.i],e=PEND[k](x);c.dataset.c=k===3?'x10':b>k?(e||(k<2?'up':'eq')):'eq';});});}
+const L6={n:6,focus:(st,b)=>({el:b<=3?st.querySelector(`.pft[data-b="${b}"]`):st.querySelector(`.bx[data-b="${b}"]`),at:b>=1&&b<=3?1300:0}),
+  title:()=>t('gq6'),
+  html(){prR=propSim(prSeed,100);const c=prCount(),p=propRate(),idx=[...prR.keys()];
+    const tier=k=>{const ids=idx.filter(i=>PT[k](prR[i]));
+      return`<div class="pft bx" data-b="${k}"><div class="pft-h"><span>${esc(t('il_v6_t'+k))}</span><b>${ids.length}</b></div>
+        <div class="pft-d${k===3?' big':''}" data-pt="${k}" aria-hidden="true">${ids.map((i,j)=>`<i class="cd" data-i="${i}" style="--i:${j}"></i>`).join('')}${k===3&&!ids.length?'<span class="pf0">😶</span>':''}</div></div>`;};
     const buy=[1,5,10,20,50].map(n=>{const q=1-Math.pow(1-p,n);
       return tip('il_pf_buy_tip',`<span class="ilcl">${esc(t('il_pf_buy',{n}))}</span><span class="ilcb"><i data-w="${Math.max(2,q*100)}" style="width:2%"></i></span><b>${pctS(q)}</b>`,'ilcrow');}).join('');
-    return`<div class="crowd">${A}${B}</div>
-    <div class="bx" data-b="5"><p class="crct">${esc(t('il_pf_buy_t'))}</p><div class="ilcomp">${buy}</div><p class="small muted">${esc(t('il_pf_rules'))}</p>
-      <button type="button" class="btn alt crbtn" id="il-pshuffle">🎲 ${esc(t('il_pf_shuffle'))}</button></div>`;},
-  cap(b){const c=prCount(),p=propRate();
-    return[()=>t('il_s6_p'),()=>t('il_b6_1',{n:c.fail}),()=>t('il_b6_2',{n:c.fail2}),()=>t('il_b6_3',{paid:c.paid,funded:c.funded}),()=>t('il_pf_b_tip'),
-      ()=>t('il_s6_k',{paid:c.paid,p:pctS(p),n90:Math.ceil(Math.log(0.1)/Math.log(1-p))})][b]();},
-  apply(st,b,anim){reveal(st,b);setBars(st,2);const ds=$('pf-dots').children,col=(x,bb)=>bb>=PLV[x]?PCAT[x]:'eq';
-    if(anim&&b>=1&&b<=3){const ch=[];prR.forEach((x,i)=>{ds[i].dataset.c=col(x,b-1);if(PLV[x]===b)ch.push(i);});
-      for(let j=ch.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[ch[j],ch[r]]=[ch[r],ch[j]];}
-      const gap=Math.min(40,1400/Math.max(1,ch.length));ch.forEach((i,j)=>later(j*gap,()=>{ds[i].dataset.c=col(prR[i],b);}));}
-    else prR.forEach((x,i)=>{ds[i].dataset.c=col(x,b);});}};
+    const cards=Array.from({length:Math.min(c.paid,8)},()=>`<div class="pfc">✅ <b>${esc(t('il_v6_cert'))}</b></div>`).join('')||`<div class="pfc none">😶</div>`;
+    return`<div class="pfun">${[0,1,2,3].map(tier).join('')}</div>
+    <div class="bx pfpost" data-b="4"><div class="pfph"><div class="pfph-h">📱 ${esc(t('il_pf_post'))}</div>${cards}</div>
+      <div class="pfhid"><b>🙈 ${esc(t('il_v6_hid',{n:100-c.paid}))}</b><div class="crdots" aria-hidden="true">${'<i class="cd" data-c="hid"></i>'.repeat(100-c.paid)}</div></div></div>
+    <div class="bx" data-b="5"><p class="crct">${esc(t('il_pf_buy_t'))}</p><div class="ilcomp">${buy}</div>
+      <button type="button" class="btn alt crbtn" id="il-pshuffle">🎲 ${esc(t('il_pf_shuffle'))}</button></div>`+WHY(['il_s6_p','il_pf_rules','il_pf_a_tip','il_pf_b_tip']);},
+  cap(b){const c=prCount();
+    if(b===3&&!c.paid)return t('il_pf_none');
+    return t('il_v6_'+b,{n:b===1?c.fail:c.fail2,paid:c.paid,hid:100-c.paid});},
+  apply(st,b,anim){setBars(st,2);
+    if(anim&&b>=1&&b<=3){reveal(st,b-1);pfPaint(st,b-1);
+      const d=st.querySelector(`[data-pt="${b-1}"]`),ch=[...d.children].filter(x=>PEND[b-1](prR[+x.dataset.i])&&b-1<3);
+      const gap=Math.min(45,1100/Math.max(1,ch.length));ch.forEach((x,j)=>later(j*gap,()=>{x.dataset.c=PEND[b-1](prR[+x.dataset.i]);}));later(ch.length*gap,()=>pfPaint(st,b));
+      later(ch.length*gap+350,()=>{reveal(st,b);setBars(st,2);});}
+    else{reveal(st,b);pfPaint(st,b);setBars(st,2);}}};
 
 /* ----- lesson player ----- */
 const LS={1:L1,2:L2,3:L3,4:L4,5:L5,6:L6};
 let cur={i:0,b:0},seen={},onChange=()=>{};
 function enter(i,atEnd){const L=LS[i];stopAnim();if(L.flow){if(!fPath)fPath=['start'];cur={i,b:0};return;}cur={i,b:atEnd?L.n-1:0};if(cur.b===L.n-1)seen[i]=1;}
 function lessonHtml(i){
-  const L=LS[i],body=L.html(),cap=`<div class="bcap" id="il-cap" aria-live="polite"></div>`;
+  const L=LS[i],body=L.html(),cap=`<div class="bcap${L.flow?'':' stick'}" id="il-cap" aria-live="polite"></div>`;
   return`<p class="gkick">${esc(t('il_h',{i,n:NQ}))}</p><h2 id="gate-qt">${esc(L.title())}</h2>`+(L.flow?'':cap)+
     `<div class="stage s${i}" id="il-st">${body}</div>`+(L.flow?cap:`<div class="bdots" id="il-dots"></div>`)+`<p class="small muted ilhint">${esc(t(L.flow?'il_f_hint':'il_bt_hint'))}</p>`;}
 function updUI(){
   const L=LS[cur.i];if(!L)return;const c=$('il-cap');
   if(c){c.innerHTML=L.flow?L.cap():esc(L.cap(cur.b));c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}
   const d=$('il-dots');if(d&&!L.flow)d.innerHTML=Array.from({length:L.n},(_,j)=>`<button type="button" data-bj="${j}" aria-label="${esc(t('il_bj',{i:j+1,n:L.n}))}"${j===cur.b?' aria-current="step"':''}></button>`).join('');}
-function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();cur.b=b;if(b===L.n-1)seen[cur.i]=1;L.apply(st,b,anim);updUI();onChange();}
+function setBeat(b,anim){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();cur.b=b;if(b===L.n-1)seen[cur.i]=1;L.apply(st,b,anim);updUI();onChange();
+  if(L.focus){const f=L.focus(st,b);if(f&&f.el)later(anim?f.at||0:0,()=>{if(f.el.scrollIntoView)f.el.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});});}}
 function step(d){const L=LS[cur.i];if(!L||!$('il-st'))return false;if(L.flow)return fStep(d);const nb=cur.b+d;if(nb<0||nb>=L.n)return false;setBeat(nb,d>0);return true;}
 function canNext(){const L=LS[cur.i];return!(L&&L.flow&&fPath&&fOuts(fLast()).length>1);}
 function restage(){const L=LS[cur.i],st=$('il-st');if(!L||!st)return;hide();stopAnim();st.innerHTML=L.html();L.apply(st,cur.b,false);updUI();}
