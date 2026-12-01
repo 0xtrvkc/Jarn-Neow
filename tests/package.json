@@ -1,0 +1,18 @@
+{
+  "name": "jarn-neow-tests",
+  "version": "1.0.0",
+  "description": "Browser tests, accessibility and Lighthouse checks for Jarn Neow",
+  "scripts": {
+    "test": "playwright test",
+    "test:phone": "playwright test --project=phone-se",
+    "test:desktop": "playwright test --project=desktop",
+    "lighthouse": "node lighthouse.js",
+    "serve": "node serve.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "lighthouse": "^13.6.0"
+  },
+  "private": true
+}

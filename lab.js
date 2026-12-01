@@ -18,7 +18,7 @@ l_dir:"Trade direction",dir_both:"Buy and sell",dir_long:"Buy only",dir_short:"S
 l_preset:"Start from a preset",pre_pick:"Choose a preset…",pre_ma:"EMA 20 / 50 cross",pre_rsi:"RSI leaves 30 / 70",pre_bbrev:"Bollinger Bands reversal",pre_bbbrk:"Bollinger Bands breakout",pre_macd:"MACD crosses its signal line",
 pre_stoch:"Stochastic cross from oversold",pre_don:"20-candle breakout (Donchian)",pre_pull:"Pullback in an uptrend (EMA 20 above EMA 200)",pre_adx:"+DI / −DI cross with ADX above 25",pre_engulf:"Engulfing candle with the EMA 200 trend",
 r_buy:"Buy when all of these are true",r_sell:"Sell when all of these are true",r_add:"Add a condition",r_del:"Remove this condition",r_mode:"Sell rule",r_mirror:"Mirror of the buy rule",r_own:"Its own conditions",
-r_num:"a number",r_value:"Value",r_out:"Line",r_none:"No conditions yet: this side never trades.",r_max:"Up to 4 conditions on each side.",
+r_num:"a number",r_value:"Value",r_op:"How it compares",r_cmp:"Compared with",r_out:"Line",r_none:"No conditions yet: this side never trades.",r_max:"Up to 4 conditions on each side.",
 r_sum_buy:"Buys when {x}.",r_sum_sell:"Sells when {x}.",r_and:" and ",r_hint:"Signals are read when a candle closes. The mirrored sell rule flips each condition: crosses above becomes crosses below, RSI 30 becomes 70, lower band becomes upper band.",
 op_xa:"crosses above",op_xb:"crosses below",op_gt:"is above",op_lt:"is below",op_bull:"appears (bullish)",op_bear:"appears (bearish)",op_any:"appears",
 g_price:"Price",g_avg:"Moving averages",g_band:"Bands and channels",g_osc:"Oscillators",g_trend:"Trend strength",g_vol:"Volatility",g_pat:"Candlestick patterns",
@@ -84,7 +84,7 @@ l_dir:"ทิศทางการเทรด",dir_both:"ทั้งซื้�
 l_preset:"เริ่มจากชุดสำเร็จรูป",pre_pick:"เลือกชุดสำเร็จรูป…",pre_ma:"EMA 20 / 50 ตัดกัน",pre_rsi:"RSI ออกจาก 30 / 70",pre_bbrev:"Bollinger Bands กลับตัว",pre_bbbrk:"Bollinger Bands Breakout",pre_macd:"MACD ตัดเส้น Signal",
 pre_stoch:"Stochastic ตัดกันจากโซน Oversold",pre_don:"Breakout 20 แท่ง (Donchian)",pre_pull:"ย่อตัวในขาขึ้น (EMA 20 อยู่เหนือ EMA 200)",pre_adx:"+DI / −DI ตัดกัน และ ADX เหนือ 25",pre_engulf:"แท่ง Engulfing ตามเทรนด์ EMA 200",
 r_buy:"ซื้อเมื่อทุกข้อด้านล่างเป็นจริง",r_sell:"ขายเมื่อทุกข้อด้านล่างเป็นจริง",r_add:"เพิ่มเงื่อนไข",r_del:"ลบเงื่อนไขนี้",r_mode:"กฎขาย",r_mirror:"กลับด้านจากกฎซื้อ",r_own:"ตั้งเงื่อนไขเอง",
-r_num:"ตัวเลข",r_value:"ค่า",r_out:"เส้น",r_none:"ยังไม่มีเงื่อนไข ฝั่งนี้จึงไม่เทรด",r_max:"ตั้งได้สูงสุดฝั่งละ 4 เงื่อนไข",
+r_num:"ตัวเลข",r_value:"ค่า",r_op:"เงื่อนไขการเทียบ",r_cmp:"เทียบกับ",r_out:"เส้น",r_none:"ยังไม่มีเงื่อนไข ฝั่งนี้จึงไม่เทรด",r_max:"ตั้งได้สูงสุดฝั่งละ 4 เงื่อนไข",
 r_sum_buy:"ซื้อเมื่อ {x}",r_sum_sell:"ขายเมื่อ {x}",r_and:" และ ",r_hint:"อ่านสัญญาณตอนแท่งเทียนปิด กฎขายแบบกลับด้านจะพลิกทุกเงื่อนไข: ตัดขึ้นกลายเป็นตัดลง RSI 30 กลายเป็น 70 กรอบล่างกลายเป็นกรอบบน",
 op_xa:"ตัดขึ้นเหนือ",op_xb:"ตัดลงใต้",op_gt:"อยู่เหนือ",op_lt:"อยู่ใต้",op_bull:"เกิดขึ้น (ขาขึ้น)",op_bear:"เกิดขึ้น (ขาลง)",op_any:"เกิดขึ้น",
 g_price:"ราคา",g_avg:"เส้นค่าเฉลี่ย",g_band:"กรอบและช่องราคา",g_osc:"ออสซิลเลเตอร์",g_trend:"ความแรงของเทรนด์",g_vol:"ความผันผวน",g_pat:"รูปแบบแท่งเทียน",
@@ -415,12 +415,12 @@ function xParams(side,k,w,x,hide){const r=IR.byId[x.id],id=f=>`lc-${side}-${k}-$
   return h;}
 function condHTML(side,k,c){
   const r=IR.byId[c.a.id],id=f=>`lc-${side}-${k}-${f}`;
-  let h=`<div class="cond" data-tip="lab:cond" data-side="${side}" data-k="${k}"><div class="crow"><select id="${id('a-id')}" class="txt" data-c="a.id" aria-label="${esc(t('r_buy'))} ${k+1}">${indOpts(c.a.id,true)}</select>`+
+  let h=`<div class="cond" data-tip="lab:cond" data-side="${side}" data-k="${k}"><div class="crow"><select id="${id('a-id')}" class="txt" data-c="a.id" aria-label="${esc(t(side==='sell'?'r_sell':'r_buy'))} ${k+1}">${indOpts(c.a.id,true)}</select>`+
     `<button type="button" class="cdel" data-cdel="1" aria-label="${esc(t('r_del'))}" title="${esc(t('r_del'))}">×</button></div>`+xParams(side,k,'a',c.a);
   const ops=r.kind==='pat'?r.dirs:['xa','xb','gt','lt'];
-  h+=`<select id="${id('op')}" class="txt" data-c="op">${ops.map(o=>opt(o,c.op,t('op_'+o))).join('')}</select>`;
+  h+=`<select id="${id('op')}" class="txt" data-c="op" aria-label="${esc(t('r_op'))} ${k+1}">${ops.map(o=>opt(o,c.op,t('op_'+o))).join('')}</select>`;
   if(r.kind!=='pat'){const num=c.b.num!==undefined;
-    h+=`<select id="${id('b-t')}" class="txt" data-c="b.t">${opt('num',num?'num':'',t('r_num'))}${indOpts(num?'':c.b.id,false)}</select>`;
+    h+=`<select id="${id('b-t')}" class="txt" data-c="b.t" aria-label="${esc(t('r_cmp'))} ${k+1}">${opt('num',num?'num':'',t('r_num'))}${indOpts(num?'':c.b.id,false)}</select>`;
     if(num)h+=`<div class="cps"><label for="${id('b-num')}">${esc(t('r_value'))}<input id="${id('b-num')}" class="txt${bad[id('b-num')]?' bad':''}" type="number" inputmode="decimal" step="any" value="${c.b.num}" data-c="b.num" data-min="-1e12" data-max="1e12"></label></div>`;
     else h+=xParams(side,k,'b',c.b,c.b.id===c.a.id);}
   return h+`</div>`;}

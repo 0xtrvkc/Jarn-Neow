@@ -209,6 +209,7 @@ lab.js                       the gold playground tab, loaded the first time it o
 lab-worker.js                the playground's background worker: gold data, candles and fills
 lab-ind.js                   the playground's indicators, candlestick patterns and rule engine (shared by the page and the worker)
 sw.js                        service worker: offline use and instant return visits
+map.html                     the Forex Survival Map: the whole route on one page, printable as an A0 poster (self-contained)
 fonts/                       the app's fonts (SIL Open Font License; licences included)
 sprites/                     animated pixel sprites for Beginner mode (16 frames each, 90 ms per frame)
 icon.svg, icon-180.png       site icons
@@ -217,12 +218,16 @@ data/gold/index.json         available months, bar counts and the contract-roll 
 data/gold/YYYY-MM.bin        1-minute gold bars, one compressed file per month
 tools/build_gold_data.py     rebuilds data/gold from a 1-minute OHLC parquet file
 tools/check_indicators.py    checks every playground indicator against TA-Lib
+tools/build_map.py           rebuilds map.html from tools/map/map.src.html (edit the source, then run it)
+tests/                       browser tests, accessibility scans and Lighthouse (not deployed; see tests/README.md)
 README.md                    this file
 LICENSE                      MIT licence for the code
 data/gold/README.md          where the gold data comes from and its terms
 ```
 
 The app itself has no build step and no dependencies. Edit `index.html` or `expert.js` and refresh. After changing `expert.js`, update `EXPERT_V` in `index.html` (any new value, for example the first 8 characters of the file's SHA-1) so browsers fetch the new copy. After changing `lab.js`, `lab-ind.js` or `lab-worker.js`, update `LAB_V` the same way.
+
+To check a change, run the tests (`cd tests && npm install && npm test`). They click every start-up route in both languages, scan each screen for accessibility problems and check the layout on phones and desktop. See `tests/README.md`.
 
 To rebuild or extend the gold data (needs Python with `pyarrow` and `numpy`):
 

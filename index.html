@@ -4099,7 +4099,7 @@ function loadDesk(){
     sc.onerror=()=>{deskLoading=null;if(main)main.innerHTML=`<div class="errnote">${esc(t('desk_load_err'))}</div>`;fail(new Error('expert.js'));};document.head.appendChild(sc);});
   return deskLoading;}
 /* ----- the gold playground (an Expert tab) lives in lab.js and lab-worker.js, loaded the first time the tab opens ----- */
-const LAB_V='3b36b4b9';
+const LAB_V='c4e3cd82';
 const labReady=()=>typeof LAB!=='undefined';
 let labLoading=null;
 function loadLab(){
