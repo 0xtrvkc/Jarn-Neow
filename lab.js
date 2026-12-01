@@ -506,7 +506,7 @@ function periods(){
     <div class="labrun"><button type="button" class="btn${btOk?' alt':''}" data-lrun="bt"${blocked?' disabled':''}>${esc(t(R.bt&&R.bt.wsig===wsig?'rerun_bt':'run_bt'))}</button>
     <button type="button" class="btn${btOk?'':' alt'}" data-lrun="fw"${blocked||!btOk?' disabled':''}>${esc(t('run_fw'))}</button>
     <span class="small muted" id="lab-status" aria-live="polite">${R.busy?esc(R.prog):!btOk&&!R.busy?esc(t('fw_need')):''}</span></div>
-    ${ss==='seen'?`<p class="warnnote" style="margin:.7rem 0 0">${esc(t('lock_seen'))}</p>`:ss==='on'?`<p class="small" style="margin:.7rem 0 0">🔒 ${esc(t('lock_on'))}</p>`:''}
+    ${ss==='seen'?`<p class="warnnote" style="margin:.7rem 0 0">${esc(t('lock_seen'))}</p>`:ss==='on'?`<p class="small" style="margin:.7rem 0 0">${typeof ic==='function'?ic('lock'):''} ${esc(t('lock_on'))}</p>`:''}
     ${R.err?`<p class="errnote" style="margin:.7rem 0 0">${esc(R.err)}${R.err!==t('e_inputs')&&window.__fbErr?window.__fbErr('gold-run'):''}</p>`:''}`;}
 
 /* ---------- results ---------- */

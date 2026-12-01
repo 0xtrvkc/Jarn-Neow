@@ -748,7 +748,7 @@ function mdWalk(el,inCard){
     else if(cl.contains('btavail'))s+=MD.quote('**'+tt(n.querySelector('.btav-t b'))+'** ('+tt(n.querySelector('.btav-t span'))+')\n'+tt(n.querySelector('.btav-s')));
     else if(tg==='DETAILS')n.querySelectorAll('p').forEach(p=>{s+=MD.p(labeled(p));});
     else if(tg==='OL'&&cl.contains('plan-list'))s+=mdPlan(n);
-    else if(tg==='P'){const x=tt(n);if(x)s+=n.matches('.warnnote,.errnote')?MD.quote('⚠ '+x):MD.p(x);}
+    else if(tg==='P'){const x=tt(n);if(x)s+=n.matches('.warnnote,.errnote')?MD.quote(tx('Note: ','หมายเหตุ: ')+x):MD.p(x);}
     else if(tg==='UL'||tg==='OL')s+=MD.list([...n.children].map(tt));
     else if(cl.contains('card')){s+=mdWalk(n,true);const h3=n.querySelector(':scope > h3');if(h3){let f='';try{f=mdExtra(tt(h3));}catch(e){console.error('md extra',tt(h3),e);}if(f)s+=f;}}
     else s+=mdWalk(n,inCard);}
@@ -886,7 +886,7 @@ function mdReport(){
   md+=MD.quote(tx('A risk report for one trading strategy: how likely the account is to survive, how deep the falls can get and what size keeps the risk acceptable. It is not a profit forecast and not financial advice.','รายงานความเสี่ยงของกลยุทธ์เทรดหนึ่งระบบ: โอกาสที่พอร์ตจะรอด พอร์ตอาจลดลงลึกแค่ไหน และขนาดไม้ที่ทำให้ความเสี่ยงอยู่ในระดับรับได้ ไม่ใช่การทำนายกำไร และไม่ใช่คำแนะนำทางการเงิน'));
   md+=MD.kv([['Generated',S.local],['App','Jarn Neow, Expert mode ('+MD.appUrl()+')'],['Strategy type',name+' ('+t(st==='fixed'?'st_fixed_d':st==='grid'?'st_grid_d':'st_nostop_d')+')'],['Language',LANG==='th'?'ไทย':'English'],
     ['Testing done',gk?t('gate_'+gk+'_t'):'not answered']],['Report','Detail']);
-  if(errs)md+=MD.quote('⚠ '+errs+' '+tx('The last valid values were used.','ใช้ค่าล่าสุดที่ถูกต้องแทน'));
+  if(errs)md+=MD.quote(tx('Note: ','หมายเหตุ: ')+errs+' '+tx('The last valid values were used.','ใช้ค่าล่าสุดที่ถูกต้องแทน'));
   md+=MD.h(2,tx('At a glance','สรุปสั้น'))+mdGlance();
   md+=MD.h(2,tx('Inputs','ค่าที่ใส่'))+mdInputs()+'\n';
   if(gk)md+=MD.h(2,tx('Testing status','สถานะการทดสอบ'))+MD.p('**'+t('gate_'+gk+'_t')+'** '+t('gate_'+gk+'_p'))+(gk!=='ok'?MD.list([1,2,3].map(i=>t('gate_'+gk+'_'+i))):'');

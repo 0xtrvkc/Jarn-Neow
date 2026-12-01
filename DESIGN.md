@@ -48,6 +48,7 @@ A dark trading terminal. Restrained, dense, exact.
 - **Lessons (gate):** one beat per screen. The stage shrinks (narrower first, then evenly to no less than 70%) so the whole beat fits a 375×667 phone; the caption and buttons never scale. The bottom bar is a large Continue with a small ‹ back; at the end it names the next illusion.
 - **Results:** verdict first, plan second, details after. Example values are always marked (badge plus dashed outline).
 - Side gutter 16px on phones, no horizontal page scroll.
+- **No emoji.** Pictures in the app are line icons from the one sprite at the top of `<body>` (`ic('name')` in HTML, `<use href="#i-name">` inside a chart). They take the text colour. Text strings carry no emoji; plain marks like ✓ ✕ › are fine.
 
 ## Browser surfaces
 
