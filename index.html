@@ -1396,6 +1396,11 @@ html.noanim .gwc-p{transition:none}
     <div class="takeaway"><button type="button" class="btn" id="md-play" data-i18n="md_dl_play"></button><button type="button" class="btn alt" id="share-btn" data-i18n="share"></button><button type="button" class="btn alt" id="md-play-copy" data-i18n="md_copy"></button></div>
     <p class="small muted mdnote" data-i18n="md_play_note"></p>
   </div>
+  <div class="card mapcard">
+    <h2 class="hh"><span data-i18n="map_title"></span></h2>
+    <p data-i18n="map_text"></p>
+    <a class="btn" href="map.html" data-map data-i18n="map_btn"></a>
+  </div>
   <div class="card" id="deeper"></div>
   <div class="card nudge">
     <span class="spr" data-slot="nudge" data-s="spirit_hand" aria-hidden="true"></span><p data-i18n="nudge_desk"></p>
@@ -1494,6 +1499,7 @@ html.noanim .gwc-p{transition:none}
 <footer>
   <div class="fspr" aria-hidden="true"><span class="spr" data-slot="foot1" data-s="prayer_beads" aria-hidden="true"></span><span class="spr" data-slot="foot2" data-s="voodoo_doll" aria-hidden="true"></span><span class="spr" data-slot="foot3" data-s="amulet_cursed" aria-hidden="true"></span></div>
   <p data-i18n="disclaimer"></p>
+  <p><a class="link" href="map.html" data-map data-i18n="map_foot"></a></p>
   <p><button type="button" class="link" id="regate" data-i18n="regate"></button></p>
   <p><button type="button" class="link" id="tour-again" data-i18n="tu_again"></button></p>
   <p><button type="button" class="link" data-fb-open="footer" data-i18n="fb_foot"></button></p>
@@ -2840,6 +2846,9 @@ Object.assign(I18N.th,{
 
 sc_bt_can:["สนามทดลองทองคำ","แท็บแยกในโหมดผู้เชี่ยวชาญ สร้างกฎเข้าเทรดจากอินดิเคเตอร์ 33 ตัวและรูปแบบแท่งเทียน 11 แบบ (สูตรของ TA-Lib) พร้อม Stop และเป้ากำไร บนแท่งเทียนตั้งแต่ 1 นาทีถึงรายวัน ทดสอบย้อนหลังกับราคาทองจริงราย 1 นาที 16 ปี แล้วรันกฎเดิมโดยไม่แก้อีกหนึ่งครั้งกับเดือนที่ต่อจากนั้น (Walk-forward) เพื่อดูว่าผลยังอยู่ได้กับข้อมูลที่ไม่ได้จูนหรือไม่"]
 });
+/* Survival map page (map.html): the whole route on one page, printable as an A0 poster */
+Object.assign(I18N.en,{map_title:"The Forex Survival Map",map_text:"The whole route on one page: every question, every lesson and the six illusions, with the same moving pictures. Read it on screen or print it as an A0 poster.",map_btn:"Open the map",map_foot:"Forex Survival Map (printable A0 poster)"});
+Object.assign(I18N.th,{map_title:"แผนที่เอาตัวรอดในตลาด Forex",map_text:"ทั้งเส้นทางในหน้าเดียว: ทุกคำถาม ทุกบทเรียน และภาพลวงตา 6 แบบ พร้อมภาพเคลื่อนไหวแบบเดียวกับในแอป อ่านบนจอ หรือพิมพ์เป็นโปสเตอร์ A0 ก็ได้",map_btn:"เปิดแผนที่",map_foot:"แผนที่เอาตัวรอดในตลาด Forex (โปสเตอร์ A0 พิมพ์ได้)"});
 /* UX review round (Nov 2026): plain words, example labels, animation switch */
 Object.assign(I18N.en,{
 anim:"Animations",
@@ -4489,6 +4498,7 @@ $('gate-sq').addEventListener('click',e=>{if(e.target.closest('[data-rdgo]'))clo
   /* the six illusions, on request from the summary: they go in before it */
   else if(e.target.closest('[data-gill]')){const at=seq.length-1;withIll=true;buildSeq();goStep(at);}});
 $('regate').addEventListener('click',openGate);
+document.querySelectorAll('[data-map]').forEach(a=>a.addEventListener('click',()=>{a.href='map.html?lang='+(document.documentElement.dataset.lang==='th'?'th':'en');}));
 
 /* ----- animations: on by default, off by default for people who asked their device for less motion; the choice is remembered ----- */
 function setAnim(on,save){root.classList.toggle('noanim',!on);document.querySelectorAll('.animbtn').forEach(b=>b.setAttribute('aria-pressed',String(on)));if(save)store.set('jn_anim',on?'1':'0');}
