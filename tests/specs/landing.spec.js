@@ -1,0 +1,52 @@
+// The landing page (landing.html): animations always loop, Pause stops them, both languages, links carry the language.
+const { test, expect } = require('@playwright/test');
+const { watchErrors, expectNoSideScroll, expectAccessible } = require('./helpers');
+
+for (const lang of ['en', 'th']) {
+  test(`landing ${lang}`, async ({ page }) => {
+    // reduced motion is on, and the page must animate anyway
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const e = watchErrors(page);
+    await page.goto(`/landing.html?lang=${lang}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('h1')).toBeVisible();
+
+    // the hero chart keeps drawing while it's on screen: its caption moves on
+    await page.locator('#fan').scrollIntoViewIfNeeded();
+    const cap = page.locator('#fan-alive');
+    const first = await cap.textContent();
+    await expect.poll(() => cap.textContent(), { timeout: 4000 }).not.toBe(first);
+    expect(await page.locator('.marq .track').evaluate(el => getComputedStyle(el).animationName)).toBe('marq');
+
+    // Pause freezes it, Play starts it again
+    await page.click('#pause');
+    await expect(page.locator('#pause')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.locator('.marq .track').evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused');
+    const held = await cap.textContent();
+    await page.waitForTimeout(700);
+    expect(await cap.textContent()).toBe(held);
+    await page.click('#pause');
+    await expect(page.locator('#pause')).toHaveAttribute('aria-pressed', 'false');
+
+    // links open the app and the map in this language
+    await expect(page.locator('.hero a[data-app]')).toHaveAttribute('href', `./#l=${lang}`);
+    await expect(page.locator('.hero a[data-map]')).toHaveAttribute('href', `map.html?lang=${lang}`);
+    await expect(page.locator('.mode.desk a[data-app]')).toHaveAttribute('href', `./#l=${lang}&m=desk`);
+
+    await expectNoSideScroll(page);
+    // scan the settled page: every section shown, every animation on its resting frame
+    await page.evaluate(() => document.querySelectorAll('.rv').forEach(x => x.classList.add('in')));
+    await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
+    await expectAccessible(page);
+    e.check();
+  });
+}
+
+test('landing language switch is remembered for the app', async ({ page }) => {
+  await page.goto('/landing.html?lang=en');
+  await page.click('[data-setlang=th]');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'th');
+  await expect(page.locator('h1')).toContainText('จะรอดไหม');
+  expect(await page.evaluate(() => localStorage.getItem('sfx_lang'))).toBe('th');
+  await expect(page.locator('.hero a[data-app]')).toHaveAttribute('href', './#l=th');
+});

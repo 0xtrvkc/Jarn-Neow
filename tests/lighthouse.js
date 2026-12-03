@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('@playwright/test');
 
 const PORT = 4174, BASE = `http://localhost:${PORT}`;
-const PAGES = { app: '/', map: '/map.html' };
+const PAGES = { app: '/', map: '/map.html', landing: '/landing.html' };
 const OUT = path.join(__dirname, 'lighthouse-reports');
 const MIN = +process.env.MIN || 0;
 

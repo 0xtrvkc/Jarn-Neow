@@ -209,6 +209,7 @@ lab.js                       the gold playground tab, loaded the first time it o
 lab-worker.js                the playground's background worker: gold data, candles and fills
 lab-ind.js                   the playground's indicators, candlestick patterns and rule engine (shared by the page and the worker)
 sw.js                        service worker: offline use and instant return visits
+landing.html                 landing page: what the app does, with looping animations (Pause button stops them)
 map.html                     the Forex Survival Map: the whole route on one page, printable as an A0 poster (self-contained)
 fonts/                       the app's fonts (SIL Open Font License; licences included)
 sprites/                     animated pixel sprites for Beginner mode (16 frames each, 90 ms per frame)
