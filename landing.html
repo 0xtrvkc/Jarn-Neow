@@ -534,6 +534,8 @@ footer p{margin:0;max-width:60em}
 (function(){
 'use strict';
 document.documentElement.classList.add('js');
+/* remembered, so the site's front door opens the app straight away next time */
+try{localStorage.setItem('jn_landing','1')}catch(e){}
 
 /* ---------------- words ---------------- */
 var T={

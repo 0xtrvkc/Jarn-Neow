@@ -50,3 +50,31 @@ test('landing language switch is remembered for the app', async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem('sfx_lang'))).toBe('th');
   await expect(page.locator('.hero a[data-app]')).toHaveAttribute('href', './#l=th');
 });
+
+test('front door: a first visit to the bare address shows the landing page, once', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/landing\.html$/);
+  await expect(page.locator('h1')).toBeVisible();
+  // the landing page is remembered, so the bare address now opens the app
+  await page.goto('/');
+  await expect(page).not.toHaveURL(/landing/);
+  await expect(page.locator('#gate, .gate').first()).toBeAttached();
+});
+
+test('front door: shared links and returning visitors go straight to the app', async ({ page }) => {
+  await page.goto('/#l=th');
+  await expect(page).not.toHaveURL(/landing/);
+  const p2 = await page.context().newPage();
+  await p2.addInitScript(() => { try { localStorage.setItem('jn_tour', '1'); } catch (e) {} });
+  await p2.goto('/');
+  await expect(p2).not.toHaveURL(/landing/);
+});
+
+test('the app footer links to the landing page in the current language', async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem('jn_gate', JSON.stringify({ has: 'yes', own: 'yes', bt: 'yes', ft: 'yes' })); localStorage.setItem('jn_tour', '1'); } catch (e) {} });
+  await page.goto('/#l=th');
+  const a = page.locator('a[data-landing]');
+  await expect(a).toHaveText('จารย์เหนียวทำอะไรได้บ้าง');
+  await a.evaluate(el => el.click());
+  await expect(page).toHaveURL(/landing\.html\?lang=th$/);
+});
