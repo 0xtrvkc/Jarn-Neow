@@ -216,6 +216,10 @@ const CARDS=[
   en:'Adding to losers or doubling the lot wins often and loses rarely, but the rare loss is the whole account. A 90%+ win rate with smooth equity is the classic sign. Expert mode can stress-test a grid with your settings.',
   th:'เปิดเพิ่มตอนแพ้หรือเบิ้ลล็อต ชนะบ่อย แพ้นานๆ ที แต่แพ้ทีเดียวคือทั้งพอร์ต วินเรท 90% ขึ้นไปกับกราฟพอร์ตเรียบๆ คืออาการคลาสสิก โหมดโปรทดสอบ Grid ด้วยค่าของเจ้าได้',
   c:['a:x_grid','f:blow']},
+ {id:'stuck',k:['losing position','losing trade','floating loss','in the red','underwater','stuck in a trade','trade is negative','position is negative','position in loss','how to fix my trade','recover my trade','ติดลบ','ติดดอย','ไม้ติดลบ','ออเดอร์ติดลบ','โพสิชั่นติดลบ','ถือขาดทุน','แก้พอร์ต','แก้ออเดอร์','กู้พอร์ต','ขาดทุนลอย'],w:['negative','fix','recover','ลบ','ดอย','แก้'],
+  en:'I can\'t tell you what to do with an open trade: that would be a trade call. What I can do is the honest question first: if price keeps going against you, how much of the account goes? The usual "fixes" (moving or removing the stop, adding to the loser, waiting for it to come back) all make that number bigger. Decide your exit on today\'s numbers, not on the hope that it returns.',
+  th:'ข้าบอกไม่ได้ว่าไม้ที่เปิดอยู่ควรทำยังไง เพราะนั่นคือการบอกจังหวะเทรด แต่ข้าถามคำถามที่ต้องตอบก่อนได้: ถ้าราคายังวิ่งสวนต่อ พอร์ตจะหายไปเท่าไร? วิธี "แก้ไม้" ที่คนชอบใช้ ทั้งเลื่อนหรือเอา SL ออก ถัวเพิ่ม หรือรอให้ราคากลับ ล้วนทำให้ตัวเลขนั้นใหญ่ขึ้น ตัดสินจุดออกจากตัวเลขวันนี้ ไม่ใช่จากความหวังว่าราคาจะกลับมา',
+  c:[{id:'f:blow',en:'How much could this trade cost me?',th:'ไม้นี้เสียได้สูงสุดเท่าไร?'},'card:mart','card:nosl']},
  {id:'nosl',k:['no stop','no sl','without stop','without sl','never use stop','ไม่ตั้ง sl','ไม่ตั้งsl','ไม่ใส่ sl','ไม่มี sl','ไม่ตั้งสต็อป','ไม่คัท','ไม่คัทลอส','ลากยาว','ไม่ตัดขาดทุน','ไม่ตั้งสตอป'],w:['hold','ถือยาว'],
   en:'Without a stop, the risk on every trade is the whole account. It feels safe because most trades come back. The one that doesn\'t decides everything.',
   th:'ไม่ตั้ง SL ความเสี่ยงทุกไม้คือทั้งพอร์ต รู้สึกปลอดภัยเพราะส่วนใหญ่ราคากลับมา แต่ไม้เดียวที่ไม่กลับมาคือตัวตัดสินทุกอย่าง',
@@ -536,7 +540,7 @@ chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)
 const MAIN=()=>[C('m_claim','f:claim',{main:1}),C('m_blow','f:blow',{main:1}),C('m_size','f:size'),C('m_prop','f:prop'),C('m_topics','topics'),C('m_app','a:calc')];
 const TOPICS=()=>[C('t_wr','card:wr'),C('t_rr','card:rr'),C('t_mart','card:mart'),C('t_nosl','card:nosl'),C('t_streak','card:streak'),C('t_scam','card:scam'),C('t_bt','card:bt'),C('t_ready','a:ready')];
 const nameOf=id=>{const m={'f:claim':'m_claim','f:blow':'m_blow','f:size':'m_size','f:prop':'m_prop','a:calc':'m_app','a:app':'app_l','a:x':'w_x','a:ready':'t_ready','a:fb':'m_fb','card:wr':'t_wr','card:rr':'t_rr','card:dd':'t_dd','card:mart':'t_mart','card:nosl':'t_nosl','card:lev':'t_lev','card:streak':'t_streak','card:scam':'t_scam','card:bt':'t_bt','sig':'sig_c1'};return m[id];};
-const CARD_NAMES={edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],lev:['Leverage','Leverage']};
+const CARD_NAMES={edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],stuck:['A trade in loss','ไม้ที่ติดลบ'],lev:['Leverage','Leverage']};
 function chipFor(id){
   if(id==='menu')return C('m_menu','menu');
   if(id==='a:x_grid')return C('b_go_x','a:x_grid');if(id==='a:x_nostop')return C('b_go_ns','a:x_nostop');
@@ -578,7 +582,13 @@ function heard(raw){
   else say([P(L('miss1')),P(L('menu'))],MAIN());}
 let lastMiss='';
 
-$('cx-in').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim();if(!v)return;q.value='';push('u',P(v.slice(0,300)));heard(v);});
+/* the reply follows the language of what was typed: any Thai letter means Thai; English words mean English;
+   numbers, pair names and units alone ("1000 0.1 xauusd 50 pips") keep the current language */
+const UNIT=new RegExp('\\b(?:'+Object.keys(SYM).join('|')+'|gold|lots?|sl|tp|pips?|points?|usd|thb|rr|r|k|x|wr|ea)\\b','gi');
+function langOf(raw){if(isThai(raw))return'th';const w=raw.toLowerCase().replace(UNIT,' ').match(/[a-z]{2,}/g);return w&&w.join('').length>=3?'en':null;}
+$('cx-in').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim();if(!v)return;q.value='';
+  const lg=langOf(v);if(lg&&lg!==LG())A.setLang(lg,true);
+  push('u',P(v.slice(0,300)));heard(v);});
 
 /* ================= what each choice does ================= */
 function act(v,fromChip,x){
@@ -589,7 +599,7 @@ function act(v,fromChip,x){
   if(v.startsWith('f:')){startFlow(v,x||{});return;}
   if(v.startsWith('card:')){endFlow();const c=CARDS.find(k=>k.id===v.slice(5));if(!c)return;
     let t=c[LG()];if(t.includes('{p7}'))t=t.replace('{p7}',pct(streakP(7,200,0.5)));
-    say([P(t)],c.c.includes('main')?MAIN():c.c.map(chipFor).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
+    say([P(t)],c.c.includes('main')?MAIN():c.c.map(o=>typeof o==='object'?C('x',o.id,{x:o[LG()]}):chipFor(o)).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
   if(v==='sig'){endFlow();say([P(L('sig'))],[C('sig_c1','f:size',{main:1}),C('sig_c2','card:sigs'),C('m_menu','menu')]);return;}
   if(v==='greet'){say([P(L('greet'))],MAIN());return;}
   if(v==='thanks'){say([P(L('thanks'))],MAIN());return;}

@@ -63,6 +63,19 @@ test('a blown account in Thai: risk per trade from lot, stop and balance', async
   e.check();
 });
 
+test('the reply follows the language typed: mixed Thai and English is Thai', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page, 'en');
+  await say(page, 'position ของฉันติดลบ จะแก้อย่างไรดี');
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'th');
+  await expect(lastBot(page)).toHaveAttribute('lang', 'th');
+  await expect(lastBot(page)).toContainText('ข้าบอกไม่ได้ว่าไม้ที่เปิดอยู่ควรทำยังไง');   // a trade in loss: no call, the risk question instead
+  await say(page, 'I got liquidated but I am disciplined');
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'en');
+  await expect(lastBot(page)).toHaveAttribute('lang', 'en');
+  e.check();
+});
+
 test('typed questions: topics, numbers in one message, trade calls refused, honest fallback', async ({ page }) => {
   const e = watchErrors(page);
   await fresh(page);
@@ -72,8 +85,13 @@ test('typed questions: topics, numbers in one message, trade calls refused, hone
   await expect(lastBot(page)).toContainText("I don't call trades");
   await say(page, 'someone has 80% win rate over 15 trades, legit?');
   await expect(lastBot(page)).toContainText('wins next to their losses');   // win rate and trades were read from the message
-  await say(page, 'ทองจะขึ้นไหม');                                         // a trade call inside a check is still refused (Thai, read in any language)
-  await expect(lastBot(page)).toContainText("I don't call trades");
+  await say(page, 'ทองจะขึ้นไหม');                                         // a trade call inside a check is still refused; Thai typing switches to Thai
+  await expect(lastBot(page)).toContainText('ข้าไม่บอกจังหวะเทรด');
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'th');
+  await say(page, '1000 0.1 50');                                          // numbers alone keep the language
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'th');
+  await say(page, 'menu please');                                          // English words switch back to English
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'en');
   await say(page, 'qwzx plorp');
   await expect(page.locator('#cx-log')).toContainText("didn't catch that");
   await say(page, 'zzzz vvvv');

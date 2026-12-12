@@ -23,7 +23,7 @@ The interface is in **English and Thai (ไทย)**. Switch with the EN / ไ�
 
 A first visit opens a chat with Jarn Neow, the app's shaman, before anything else. It is a **scripted guide, not AI**: every answer is written in `chat.js`, the numbers come from the same maths as the calculators, and nothing typed leaves the browser.
 
-- **Tap or type.** Most of the talk is tapping reply buttons; typing works as a fallback, in English or Thai (Thai digits, slang like "พอร์ตแตก" and text typed with the wrong keyboard layout are understood).
+- **Tap or type.** Most of the talk is tapping reply buttons; typing works as a fallback, in English or Thai (Thai digits, slang like "พอร์ตแตก" and text typed with the wrong keyboard layout are understood). The reply follows what you type: any Thai in the message (even mixed with English, like "position ของฉันติดลบ") switches the app to Thai, plain English switches it to English, and numbers or pair names alone keep the current language.
 - **Four guided checks:**
   - someone's results look too good (Wilson range on their win rate, break-even, survivorship);
   - why an account blew up (risk per trade from balance, lot and stop, losing streaks, averaging down);
