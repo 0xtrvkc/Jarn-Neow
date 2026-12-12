@@ -220,7 +220,7 @@ const CARDS=[
   en:'I can\'t tell you what to do with an open trade: that would be a trade call. What I can do is the honest question first: if price keeps going against you, how much of the account goes? The usual "fixes" (moving or removing the stop, adding to the loser, waiting for it to come back) all make that number bigger. Decide your exit on today\'s numbers, not on the hope that it returns.',
   th:'ข้าบอกไม่ได้ว่าไม้ที่เปิดอยู่ควรทำยังไง เพราะนั่นคือการบอกจังหวะเทรด แต่ข้าถามคำถามที่ต้องตอบก่อนได้: ถ้าราคายังวิ่งสวนต่อ พอร์ตจะหายไปเท่าไร? วิธี "แก้ไม้" ที่คนชอบใช้ ทั้งเลื่อนหรือเอา SL ออก ถัวเพิ่ม หรือรอให้ราคากลับ ล้วนทำให้ตัวเลขนั้นใหญ่ขึ้น ตัดสินจุดออกจากตัวเลขวันนี้ ไม่ใช่จากความหวังว่าราคาจะกลับมา',
   c:[{id:'f:blow',en:'How much could this trade cost me?',th:'ไม้นี้เสียได้สูงสุดเท่าไร?'},'card:mart','card:nosl']},
- {id:'nosl',k:['no stop','no sl','without stop','without sl','never use stop','ไม่ตั้ง sl','ไม่ตั้งsl','ไม่ใส่ sl','ไม่มี sl','ไม่ตั้งสต็อป','ไม่คัท','ไม่คัทลอส','ลากยาว','ไม่ตัดขาดทุน','ไม่ตั้งสตอป'],w:['hold','ถือยาว'],
+ {id:'nosl',k:['no stop','no sl','without stop','without sl','never use stop','stoploss','no stoploss','dont use stop','without stoploss','ไม่ตั้งเอสแอล','ไม่ใส่สตอป','ไม่ใส่สต็อป','ไม่ตั้งสตอปลอส','ไม่ตั้ง sl','ไม่ตั้งsl','ไม่ใส่ sl','ไม่มี sl','ไม่ตั้งสต็อป','ไม่คัท','ไม่คัทลอส','ลากยาว','ไม่ตัดขาดทุน','ไม่ตั้งสตอป'],w:['hold','ถือยาว'],
   en:'Without a stop, the risk on every trade is the whole account. It feels safe because most trades come back. The one that doesn\'t decides everything.',
   th:'ไม่ตั้ง SL ความเสี่ยงทุกไม้คือทั้งพอร์ต รู้สึกปลอดภัยเพราะส่วนใหญ่ราคากลับมา แต่ไม้เดียวที่ไม่กลับมาคือตัวตัดสินทุกอย่าง',
   c:['a:x_nostop','f:blow']},
@@ -256,11 +256,11 @@ const CARDS=[
   en:'A backtest is a start, not proof. Tweak settings enough and any strategy fits the past. Leave costs (spread, commission, slippage) in, keep the settings simple, and check it still works on data it never saw.',
   th:'Backtest คือจุดเริ่ม ไม่ใช่หลักฐาน ปรับค่าไปเรื่อยๆ ระบบไหนก็ฟิตกับอดีตได้ ใส่ต้นทุน (สเปรด ค่าคอม slippage) ด้วย ตั้งค่าให้เรียบง่าย และเช็กว่ายังใช้ได้กับข้อมูลที่ไม่เคยเห็น',
   c:['card:ft','a:app']},
- {id:'ft',k:['forward test','demo account','paper trade','ฟอร์เวิร์ดเทสต์','บัญชีทดลอง','บัญชีเดโม่','เดโม่','demo'],w:['forward'],
+ {id:'ft',k:['forward test','demo account','paper trade','ฟอร์เวิร์ดเทสต์','บัญชีทดลอง','บัญชีเดโม่','เดโม่','เดโม้','demo'],w:['forward'],
   en:'A forward test runs the plan live (demo or small real) on new data. It shows the real costs and, more importantly, whether you actually follow the rules. Compare it with the backtest before adding money.',
   th:'Forward test คือการเทรดตามแผนแบบสด (เดโม่หรือเงินจริงน้อยๆ) กับข้อมูลใหม่ จะเห็นต้นทุนจริง และที่สำคัญกว่าคือเห็นว่าเจ้าทำตามกฎได้จริงไหม เทียบกับ backtest ก่อนเติมเงิน',
   c:['card:bt','a:ready']},
- {id:'cost',k:['spread','commission','swap','slippage','สเปรด','ค่าคอม','ค่าธรรมเนียม','ค่าสวอป'],w:['cost','fee','ต้นทุน'],
+ {id:'cost',k:['spread','commission','swap','slippage','สเปรด','สเปด','ค่าคอม','ค่าธรรมเนียม','ค่าสวอป'],w:['cost','fee','ต้นทุน'],
   en:'Costs are a loss you take on every trade. On small targets they eat most of the edge: a 2-pip spread on a 10-pip target is 20% gone before price moves. Expert mode subtracts them.',
   th:'ต้นทุนคือขาดทุนที่จ่ายทุกไม้ ถ้าเป้าเล็ก มันกิน edge ไปเกือบหมด สเปรด 2 จุดกับเป้า 10 จุด เท่ากับหายไป 20% ก่อนราคาจะขยับ โหมดโปรหักต้นทุนให้',
   c:['a:x','card:edge']},
@@ -305,9 +305,9 @@ const INTENTS=[
  {id:'a:x',k:['expert mode','expert','dashboard','monte carlo','myfxbook','csv','โหมดโปร','มอนติคาร์โล','มอนติ'],w:['pro']},
  {id:'a:fb',k:['feedback','bug','report a problem','suggestion','ติชม','แจ้งปัญหา','บั๊ก','เสนอแนะ'],w:[]},
  {id:'a:app',k:['open app','full app','the app','lessons','เปิดแอป','แอปเต็ม','บทเรียน'],w:['app','แอป']},
- {id:'sig',k:['buy or sell','should i buy','should i sell','buy now','sell now','entry point','where to enter','take profit','signal','signals','will gold go','will it go up','will it go down','price prediction','forecast','ซื้อหรือขาย','ควรซื้อ','ควรขาย','ซื้อดีไหม','ขายดีไหม','เข้าตอนไหน','เข้าไม้ตรงไหน','จุดเข้า','เป้าราคา','สัญญาณ','ทองจะขึ้น','ทองจะลง','จะขึ้นไหม','จะลงไหม','ขึ้นหรือลง','แนะนำคู่เงิน','ตั้ง tp','ตั้งtp','long or short'],w:['ซื้อ','ขาย','tp','entry','buy','sell']},
+ {id:'sig',k:['buy or sell','should i buy','should i sell','buy now','sell now','entry point','where to enter','take profit','signal','signals','will gold go','will it go up','will it go down','price prediction','forecast','ซื้อหรือขาย','ควรซื้อ','ควรขาย','ซื้อดีไหม','ขายดีไหม','เข้าตอนไหน','เข้าไม้ตรงไหน','จุดเข้า','เป้าราคา','สัญญาณ','ทองจะขึ้น','ทองจะลง','ทองขึ้นไหม','ทองลงไหม','จะขึ้นไหม','จะลงไหม','ขึ้นหรือลง','แนะนำคู่เงิน','ตั้ง tp','ตั้งtp','long or short'],w:['ซื้อ','ขาย','tp','entry','buy','sell']},
  {id:'greet',k:['hello','hi','hey','yo','สวัสดี','หวัดดี','ดีจ้า','ดีครับ','ดีค่ะ','ทักทาย'],w:[]},
- {id:'thanks',k:['thanks','thank you','thx','ty','ขอบคุณ','ขอบใจ','แต๊งกิ้ว','แต๊ง'],w:[]},
+ {id:'thanks',k:['thanks','thank you','thx','ty','ขอบคุณ','ขอบคุง','ขอบใจ','แต๊งกิ้ว','แต๊ง'],w:[]},
  {id:'lang:th',k:['ภาษาไทย','thai please','speak thai','in thai'],w:[]},
  {id:'lang:en',k:['english please','in english','speak english','ภาษาอังกฤษ','อังกฤษ'],w:[]},
 ];
@@ -322,26 +322,65 @@ function clean(s){
   s=s.replace(/[๐-๙]/g,d=>String(TH_DIG.indexOf(d)));
   s=s.replace(/(\d),(\d{3})\b/g,'$1$2');
   s=s.replace(/(\d+(?:\.\d+)?)\s*k\b/g,(m,a)=>String(parseFloat(a)*1000));
-  s=s.replace(/[“”"'`’]/g,'').replace(/[!?.,;]+(\s|$)/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/([a-z])-([a-z])/g,'$1 $2');s=s.replace(/[“”"'`’]/g,'').replace(/[!?.,;]+(\s|$)/g,' ').replace(/\s+/g,' ').trim();
   /* polite particles add nothing to the meaning */
   s=s.replace(/(ครับ|คับ|ค่ะ|คะ|ค่า|จ้า|จ้ะ|นะคะ|นะครับ)(?=\s|$)/g,'').trim();
   return s;}
 const laughOnly=s=>/^(5{3,}|(ha){2,}h?|lol|lmao|ฮ่า+|ฮา+|อิอิ+|ถถถ+|kkk+)$/.test(s.replace(/\s/g,''));
 const isThai=s=>/[฀-๿]/.test(s);
 const words=s=>s.split(/[^a-z0-9%:.฀-๿]+/).filter(Boolean);
-function lev1(a,b){/* true when a and b are at most one edit apart */
-  if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0,j=0,e=0;
-  while(i<la&&j<lb){if(a[i]===b[j]){i++;j++;continue;}if(++e>1)return false;if(la>lb)i++;else if(lb>la)j++;else{i++;j++;}}
-  return e+(la-i)+(lb-j)<=1;}
-function hit(s,ws,kw){
-  if(isThai(kw)||/[^a-z0-9 ]/.test(kw))return s.includes(kw);
-  if(kw.includes(' '))return(' '+s+' ').includes(' '+kw+' ')||(kw.length>8&&s.includes(kw));
-  for(const w of ws){if(w===kw)return true;if(kw.length>=5&&w.length>=5&&lev1(w,kw))return true;if(kw.length>=4&&w.startsWith(kw)&&w.length-kw.length<=3)return true;}
+/* ---- typo tolerance ----
+   English: about 80% of misspellings are one edit away (a letter missing, added, wrong or two swapped), so a keyword
+   of 4+ letters may be one such edit off and one of 8+ letters two. Thai: the usual slips in chat are stretched letters
+   ("แตกกกก") and missing or wrong tone marks ("ลางพอร์ต", "ล๊อต"), plus letters that sound the same ("เลเวอเรท"/"เลเวอเรจ").
+   So Thai is compared on a "skeleton" with tone marks gone, sound-alike letters merged and repeats collapsed. */
+function ed(a,b,max){/* Damerau (optimal string alignment) distance, gives up past max */
+  const la=a.length,lb=b.length;if(Math.abs(la-lb)>max)return max+1;if(a===b)return 0;
+  let p2=null,p1=Array.from({length:lb+1},(_,j)=>j);
+  for(let i=1;i<=la;i++){const c=[i];let lo=i;
+    for(let j=1;j<=lb;j++){let v=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<lo)lo=v;}
+    if(lo>max)return max+1;p2=p1;p1=c;}
+  return p1[lb];}
+const lev1=(a,b)=>ed(a,b,1)<=1;
+const allow=k=>k.length>=8?2:k.length>=4?1:0;
+const TH_SAME=[[/[่้๊๋์็ํ]/g,''],[/[ฎฏฑฒดตถทธจ]/g,'ด'],[/[ชซศษส]/g,'ส'],[/[ณน]/g,'น'],[/[ลฬร]/g,'ร'],[/[ขฃคฅฆ]/g,'ค'],[/[บปผพภ]/g,'บ'],[/[ฝฟ]/g,'ฟ'],[/[ญย]/g,'ย'],[/ฐ/g,'ด'],[/ๆ/g,''],[/ไหม|มั้?ย|ม้ะ|ป่?ะ|ป่าว|เปล่า/g,'ไม'],[/ไหร่|ไร/g,'ไร'],[/ใ/g,'ไ']];
+function skel(t){t=t.replace(/[^฀-๿a-z0-9]/g,'').replace(/(.)\1+/g,'$1');for(const [re,to] of TH_SAME)t=t.replace(re,to);return t;}
+const SKEL=new Map();const skelOf=k=>{let v=SKEL.get(k);if(v===undefined){v=skel(k);SKEL.set(k,v);}return v;};
+function nearIn(hay,k,max){/* k appears in hay with at most max edits (for Thai, which has no spaces between words) */
+  if(hay.includes(k))return true;if(!max)return false;const L=k.length,h=L>>1;
+  /* one typo can only break one half, so one half must be there as typed */
+  if(!hay.includes(k.slice(0,h))&&!hay.includes(k.slice(h)))return false;
+  for(let i=0;i<=hay.length-L+max;i++)for(let d=-max;d<=max;d++){const n=L+d;if(n<1||i+n>hay.length)continue;if(ed(hay.substr(i,n),k,max)<=max)return true;}
   return false;}
+function wordNear(w,kw){/* one English word against one keyword word: exact, a typo off, or a stem ("liquidat") with a typo */
+  if(w===kw)return true;const m=allow(kw);if(!m)return false;
+  if(ed(w,kw,m)<=m)return true;
+  if(kw.length>=7&&w.length>kw.length)for(let n=kw.length-1;n<=kw.length+1;n++)if(ed(w.slice(0,n),kw,1)<=1)return true;
+  return false;}
+/* exact keyword hits count fully; typo hits only for strong keywords (fuzzy=true) */
+function hit(s,ws,kw,fuzzy,sk,strict){
+  if(isThai(kw)||/[^a-z0-9 ]/.test(kw)){if(s.includes(kw))return true;if(!fuzzy||!isThai(kw))return false;
+    const k=skelOf(kw);if(k.length<3)return false;return nearIn(sk,k,strict||k.length<7?0:1);}
+  if(kw.includes(' ')){if((' '+s+' ').includes(' '+kw+' ')||(kw.length>8&&s.includes(kw)))return true;if(!fuzzy)return false;
+    const parts=kw.split(' ');/* each word of the phrase in a row, each allowed its own typo */
+    for(let i=0;i+parts.length<=ws.length;i++)if(parts.every((p,j)=>p.length<4?ws[i+j]===p:wordNear(ws[i+j],p)))return true;
+    /* or run together: "stoploss", "propfirm" */
+    const glued=kw.replace(/ /g,'');for(const w of ws)if(w.length>=glued.length-1&&wordNear(w,glued))return true;
+    return false;}
+  for(const w of ws){if(w===kw)return true;if(kw.length>=4&&w.startsWith(kw)&&w.length-kw.length<=3)return true;if(fuzzy&&wordNear(w,kw))return true;}
+  return false;}
+let lastS=null,lastR=null;
 function score(s){
-  const ws=words(s),out=[];
-  for(const it of ALL){let sc=0,strong=0;for(const k of it.k)if(hit(s,ws,k)){sc+=3;strong++;}for(const k of it.w)if(hit(s,ws,k))sc+=1;if(sc)out.push({id:it.id,sc,strong});}
-  return out.sort((a,b)=>b.sc-a.sc);}
+  if(s===lastS)return lastR.slice();
+  const ws=words(s),sk=isThai(s)?skel(s):'',out=[];
+  for(const it of ALL){let sc=0,strong=0,exact=0,len=0;
+    for(const k of it.k){if(hit(s,ws,k,false)){sc+=3;strong++;exact++;len+=k.length;}else if(hit(s,ws,k,true,sk,it.id==='sig')){sc+=3;strong++;len+=k.length;}}
+    for(const k of it.w)if(hit(s,ws,k,false))sc+=1;
+    if(sc)out.push({id:it.id,sc,strong,exact,len});}
+  out.sort((a,b)=>b.sc-a.sc||b.exact-a.exact||b.len-a.len);lastS=s;lastR=out;return out.slice();}
+/* the top match is clear when it beats the next one on score, on strong or exact words, or on a clearly longer match */
+const clear=(a,b)=>!b||a.sc-b.sc>=2||a.strong>b.strong||a.exact>b.exact||a.len-b.len>=3;
 
 /* numbers inside free text: "67% win rate over 40 trades", "ทุน 1000 ออก 0.5 ล็อต sl 30 จุด" */
 function extract(s){
@@ -557,7 +596,7 @@ function heard(raw){
   /* inside a guided check, a number (or a known chip word) answers the question */
   /* a request for a trade call is always answered first, whatever else is going on */
   const sig=score(s).find(o=>o.id==='sig');
-  if(sig&&sig.strong){S.miss=0;act('sig');return;}
+  if(sig&&sig.exact&&clear(sig,score(s).find(o=>o.id!=='sig'))){S.miss=0;act('sig');return;}
   if(S.flow){const f=FLOWS[S.flow],st=f.steps[S.step];
     if(st){const r=st.parse(s,raw);if(r!==undefined){S.sl[st.k]=r;S.miss=0;
       /* "67% over 40 trades" answers more than one question at once */
@@ -574,7 +613,7 @@ function heard(raw){
   if(S.flow&&(!top||top.sc<3)){const st=FLOWS[S.flow].steps[S.step];
     if(st&&++S.fmiss>2){endFlow();S.miss=1;say([P(L('miss2'))],[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);lastMiss=raw;return;}
     if(st){say(st.ex?[P(L('nn',{ex:st.ex}))]:[P(st.ask())],st.chips().concat([C('m_menu','menu')]));return;}}
-  if(top&&top.sc>=3&&(!second||top.sc-second.sc>=2||top.strong>second.strong)){S.miss=0;act(top.id,false,x);return;}
+  if(top&&top.sc>=3&&clear(top,second)){S.miss=0;act(top.id,false,x);return;}
   if(top&&top.sc>=3&&second){S.miss=0;say([P(L('dym'))],sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
   if(top&&top.sc>=1){S.miss=0;say([P(L('dym'))],sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
   S.miss++;lastMiss=raw;
