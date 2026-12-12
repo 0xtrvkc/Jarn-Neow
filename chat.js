@@ -19,7 +19,13 @@
 const A=window.__sfx;if(!A||document.getElementById('chat'))return;
 const root=document.documentElement,$=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
-const LG=()=>root.dataset.lang==='th'?'th':'en';
+/* FORCE lets a reply be written once in each language, so a later language switch can show the other one */
+let FORCE=null;
+const LG=()=>FORCE||(root.dataset.lang==='th'?'th':'en');
+function both(fn){const o=FORCE;try{FORCE='en';const en=fn();FORCE='th';const th=fn();return{en,th};}finally{FORCE=o;}}
+/* a message is kept in both languages when it can be ({w,en,th}), else as written ({w,x,l}); old saves hold finished html ({h}) */
+const mHtml=m=>{if(m.h)return m.h;const lg=m.en!=null?LG():m.l;return`<div class="cx-m ${m.w==='u'?'cx-me':'cx-bot'}" lang="${lg}">${m.en!=null?m[lg]:m.x}</div>`;};
+const dual=fn=>{const r=both(fn);return r.en===r.th?r.en:r;};
 const calm=()=>root.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SPR=(n,sc,c)=>'<span class="spr'+(c?' '+c:'')+'" data-s="'+n+'"'+(sc&&sc!==1?' style="--s:'+sc+'"':'')+' aria-hidden="true"></span>';
@@ -525,7 +531,7 @@ el.innerHTML=`<div class="cx-panel" id="cx-panel">
 <button type="button" class="cx-bar" id="cx-bar" aria-expanded="false" aria-controls="cx-panel">${SPR('shaman_thinking',1,'cx-av')}<span id="cx-bt"></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg></button>`;
 /* the log gets its saved history before it is on the page, so a screen reader doesn't read it all out again */
 const log=el.querySelector('#cx-log');
-log.innerHTML=LOG.map(m=>m.h).join('');
+log.innerHTML=LOG.map(mHtml).join('');[...log.children].forEach((n,i)=>{n._m=LOG[i];});
 document.body.appendChild(el);
 const sc=$('cx-sc');sc.tabIndex=0;const chipsEl=$('cx-ch'),q=$('cx-q'),typ=$('cx-typ'),bar=$('cx-bar');
 
@@ -535,7 +541,7 @@ function paintText(){
   log.setAttribute('aria-label',L('log'));chipsEl.setAttribute('aria-label',L('chips'));$('cx-ql').textContent=L('in_l');q.placeholder=L('in_ph');
   $('cx-send').setAttribute('aria-label',L('send'));$('cx-ft').textContent=L('foot');$('cx-clr').textContent=L('clear');
   el.querySelectorAll('[data-cl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cl===lg)));
-  renderChips(false);barText();}
+  renderChips(false);barText();relang();}
 
 /* ----- messages ----- */
 const nearBottom=()=>sc.scrollHeight-sc.scrollTop-sc.clientHeight<120;
@@ -544,17 +550,33 @@ function scrollEnd(force){if(force||nearBottom())requestAnimationFrame(()=>{sc.s
 let turnTop=null;
 function scrollTurn(){requestAnimationFrame(()=>{const max=sc.scrollHeight-sc.clientHeight;sc.scrollTop=turnTop&&turnTop.isConnected?Math.min(max,turnTop.offsetTop-10):max;});}
 function push(who,html){
-  const lg=LG(),h=`<div class="cx-m ${who==='u'?'cx-me':'cx-bot'}" lang="${lg}">${html}</div>`;
-  const tmp=document.createElement('div');tmp.innerHTML=h;const node=tmp.firstChild;if(!calm())node.classList.add('cx-in-a');
-  log.appendChild(node);LOG.push({h,t:Date.now()});if(LOG.length>60)LOG=LOG.slice(-60);save();scrollEnd(who==='u');return node;}
+  const m=typeof html==='string'?{w:who,x:html,l:LG()}:{w:who,en:html.en,th:html.th};m.t=Date.now();
+  const tmp=document.createElement('div');tmp.innerHTML=mHtml(m);const node=tmp.firstChild;node._m=m;if(!calm())node.classList.add('cx-in-a');
+  log.appendChild(node);LOG.push(m);if(LOG.length>60)LOG=LOG.slice(-60);save();scrollEnd(who==='u');return node;}
+/* the language switch rewrites what the shaman already said; the log is muted meanwhile so a screen reader doesn't read it all again */
+let shownLg=null;
+function relang(){const lg=LG();if(lg===shownLg)return;shownLg=lg;
+  const ns=[...log.children].filter(n=>n._m&&n._m.en!=null);if(!ns.length)return;
+  const keep=nearBottom();log.setAttribute('aria-live','off');
+  for(const n of ns){n.lang=lg;n.innerHTML=n._m[lg];}
+  setTimeout(()=>log.setAttribute('aria-live','polite'),100);if(keep)scrollEnd(true);}
 const P=s=>`<p>${esc(s)}</p>`;
 /* a bot turn: messages appear one by one with a short typing pause (shorter for returning visitors, none without animation) */
 let busy=Promise.resolve(),turnId=0;
+/* a reply is given as functions, run once per language: the texts become {en,th} pairs and chip labels written out become {en,th} too */
+function mergeChips(a,b){if(!b||a.length!==b.length)return a;
+  return a.map((c,i)=>{const d=b[i];return typeof c.x==='string'&&d&&typeof d.x==='string'&&d.x!==c.x?Object.assign({},c,{x:{en:c.x,th:d.x}}):c;});}
+function sayFn(fn){const r=both(fn),a=r.en,b=r.th,cur=r[LG()];
+  const parts=a[0].length===b[0].length?a[0].map((h,i)=>h===b[0][i]?h:{en:h,th:b[0][i]}):cur[0];
+  return run(parts,mergeChips(a[1]||[],b[1]));}
 function say(parts,chips){
+  if(typeof parts==='function')return sayFn(()=>[parts(),typeof chips==='function'?chips():chips]);
+  return run(parts,typeof chips==='function'?chips():chips);}
+function run(parts,chips){
   const my=++turnId;setChips([]);
   busy=busy.then(async()=>{
     for(let i=0;i<parts.length;i++){if(my!==turnId)return;
-      const html=parts[i],len=html.replace(/<[^>]+>/g,'').length;
+      const html=parts[i],len=(typeof html==='string'?html:html[LG()]).replace(/<[^>]+>/g,'').length;
       if(!calm()){const d=Math.min(1100,Math.max(350,200+len*9))*(S.seen?0.55:1);typ.hidden=false;if(i===0)scrollEnd(true);else scrollTurn();await wait(i===0?Math.min(d,600):d);typ.hidden=true;}
       if(my!==turnId)return;const nd=push('b',html);if(i===0)turnTop=nd;scrollTurn();}
     if(my===turnId){setChips(chips||[]);scrollTurn();}});
@@ -564,7 +586,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* ----- chips ----- */
 /* a chip is {l: words key or literal text, v: what it does}; labels are looked up on each paint, so a language switch relabels them */
 const C=(l,v,o)=>Object.assign({l,v},o||{});
-function chipLabel(c){return c.x?c.x:c.p?L(c.l,c.p):L(c.l);}
+function chipLabel(c){return c.x?(typeof c.x==='object'?c.x[LG()]:c.x):c.p?L(c.l,c.p):L(c.l);}
 function setChips(list){S.chips=list;save();renderChips(true);}
 let holdFocus=false;
 function renderChips(fresh){
@@ -573,7 +595,7 @@ function renderChips(fresh){
   chipsEl.hidden=!S.chips.length;
   if(fresh&&had){const f=chipsEl.querySelector('button');if(f){f.focus({preventScroll:true});holdFocus=false;}else{sc.focus({preventScroll:true});holdFocus=true;}}}
 chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)return;const c=S.chips[+b.dataset.i];if(!c)return;
-  push('u',P(chipLabel(c)));act(c.v,true);});
+  push('u',dual(()=>P(chipLabel(c))));act(c.v,true);});
 
 /* ----- menus ----- */
 const MAIN=()=>[C('m_claim','f:claim',{main:1}),C('m_blow','f:blow',{main:1}),C('m_size','f:size'),C('m_prop','f:prop'),C('m_topics','topics'),C('m_app','a:calc')];
@@ -592,7 +614,7 @@ function chipFor(id){
 /* ================= understanding typed text ================= */
 function heard(raw){
   const s=clean(raw);if(!s)return;
-  if(laughOnly(s)){say([P(L('laugh'))],MAIN());return;}
+  if(laughOnly(s)){say(()=>[P(L('laugh'))],()=>MAIN());return;}
   /* inside a guided check, a number (or a known chip word) answers the question */
   /* a request for a trade call is always answered first, whatever else is going on */
   const sig=score(s).find(o=>o.id==='sig');
@@ -611,14 +633,14 @@ function heard(raw){
   if((x.lot!==undefined||x.stop!==undefined)&&(!top||top.sc<3||top.id==='f:blow'||top.id==='f:size'||top.id==='card:pip')){startFlow(top&&top.id==='f:blow'?'f:blow':top&&top.id==='f:size'?'f:size':(x.lot!==undefined?'f:blow':'f:size'),x);return;}
   /* inside a check, only a clear change of topic leaves it; anything else gets a reminder of what it needs */
   if(S.flow&&(!top||top.sc<3)){const st=FLOWS[S.flow].steps[S.step];
-    if(st&&++S.fmiss>2){endFlow();S.miss=1;say([P(L('miss2'))],[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);lastMiss=raw;return;}
-    if(st){say(st.ex?[P(L('nn',{ex:st.ex}))]:[P(st.ask())],st.chips().concat([C('m_menu','menu')]));return;}}
+    if(st&&++S.fmiss>2){endFlow();S.miss=1;say(()=>[P(L('miss2'))],()=>[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);lastMiss=raw;return;}
+    if(st){say(()=>st.ex?[P(L('nn',{ex:st.ex}))]:[P(st.ask())],()=>st.chips().concat([C('m_menu','menu')]));return;}}
   if(top&&top.sc>=3&&clear(top,second)){S.miss=0;act(top.id,false,x);return;}
-  if(top&&top.sc>=3&&second){S.miss=0;say([P(L('dym'))],sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
-  if(top&&top.sc>=1){S.miss=0;say([P(L('dym'))],sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
+  if(top&&top.sc>=3&&second){S.miss=0;say(()=>[P(L('dym'))],()=>sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
+  if(top&&top.sc>=1){S.miss=0;say(()=>[P(L('dym'))],()=>sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
   S.miss++;lastMiss=raw;
-  if(S.miss>=2)say([P(L('miss2'))],[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);
-  else say([P(L('miss1')),P(L('menu'))],MAIN());}
+  if(S.miss>=2)say(()=>[P(L('miss2'))],()=>[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);
+  else say(()=>[P(L('miss1')),P(L('menu'))],()=>MAIN());}
 let lastMiss='';
 
 /* the reply follows the language of what was typed: any Thai letter means Thai; English words mean English;
@@ -633,16 +655,16 @@ $('cx-in').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim
 function act(v,fromChip,x){
   if(typeof v==='object'&&v){if(v.set!==undefined){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){S.sl[st.k]=v.set;nextStep();}return;}}
   if(v==='skip'){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){S.sl[st.k]=null;nextStep();}return;}
-  if(v==='menu'){endFlow();say([P(L('menu'))],MAIN());return;}
-  if(v==='topics'){endFlow();say([P(L('topics'))],TOPICS().concat([C('m_menu','menu')]));return;}
+  if(v==='menu'){endFlow();say(()=>[P(L('menu'))],()=>MAIN());return;}
+  if(v==='topics'){endFlow();say(()=>[P(L('topics'))],()=>TOPICS().concat([C('m_menu','menu')]));return;}
   if(v.startsWith('f:')){startFlow(v,x||{});return;}
   if(v.startsWith('card:')){endFlow();const c=CARDS.find(k=>k.id===v.slice(5));if(!c)return;
-    let t=c[LG()];if(t.includes('{p7}'))t=t.replace('{p7}',pct(streakP(7,200,0.5)));
-    say([P(t)],c.c.includes('main')?MAIN():c.c.map(o=>typeof o==='object'?C('x',o.id,{x:o[LG()]}):chipFor(o)).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
-  if(v==='sig'){endFlow();say([P(L('sig'))],[C('sig_c1','f:size',{main:1}),C('sig_c2','card:sigs'),C('m_menu','menu')]);return;}
-  if(v==='greet'){say([P(L('greet'))],MAIN());return;}
-  if(v==='thanks'){say([P(L('thanks'))],MAIN());return;}
-  if(v==='lang:th'||v==='lang:en'){A.setLang(v.slice(5),true);say([P(L('lang_done'))],S.flow?S.chips:MAIN());return;}
+    const t=()=>c[LG()].replace('{p7}',pct(streakP(7,200,0.5)));
+    say(()=>[P(t())],()=>c.c.includes('main')?MAIN():c.c.map(o=>typeof o==='object'?C('x',o.id,{x:o[LG()]}):chipFor(o)).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
+  if(v==='sig'){endFlow();say(()=>[P(L('sig'))],()=>[C('sig_c1','f:size',{main:1}),C('sig_c2','card:sigs'),C('m_menu','menu')]);return;}
+  if(v==='greet'){say(()=>[P(L('greet'))],()=>MAIN());return;}
+  if(v==='thanks'){say(()=>[P(L('thanks'))],()=>MAIN());return;}
+  if(v==='lang:th'||v==='lang:en'){A.setLang(v.slice(5),true);say(()=>[P(L('lang_done'))],()=>S.flow?S.chips:MAIN());return;}
   if(v==='a:calc'){toCalc(null);return;}
   if(v==='a:app'){openApp();return;}
   if(v==='a:x'){toExpert(null);return;}
@@ -694,12 +716,12 @@ function nextStep(){S.step++;turn([]);}
 function turn(pre){const f=FLOWS[S.flow];
   while(S.step<f.steps.length&&S.sl[f.steps[S.step].k]!==undefined)S.step++;
   if(S.step>=f.steps.length){const fl=S.flow,sl=Object.assign({},S.sl);S.flow=null;save();f.done(sl,fl);return;}
-  const st=f.steps[S.step];save();say(pre.concat([P(st.ask())]),st.chips().concat([C('m_menu','menu')]));}
+  const st=f.steps[S.step];save();say(()=>pre.concat([P(st.ask())]),()=>st.chips().concat([C('m_menu','menu')]));}
 function endFlow(){S.flow=null;S.step=0;save();}
 
 /* ----- the answers ----- */
 let LAST=null;   /* what the last check found, for its hand-off chips */
-function claimDone(sl){
+function claimDone(sl){sayFn(()=>{
   const wr=sl.wr==null?67:sl.wr,p=wr/100,out=[],rr=sl.rr,be=rr?1/(1+rr):null;
   let lo=null,hi=null;
   if(sl.n){[lo,hi]=wil(p,sl.n);
@@ -714,8 +736,8 @@ function claimDone(sl){
   LAST={k:'claim',wr,rr:rr||1,n:sl.n||30,lo:lo!==null?r1(lo*100):null};
   const ch=[C('c_go','go:claim',{main:1})];if(lo!==null&&lo<p)ch.push(C('c_go_lo','go:claim_lo',{p:{lo:pct(lo)}}));
   ch.push(C('c_again','f:claim'),C('m_menu','menu'));
-  say(out,ch);}
-function blowDone(sl){
+  return[out,ch];});}
+function blowDone(sl){sayFn(()=>{
   const sy=SYM[sl.sym||'OTHER'],bal=sl.bal||1000,lot=sl.lot||0.1,out=[],symN=sl.sym&&sl.sym!=='OTHER'?sl.sym:(LG()==='th'?'คู่เงินนี้':'this pair');
   const dist=v=>sy.g?'$'+num(r2(v)):num(Math.round(v))+(LG()==='th'?' จุด':' pips');
   let rp;
@@ -734,28 +756,28 @@ function blowDone(sl){
   if(!sl.stop)ch.push(C('b_go_ns','go:nostop',{main:1}));
   if(safe)ch.push(C('b_safe_c','go:safe'));
   ch.push(C('m_menu','menu'));
-  say(out,ch);}
-function sizeDone(sl){
+  return[out,ch];});}
+function sizeDone(sl){sayFn(()=>{
   const sy=SYM[sl.sym||'OTHER'],bal=sl.bal||1000,risk=sl.risk==null?1:sl.risk,stop=sl.stop||(sy.g?5:30),loss=bal*risk/100,lot=loss/(stop*sy.v);
   const symN=sl.sym&&sl.sym!=='OTHER'?sl.sym:(LG()==='th'?'คู่เงินนี้':'this pair'),st=sy.g?'$'+num(stop):num(stop)+(LG()==='th'?' จุด':' pips');
   const out=[P(L('s_res',{rp:pc(risk),bal:usd(bal),loss:usd(loss),stop:st,sym:symN,lot:lot>=0.01?num(Math.floor(lot*100)/100):'0.01'}))];
   if(lot<0.01)out.push(P(L('s_min',{rp2:pc(r2(0.01*stop*sy.v/bal*100))})));
   out.push(P(L('s_note')));
   LAST={k:'size',risk};
-  say(out,[C('b_go','go:size',{main:1}),C('s_again','f:size'),C('m_menu','menu')]);}
-function propDone(sl){
+  return[out,[C('b_go','go:size',{main:1}),C('s_again','f:size'),C('m_menu','menu')]];});}
+function propDone(sl){sayFn(()=>{
   const wr=sl.wr==null?45:sl.wr,rr=sl.rr==null?1.5:sl.rr,risk=sl.risk==null?1:sl.risk,pass=propPass(wr,rr,risk),e=wr/100*rr-(1-wr/100);
   const out=[P(L('p_res',{pass:pct(pass)}))+fig(splitSvg(pass),L('p_fig',{pass:pct(pass),fail:pct(1-pass)}),[[LG()==='th'?'ผ่าน':'Passed',pct(pass)],[LG()==='th'?'ตก':'Failed',pct(1-pass)]])];
   out.push(P(e<=0?L('p_neg'):L('p_exp',{e:(e>0?'+':'')+r2(e)+'R',more:''})));
   out.push(P(L('p_tip')));
   LAST={k:'prop',wr,rr,risk};
   const lo=r2(Math.max(0.25,risk/2)),hi=r2(Math.min(10,risk*2));
-  say(out,[C('p_lo','go:prop_lo',{p:{r:lo+'%'}}),C('p_hi','go:prop_hi',{p:{r:hi+'%'}}),C('p_go','go:prop',{main:1}),C('card:propbiz','card:propbiz',{x:LG()==='th'?'ทำไมคนส่วนใหญ่สอบตก':'Why most traders fail'}),C('m_menu','menu')]);}
+  return[out,[C('p_lo','go:prop_lo',{p:{r:lo+'%'}}),C('p_hi','go:prop_hi',{p:{r:hi+'%'}}),C('p_go','go:prop',{main:1}),C('card:propbiz','card:propbiz',{x:LG()==='th'?'ทำไมคนส่วนใหญ่สอบตก':'Why most traders fail'}),C('m_menu','menu')]];});}
 const GO={
   claim:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
   claim_lo:()=>LAST&&toCalc({wr:LAST.lo,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
   blow:()=>LAST&&toCalc({risk:LAST.rp},{risk:1},false),
-  safe:()=>{if(!LAST||!LAST.safe)return;const l=LAST.safe;push('b',P(L('b_safe',{lot:l>=0.01?num(Math.floor(l*100)/100):'0.01'})));setChips([C('b_go','go:blow',{main:1}),C('m_menu','menu')]);},
+  safe:()=>{if(!LAST||!LAST.safe)return;const l=LAST.safe;push('b',dual(()=>P(L('b_safe',{lot:l>=0.01?num(Math.floor(l*100)/100):'0.01'}))));setChips([C('b_go','go:blow',{main:1}),C('m_menu','menu')]);},
   grid:()=>toExpert('grid',LAST&&LAST.lot),nostop:()=>toExpert('nostop',LAST&&LAST.lot),
   size:()=>LAST&&toCalc({risk:LAST.risk},{risk:1},false),
   prop:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:LAST.risk},{wr:1,rr:1,risk:1},false),
@@ -821,9 +843,9 @@ function followUp(a,b){
   if(b.ruin===null)return;
   const keys=['wr','rr','risk','n'].filter(k=>a[k]!==b[k]);
   const an=A.PLAY.analysis(),noedge=an&&an.E<=0,v=an&&an.v,tone=v==='bad'?'f_bad':v==='warn'?(b.ruin>0.05?'f_warn':'f_thin'):'f_ok';
-  const msg=keys.length&&a.ruin!==null?L('f_chg',{what:keys.map(k=>L('w_'+k)).join(', '),a:pct(a.ruin),b:pct(b.ruin)}):L('f_same',{ruin:pct(b.ruin),surv:pct(1-b.ruin),h:an&&an.H?an.H:200});
+  const msg=()=>keys.length&&a.ruin!==null?L('f_chg',{what:keys.map(k=>L('w_'+k)).join(', '),a:pct(a.ruin),b:pct(b.ruin)}):L('f_same',{ruin:pct(b.ruin),surv:pct(1-b.ruin),h:an&&an.H?an.H:200});
   S.snap=b;save();
-  say([P(msg+' '+L(noedge?'f_noedge':tone))],[C('f_half','go:half',{main:b.ruin>0.05}),C('f_worst','go:worst'),C('f_back','go:back'),C('m_menu','menu')]);}
+  say(()=>[P(msg()+' '+L(noedge?'f_noedge':tone))],()=>[C('f_half','go:half',{main:b.ruin>0.05}),C('f_worst','go:worst'),C('f_back','go:back'),C('m_menu','menu')]);}
 
 /* the bar shows the live result while the chat is folded */
 function barText(){
@@ -841,11 +863,11 @@ addEventListener('resize',()=>{if(S.st==='side'&&!wide())setSt('bar');});
 
 /* ================= start ================= */
 function greet(fresh){
-  if(fresh||!LOG.length){S.seen=0;say([P(L('hi')),P(L('hi2'))],MAIN());return;}
+  if(fresh||!LOG.length){S.seen=0;say(()=>[P(L('hi')),P(L('hi2'))],()=>MAIN());return;}
   /* history kept: pick up where we left off; a long gap gets a short welcome back */
   const last=LOG[LOG.length-1].t||0;
-  if(S.flow&&FLOWS[S.flow]){const st=FLOWS[S.flow].steps[S.step];renderChips(false);if(!S.chips.length&&st)setChips(st.chips().concat([C('m_menu','menu')]));}
-  else if(Date.now()-last>6*3600e3)say([P(L('back'))],MAIN());
+  if(S.flow&&FLOWS[S.flow]){const st=FLOWS[S.flow].steps[S.step];renderChips(false);if(!S.chips.length&&st){const r=both(()=>st.chips().concat([C('m_menu','menu')]));setChips(mergeChips(r.en,r.th));}}
+  else if(Date.now()-last>6*3600e3)say(()=>[P(L('back'))],()=>MAIN());
   else{if(!S.chips.length)S.chips=MAIN();renderChips(false);}}
 window.__chatLang=paintText;
 window.JNChat={open:()=>{if(S.st!=='full'&&S.st!=='side')expand();},fold:()=>fold(false),state:()=>S.st,ask:t=>{push('u',P(t));heard(t);},score:s=>score(clean(s)),extract:s=>extract(clean(s)),clean};

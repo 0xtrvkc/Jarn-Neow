@@ -76,6 +76,33 @@ test('the reply follows the language typed: mixed Thai and English is Thai', asy
   e.check();
 });
 
+test('the language buttons rewrite what the shaman already said, and keep what the visitor typed', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  const first = page.locator('#cx-log .cx-bot').first();
+  await expect(first).toContainText('scripted guide');
+  await say(page, 'losing trade');
+  await expect(lastBot(page)).toContainText('open trade');
+  await expect(chip(page, 'How much could this trade cost me?')).toBeVisible();
+  await page.click('#chat [data-cl=th]');
+  await expect(first).toContainText('ไกด์ตามสคริปต์');
+  await expect(first).toHaveAttribute('lang', 'th');
+  await expect(lastBot(page)).toContainText('ไม้ที่เปิดอยู่');
+  await expect(chip(page, 'ไม้นี้เสียได้สูงสุดเท่าไร?')).toBeVisible();
+  await expect(page.locator('#cx-log .cx-me').first()).toHaveText('losing trade');
+  await chip(page, 'Martingale').click();
+  await page.click('#chat [data-cl=en]');
+  await expect(first).toContainText('scripted guide');
+  await expect(page.locator('#cx-log .cx-me').last()).toHaveText('Martingale and grid');
+  /* a reload keeps both languages */
+  await page.reload();
+  await page.waitForFunction(() => window.JNChat);
+  await page.evaluate(() => JNChat.open());
+  await page.click('#chat [data-cl=th]');
+  await expect(page.locator('#cx-log .cx-bot').first()).toContainText('ไกด์ตามสคริปต์');
+  e.check();
+});
+
 test('typed questions: topics, numbers in one message, trade calls refused, honest fallback', async ({ page }) => {
   const e = watchErrors(page);
   await fresh(page);
