@@ -38,7 +38,7 @@ const usd=x=>'$'+(+x).toLocaleString('en-US',{maximumFractionDigits:x<10?2:0});
 const T={en:{
   aria:'Chat with Jarn Neow',who:'Jarn Neow',role:'Scripted guide · not AI',app:'Open app',app_l:'Open the full app',
   min:'Fold chat',log:'Conversation',chips:'Suggested replies',in_l:'Type a message',in_ph:'Type your story…',send:'Send',
-  foot:'Education only, not investment advice. Chats stay on this device.',clear:'Clear chat',cleared:'Chat cleared.',
+  foot:'Education only, not investment advice. Chats stay on this device.',clear:'Clear chat',cleared:'Chat cleared.',new_c:'New chat',newed:'New chat started.',undo:'Bring back the old chat',
   bar:'Talk to Jarn Neow',bar_res:'Blow-up risk {r} · talk to Jarn Neow',bar_x:'Expand chat',typing:'Jarn Neow is typing',
   folded:'Calculator opened with your numbers. The chat is folded into a bar at the bottom.',sn:'Show numbers',
   hi:'Hey. I\'m Jarn Neow, spirit doctor for dying trading accounts. I\'m a scripted guide, not AI and not a human: I know risk and survival, not where price goes next.',
@@ -52,6 +52,11 @@ const T={en:{
   miss1:'I didn\'t catch that. I only know trading risk and survival, and I don\'t read the market.',
   miss2:'Still lost, sorry. I\'m a script, so I only know a set list of topics. The calculator might answer it better, or send the question to the maker and I\'ll learn it.',
   nn:'I need a number here, like {ex}.',skip:'Not sure',
+  nn_pct:'This one isn\'t a percentage. Give me a plain number, like {ex}.',
+  r_rng:'{n} doesn\'t work as risk per trade. Give a share of the account from 0.01% to 100%, or an amount like $50.',r_bal:'A dollar amount can\'t be more than the account ({bal}).',
+  pick:'I didn\'t get that one. Tap an answer below, or say it in words.',
+  nn_rng:'{n} is outside what I can check here. Give me a number from {lo} to {hi}.',
+  r_amb:'{n}% of the whole account on one trade, or ${n} per trade?',r_pct:'{n}% of the account',r_usd:'${n} per trade',
   /* guided check: a claim */
   c_wr:'Let\'s check it like a skeptic. What win rate do they claim?',
   c_n:'Over how many trades? Shown somewhere, or just a number in a post?',c_n_x:'Not shown',
@@ -76,25 +81,36 @@ const T={en:{
   b_stop:'How far was your stop loss?',b_stop_g:'How far was your stop loss, in dollars of gold price?',b_nostop:'No stop',
   b_add:'When a trade went against you, did you open more trades or bigger lots?',b_add_y:'Yes, I added more',b_add_e:'An EA / grid did it',b_add_n:'No, one trade at a time',
   b_risk:'Each loss cost about {loss}, which is {rp} of the account per trade.',
-  b_g1:'That\'s careful. At this size, discipline really can protect you.',
-  b_g2:'That\'s on the edge. Survivable, but a bad month will hurt.',
-  b_g3:'That\'s too big. Following your rules perfectly can\'t save an account at this size.',
+  b_g1:'That\'s a careful size.',
+  b_g2:'That\'s on the edge: survivable, but a normal losing streak will hurt.',
+  b_g3:'That\'s too big: a normal losing streak takes a large part of the account.',
+  b_how:'Last one. How did the account go down?',b_how_f:'Fast: in a few trades or days',b_how_s:'Slowly, bit by bit',
   b_k:'{k} losses in a row would cut the account in half. At a 50% win rate that streak shows up within 200 trades {p} of the time.',
+  b_k_s:'It would take {k} losses in a row to halve the account, so a bad streak alone doesn\'t blow it at this size.',
+  b_v_add_big:'Two things did it: the size was already big, and adding to losers made the real position bigger still, until one move took the account.',
   b_k1:'One loss at this size takes half the account or more.',
   b_ns:'No stop means your risk was the whole account. A move of {d} against you empties it, and {sym} often moves about {day} in a single day.',
   b_add_t:'Adding to losers hides the real size: three trades at {lot} lot is a {lot3} lot position. It wins often, until the one move that doesn\'t come back.',
   b_safe:'For 1% risk with that stop, the lot would be about {lot}.',
-  b_disc:'So it wasn\'t your discipline. It was the size.',
+  b_v_ns:'So it wasn\'t your discipline: with no stop, a single move against you was enough.',
+  b_v_size:'So it wasn\'t your discipline. It was the size.',
+  b_v_add:'So your starting size wasn\'t the problem. Adding to losers was: the real position kept growing until one move took the account.',
+  b_v_edge:'So size wasn\'t it. With small losses and no adding, an account only drains like that when the strategy has no edge: over many trades the losses, plus spread and fees, outweigh the wins. Size only sets how fast.',
+  b_v_odd:'Then these numbers can\'t explain it: at {rp} per trade, a few bad trades can\'t empty an account. Something was different on the bad days: a stop moved or removed, a bigger lot, extra trades, or a gap past the stop.',
+  b_v_unk:'At this size, size alone can\'t blow an account. That leaves two suspects: no edge (a slow drain), or trades that broke the plan (a moved stop, a bigger lot, extra trades).',
+  b_also_edge:'A slow drain also points to no edge. Check your win rate against your R:R.',
+  b_edge_c:'Do I have an edge?',
   b_go:'Test this risk in the calculator',b_go_x:'Test the grid in Expert',b_go_ns:'Test no-stop in Expert',b_safe_c:'Show me a safer size',
   b_fig:'Risk per trade {rp}. Zones: up to 1% careful, 1 to 2% edgy, over 2% too big.',
   /* guided check: lot size */
   s_bal:'Let\'s size it. How much is in the account?',s_risk:'How much of the account are you willing to lose on one trade?',
   s_res:'Risking {rp} of {bal} is {loss} per trade. With a {stop} stop on {sym}, that\'s a lot size of about {lot}.',
-  s_min:'That\'s below the smallest lot (0.01). Widen nothing: trade 0.01 only if you accept {rp2} risk, or add to the account first.',
+  s_min:'That\'s below the smallest lot (0.01). Don\'t widen the stop to make it fit: trade 0.01 only if you accept {rp2} risk, or add to the account first.',
   s_note:'Maths, not advice: the stop should come from your plan, then the size from the stop. Never the other way round.',
   s_again:'Size another trade',
   /* guided check: a prop challenge */
-  p_wr:'Let\'s see the odds. What\'s your win rate?',p_rr:'And your R:R (average win ÷ average loss)?',p_risk:'How much do you risk per trade?',
+  p_wr:'Let\'s see the odds. What\'s your win rate?',p_rr:'And your R:R (average win ÷ average loss)?',p_risk:'How much of the account do you risk per trade?',p_acct:'How big is the challenge account?',
+  p_big:'At {r} per trade, one or two losses break the daily (−5%) or total (−10%) loss limit. That\'s a coin toss with the fee, not a plan.',
   p_res:'In 4,000 simulated challenges (target +8%, max loss −10%, daily loss −5%), you passed {pass}.',
   p_exp:'Your edge is {e} per trade risked. {more}',p_neg:'Your numbers lose money on average, so passing would be luck.',p_pos:'',
   p_tip:'Smaller risk passes more often but takes longer; bigger risk is a coin toss with the fee.',
@@ -117,7 +133,7 @@ const T={en:{
   },th:{
   aria:'แชตกับจารย์เหนียว',who:'จารย์เหนียว',role:'ไกด์ตามสคริปต์ · ไม่ใช่ AI',app:'เปิดแอป',app_l:'เปิดแอปเต็ม',
   min:'ย่อแชต',log:'บทสนทนา',chips:'คำตอบที่แนะนำ',in_l:'พิมพ์ข้อความ',in_ph:'เล่ามาได้เลย…',send:'ส่ง',
-  foot:'เพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน แชตเก็บไว้ในเครื่องนี้เท่านั้น',clear:'ล้างแชต',cleared:'ล้างแชตแล้ว',
+  foot:'เพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน แชตเก็บไว้ในเครื่องนี้เท่านั้น',clear:'ล้างแชต',cleared:'ล้างแชตแล้ว',new_c:'เริ่มแชตใหม่',newed:'เริ่มแชตใหม่แล้ว',undo:'เอาแชตเก่ากลับมา',
   bar:'คุยกับจารย์เหนียว',bar_res:'โอกาสพอร์ตแตก {r} · คุยกับจารย์เหนียว',bar_x:'ขยายแชต',typing:'จารย์เหนียวกำลังพิมพ์',
   folded:'เปิดเครื่องคำนวณพร้อมตัวเลขของเจ้าแล้ว แชตย่อเป็นแถบอยู่ด้านล่าง',sn:'ดูตัวเลข',
   hi:'ว่าไง ข้าคือจารย์เหนียว หมอผีประจำพอร์ตแตก ข้าเป็นไกด์ตามสคริปต์ ไม่ใช่ AI และไม่ใช่คน ข้ารู้เรื่องความเสี่ยงกับการรอด แต่ไม่รู้ว่าราคาจะไปทางไหน',
@@ -131,6 +147,11 @@ const T={en:{
   miss1:'ข้าจับใจความไม่ได้ ข้ารู้แค่เรื่องความเสี่ยงกับการรอด และอ่านตลาดไม่เป็น',
   miss2:'ยังไม่เข้าใจอยู่ดี ขอโทษนะ ข้าเป็นสคริปต์ เลยรู้แค่หัวข้อที่เขียนไว้ ลองเครื่องคำนวณดู หรือส่งคำถามนี้ให้คนทำ แล้วข้าจะได้เรียนรู้เพิ่ม',
   nn:'ตรงนี้ข้าขอเป็นตัวเลขนะ เช่น {ex}',skip:'ไม่แน่ใจ',
+  nn_pct:'ข้อนี้ไม่ใช่เปอร์เซ็นต์ ขอเป็นตัวเลขธรรมดา เช่น {ex}',
+  r_rng:'{n} ใช้เป็นความเสี่ยงต่อไม้ไม่ได้ ขอเป็นเปอร์เซ็นต์ของพอร์ตตั้งแต่ 0.01% ถึง 100% หรือเป็นจำนวนเงิน เช่น $50',r_bal:'จำนวนเงินต้องไม่เกินเงินในพอร์ต ({bal})',
+  pick:'ข้อนี้ข้ายังไม่เข้าใจ แตะคำตอบด้านล่าง หรือพิมพ์เป็นคำก็ได้',
+  nn_rng:'{n} อยู่นอกช่วงที่ข้าเช็กได้ ขอเป็นตัวเลขตั้งแต่ {lo} ถึง {hi}',
+  r_amb:'{n}% ของพอร์ตทั้งหมดต่อไม้ หรือ ${n} ต่อไม้',r_pct:'{n}% ของพอร์ต',r_usd:'${n} ต่อไม้',
   c_wr:'มาเช็กแบบคนขี้สงสัยกัน เขาอ้างว่าวินเรทเท่าไหร่',
   c_n:'จากกี่ไม้ มีให้ดูจริง หรือแค่ตัวเลขในโพสต์',c_n_x:'ไม่ได้บอก',
   c_rr:'ตอนชนะได้เยอะแค่ไหน เทียบกับตอนแพ้',c_rr_b:'ชนะได้ 2 เท่าของที่แพ้',c_rr_s:'พอๆ กัน',c_rr_l:'แพ้ 2 เท่าของที่ชนะ',c_rr_x:'ไม่ได้บอก',
@@ -153,15 +174,25 @@ const T={en:{
   b_stop:'ตั้ง SL ห่างแค่ไหน',b_stop_g:'ตั้ง SL ห่างแค่ไหน นับเป็นดอลลาร์ของราคาทอง',b_nostop:'ไม่ได้ตั้ง',
   b_add:'ตอนไม้สวนทาง เจ้าเปิดไม้เพิ่มหรือเพิ่มล็อตไหม',b_add_y:'ใช่ เปิดเพิ่ม',b_add_e:'EA / Grid เปิดให้',b_add_n:'ไม่ เทรดทีละไม้',
   b_risk:'แพ้แต่ละไม้เสียประมาณ {loss} คิดเป็น {rp} ของพอร์ตต่อไม้',
-  b_g1:'ระดับนี้ระวังดี ที่ขนาดนี้ วินัยช่วยปกป้องพอร์ตได้จริง',
-  b_g2:'ระดับนี้เสี่ยงอยู่ รอดได้ แต่เดือนแย่ๆ จะเจ็บ',
-  b_g3:'ระดับนี้ใหญ่เกินไป ต่อให้ทำตามกฎเป๊ะ ก็รักษาพอร์ตที่ขนาดนี้ไม่ได้',
+  b_g1:'ขนาดนี้ระวังดีแล้ว',
+  b_g2:'ขนาดนี้เริ่มเสี่ยง รอดได้ แต่เจอแพ้ติดกันตามปกติก็เจ็บ',
+  b_g3:'ขนาดนี้ใหญ่เกินไป แพ้ติดกันตามปกติก็กินพอร์ตไปก้อนใหญ่',
+  b_how:'ข้อสุดท้าย พอร์ตหมดแบบไหน',b_how_f:'เร็ว หมดในไม่กี่ไม้หรือไม่กี่วัน',b_how_s:'ช้าๆ ค่อยๆ ลดลง',
   b_k:'แพ้ติดกัน {k} ไม้ พอร์ตจะหายไปครึ่งหนึ่ง ถ้าวินเรท 50% การแพ้ติดกันขนาดนั้นจะเกิดภายใน 200 ไม้ {p} ของเวลา',
+  b_k_s:'ต้องแพ้ติดกัน {k} ไม้พอร์ตถึงจะหายครึ่ง ที่ขนาดนี้แพ้ติดกันอย่างเดียวจึงทำพอร์ตแตกไม่ได้',
+  b_v_add_big:'มีสองอย่างรวมกัน ขนาดไม้ใหญ่อยู่แล้ว แล้วยังเปิดเพิ่มตอนแพ้ให้ขนาดจริงใหญ่ขึ้นอีก จนราคาวิ่งสวนครั้งเดียวพอร์ตก็หมด',
   b_k1:'ที่ขนาดนี้ แพ้ไม้เดียวพอร์ตหายครึ่งหนึ่งหรือมากกว่า',
   b_ns:'ไม่ตั้ง SL แปลว่าความเสี่ยงคือทั้งพอร์ต ราคาวิ่งสวน {d} พอร์ตก็หมด และ {sym} วิ่งประมาณ {day} ได้ในวันเดียวบ่อยๆ',
   b_add_t:'การเปิดเพิ่มตอนแพ้ซ่อนขนาดจริงไว้ เปิด 3 ไม้ ไม้ละ {lot} ล็อต ก็คือถือ {lot3} ล็อต ชนะบ่อยก็จริง จนเจอราคาที่วิ่งไปแล้วไม่กลับมา',
   b_safe:'ถ้าจะเสี่ยง 1% ด้วย SL เท่านี้ ควรออกประมาณ {lot} ล็อต',
-  b_disc:'สรุปคือไม่ใช่เพราะเจ้าขาดวินัย แต่เพราะขนาดไม้',
+  b_v_ns:'สรุปคือไม่ใช่เพราะเจ้าขาดวินัย ไม่มี SL ราคาวิ่งสวนครั้งเดียวก็พอแล้ว',
+  b_v_size:'สรุปคือไม่ใช่เพราะเจ้าขาดวินัย แต่เพราะขนาดไม้',
+  b_v_add:'สรุปคือขนาดไม้ตอนเริ่มไม่ใช่ปัญหา ปัญหาคือการเปิดเพิ่มตอนแพ้ ขนาดจริงโตขึ้นเรื่อยๆ จนราคาวิ่งสวนครั้งเดียวพอร์ตก็หมด',
+  b_v_edge:'สรุปคือไม่ใช่เรื่องขนาดไม้ แพ้ไม้ละนิดและไม่เปิดเพิ่ม พอร์ตจะค่อยๆ หมดแบบนี้ได้ก็ต่อเมื่อระบบไม่มี edge เทรดไปหลายไม้ ขาดทุนรวมค่าสเปรดและค่าธรรมเนียมมากกว่ากำไร ขนาดไม้แค่กำหนดว่าจะหมดเร็วหรือช้า',
+  b_v_odd:'งั้นตัวเลขนี้อธิบายไม่ได้ เสี่ยงไม้ละ {rp} แพ้ไม่กี่ไม้พอร์ตไม่หมด วันที่แย่ต้องมีอะไรต่างไป เช่น เลื่อนหรือเอา SL ออก ออกล็อตใหญ่ขึ้น เปิดไม้เพิ่ม หรือราคากระโดดข้าม SL',
+  b_v_unk:'ที่ขนาดนี้ ขนาดไม้อย่างเดียวทำพอร์ตแตกไม่ได้ เหลือผู้ต้องสงสัยสองตัว คือระบบไม่มี edge (พอร์ตค่อยๆ หมด) หรือมีไม้ที่ผิดแผน (เลื่อน SL ออกล็อตใหญ่ขึ้น เปิดไม้เพิ่ม)',
+  b_also_edge:'พอร์ตที่ค่อยๆ หมดยังบอกด้วยว่าระบบอาจไม่มี edge ลองเทียบวินเรทกับ R:R ดู',
+  b_edge_c:'ระบบเรามี edge ไหม',
   b_go:'ลองความเสี่ยงนี้ในเครื่องคำนวณ',b_go_x:'ทดสอบ Grid ในโหมดโปร',b_go_ns:'ทดสอบแบบไม่ตั้ง SL ในโหมดโปร',b_safe_c:'ขอดูขนาดที่ปลอดภัยกว่า',
   b_fig:'เสี่ยงต่อไม้ {rp} โซน: ไม่เกิน 1% ระวังดี, 1–2% เริ่มเสี่ยง, เกิน 2% ใหญ่เกินไป',
   s_bal:'มาคำนวณขนาดไม้กัน ในพอร์ตมีเงินเท่าไหร่',s_risk:'ยอมเสียได้กี่เปอร์เซ็นต์ของพอร์ตต่อไม้',
@@ -169,7 +200,8 @@ const T={en:{
   s_min:'ต่ำกว่าล็อตเล็กสุด (0.01) ถ้าจะเทรด 0.01 ต้องรับความเสี่ยง {rp2} ได้ หรือเติมพอร์ตก่อน',
   s_note:'นี่คือคณิตศาสตร์ ไม่ใช่คำแนะนำ SL ต้องมาจากแผนก่อน แล้วค่อยได้ขนาดไม้จาก SL ห้ามทำกลับกัน',
   s_again:'คำนวณไม้อื่น',
-  p_wr:'มาดูโอกาสกัน วินเรทของเจ้าเท่าไหร่',p_rr:'แล้ว R:R ล่ะ (กำไรเฉลี่ย ÷ ขาดทุนเฉลี่ย)',p_risk:'เสี่ยงต่อไม้กี่เปอร์เซ็นต์',
+  p_wr:'มาดูโอกาสกัน วินเรทของเจ้าเท่าไหร่',p_rr:'แล้ว R:R ล่ะ (กำไรเฉลี่ย ÷ ขาดทุนเฉลี่ย)',p_risk:'เสี่ยงต่อไม้กี่เปอร์เซ็นต์ของพอร์ต',p_acct:'บัญชี challenge ขนาดเท่าไหร่',
+  p_big:'เสี่ยงไม้ละ {r} แพ้ไม้สองไม้ก็ชนกฎขาดทุนรายวัน (−5%) หรือขาดทุนรวม (−10%) แล้ว แบบนี้คือเสี่ยงดวงกับค่าสมัคร ไม่ใช่แผน',
   p_res:'จำลองชาเลนจ์ 4,000 รอบ (เป้า +8% ขาดทุนสูงสุด −10% ขาดทุนต่อวัน −5%) เจ้าผ่าน {pass}',
   p_exp:'edge ของเจ้าคือ {e} ต่อความเสี่ยงที่ลงไป {more}',p_neg:'ตัวเลขของเจ้าขาดทุนโดยเฉลี่ย ถ้าผ่านก็คือดวง',p_pos:'',
   p_tip:'เสี่ยงน้อยผ่านบ่อยกว่าแต่ช้ากว่า เสี่ยงเยอะก็เหมือนโยนเหรียญพร้อมจ่ายค่าสมัคร',
@@ -503,7 +535,9 @@ html.cx-bar body{padding-bottom:92px}html.cx-bar{scroll-padding-bottom:100px}
 html.cx-side body{margin-right:380px}
 html.cx-on .fbl,html.cx-on .fbtip{display:none!important}
 html.cx-full body{overflow:hidden}
-@media (max-width:400px){.cx-h .cx-av{display:none}.cx-app{padding:.35rem .7rem}}
+@media (max-width:400px){.cx-h{gap:.35rem}.cx-who h2{font-size:.98rem}.cx-h .cx-av{display:none}.cx-app{padding:.35rem .6rem}
+/* small phones: the language switch shows only the other language, one tap to switch */
+.cx-lang button[aria-pressed=true]{display:none}.cx-lang button{min-width:44px;height:44px}}
 `;
 {const st=document.createElement('style');st.id='cx-css';st.textContent=CSS;document.head.appendChild(st);}
 
@@ -511,7 +545,7 @@ html.cx-full body{overflow:hidden}
 const KEY='jn_chat';
 let S={st:'off',flow:null,step:0,sl:{},chips:[],miss:0,snap:null,seen:0};
 let LOG=[];
-try{const d=JSON.parse(store.get(KEY)||'null');if(d&&d.v===1){LOG=Array.isArray(d.log)?d.log.slice(-60):[];if(d.s)S=Object.assign(S,d.s);}}catch(e){}
+try{const d=JSON.parse(store.get(KEY)||'null');if(d&&d.v===1){LOG=Array.isArray(d.log)?d.log.slice(-60):[];if(d.s)S=Object.assign(S,d.s);S.chips=(S.chips||[]).filter(c=>c&&c.v!=='undo');}}catch(e){}
 const save=()=>{try{store.set(KEY,JSON.stringify({v:1,log:LOG.slice(-60),s:{flow:S.flow,step:S.step,sl:S.sl,chips:S.chips,miss:S.miss,snap:S.snap,seen:Date.now()}}));}catch(e){}};
 
 /* ================= the page ================= */
@@ -519,6 +553,7 @@ const el=document.createElement('section');el.id='chat';el.className='cx';el.dat
 el.innerHTML=`<div class="cx-panel" id="cx-panel">
   <header class="cx-h">${SPR('shaman_happy',1,'cx-av')}<div class="cx-who"><h2 id="cx-t"></h2><p id="cx-role"></p></div>
     <div class="seg langseg cx-lang" role="group" aria-label="Language"><button type="button" data-cl="en">EN</button><button type="button" data-cl="th">ไทย</button></div>
+    <button type="button" class="cx-ib" id="cx-new"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
     <button type="button" class="cx-ib" id="cx-min"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 14l7-7 7 7" transform="rotate(180 12 12)"/></svg></button>
     <button type="button" class="btn cx-app" id="cx-app"></button></header>
   <div class="cx-sc" id="cx-sc"><div class="cx-log" id="cx-log" role="log" aria-live="polite" aria-relevant="additions" aria-atomic="false"></div>
@@ -537,7 +572,7 @@ const sc=$('cx-sc');sc.tabIndex=0;const chipsEl=$('cx-ch'),q=$('cx-q'),typ=$('cx
 
 function paintText(){
   const lg=LG();el.setAttribute('aria-label',L('aria'));$('cx-t').textContent=L('who');$('cx-role').textContent=L('role');
-  $('cx-app').textContent=L('app')+' ›';$('cx-app').title=L('app_l');$('cx-min').setAttribute('aria-label',L('min'));
+  $('cx-app').textContent=L('app')+' ›';$('cx-app').title=L('app_l');$('cx-min').setAttribute('aria-label',L('min'));$('cx-new').setAttribute('aria-label',L('new_c'));$('cx-new').title=L('new_c');
   log.setAttribute('aria-label',L('log'));chipsEl.setAttribute('aria-label',L('chips'));$('cx-ql').textContent=L('in_l');q.placeholder=L('in_ph');
   $('cx-send').setAttribute('aria-label',L('send'));$('cx-ft').textContent=L('foot');$('cx-clr').textContent=L('clear');
   el.querySelectorAll('[data-cl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cl===lg)));
@@ -595,6 +630,7 @@ function renderChips(fresh){
   chipsEl.hidden=!S.chips.length;
   if(fresh&&had){const f=chipsEl.querySelector('button');if(f){f.focus({preventScroll:true});holdFocus=false;}else{sc.focus({preventScroll:true});holdFocus=true;}}}
 chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)return;const c=S.chips[+b.dataset.i];if(!c)return;
+  if(c.v==='undo'){undoChat();return;}
   push('u',dual(()=>P(chipLabel(c))));act(c.v,true);});
 
 /* ----- menus ----- */
@@ -633,8 +669,16 @@ function heard(raw){
   if((x.lot!==undefined||x.stop!==undefined)&&(!top||top.sc<3||top.id==='f:blow'||top.id==='f:size'||top.id==='card:pip')){startFlow(top&&top.id==='f:blow'?'f:blow':top&&top.id==='f:size'?'f:size':(x.lot!==undefined?'f:blow':'f:size'),x);return;}
   /* inside a check, only a clear change of topic leaves it; anything else gets a reminder of what it needs */
   if(S.flow&&(!top||top.sc<3)){const st=FLOWS[S.flow].steps[S.step];
+    const amb=st&&st.parse.amb&&st.parse.amb(s);
+    if(amb!==undefined){say(()=>[P(L('r_amb',{n:num(amb)}))],()=>[C('x',{set:amb},{x:L('r_pct',{n:num(amb)})}),C('x',{set:{usd:amb}},{x:L('r_usd',{n:num(amb)})}),C('m_menu','menu')]);return;}
+    const n=firstNum(s);
+    const g=st&&(typeof st.rng==='function'?st.rng():st.rng||(st.parse.lo!==undefined?[st.parse.lo,st.parse.hi]:null));
+    const shown=Math.abs(n)>=0.01||n===0?num(n):String(+n.toPrecision(3));
+    if(g&&isFinite(n)&&/%/.test(s)&&!st.parse.pct){say(()=>[P(L('nn_pct',{ex:st.ex||'1'}))],()=>st.chips().concat([C('m_menu','menu')]));return;}
+    if(st&&isFinite(n)&&st.parse.oor){say(()=>[P(L(st.parse.oor,{n:shown,bal:usd(S.sl.bal||0)})+(S.sl.bal?' '+L('r_bal',{bal:usd(S.sl.bal)}):''))],()=>st.chips().concat([C('m_menu','menu')]));return;}
+    if(g&&isFinite(n)){say(()=>[P(L('nn_rng',{n:shown,lo:num(g[0]),hi:num(g[1])}))],()=>st.chips().concat([C('m_menu','menu')]));return;}
     if(st&&++S.fmiss>2){endFlow();S.miss=1;say(()=>[P(L('miss2'))],()=>[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);lastMiss=raw;return;}
-    if(st){say(()=>st.ex?[P(L('nn',{ex:st.ex}))]:[P(st.ask())],()=>st.chips().concat([C('m_menu','menu')]));return;}}
+    if(st){say(()=>st.ex?[P(L('nn',{ex:st.ex}))]:[P(L('pick')),P(st.ask())],()=>st.chips().concat([C('m_menu','menu')]));return;}}
   if(top&&top.sc>=3&&clear(top,second)){S.miss=0;act(top.id,false,x);return;}
   if(top&&top.sc>=3&&second){S.miss=0;say(()=>[P(L('dym'))],()=>sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
   if(top&&top.sc>=1){S.miss=0;say(()=>[P(L('dym'))],()=>sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
@@ -675,36 +719,48 @@ function act(v,fromChip,x){
   if(v.startsWith('go:')){GO[v.slice(3)]&&GO[v.slice(3)]();return;}}
 
 /* ================= guided checks ================= */
-const numIn=(lo,hi)=>s=>{const n=firstNum(s);return isFinite(n)&&n>=lo&&n<=hi?n:undefined;};
+/* a % sign only answers a question that asks for a share; "150%" is not a lot size */
+const numIn=(lo,hi,pct)=>Object.assign(s=>{if(!pct&&/%/.test(s))return undefined;const n=firstNum(s);return isFinite(n)&&n>=lo&&n<=hi?n:undefined;},{lo,hi,pct});
+/* risk per trade: "1", "1%" are a share of the account; "$50", "50 usd" are money; a bare 21 to 100 could be either, so it's asked */
+const riskParse=(s,raw)=>{const n=firstNum(s),r=String(raw||s);if(!isFinite(n)||n<=0)return undefined;
+  const money=v=>v<=(S.sl.bal||1e7)?{usd:v}:undefined;   /* a loss bigger than the account isn't a risk per trade */
+  if(/\$|usd|dollar|ดอล|เหรียญ/i.test(r))return money(n);
+  if(n<0.01)return undefined;
+  if(/%|percent|เปอร์เซ็น|เปอร์/i.test(r))return n<=100?n:undefined;
+  return n<=20?n:n>100?money(n):undefined;};
+riskParse.oor='r_rng';riskParse.pct=1;
+riskParse.amb=s=>{const n=firstNum(s);return isFinite(n)&&n>20&&n<=100?n:undefined;};
 const nb=s=>/not sure|don.?t know|dunno|idk|skip|ไม่รู้|ไม่แน่ใจ|ไม่ได้บอก|ข้าม/.test(s)?null:undefined;
 const or=(...f)=>s=>{for(const g of f){const r=g(s);if(r!==undefined)return r;}return undefined;};
 const symParse=s=>{const x=extract(s);if(x.sym)return x.sym;if(/other|อื่น/.test(s))return'OTHER';return undefined;};
-const stopParse=s=>/no stop|none|ไม่(?:ได้)?ตั้ง|ไม่มี|ไม่ใส่/.test(s)?0:numIn(0.1,5000)(s);
+const stopParse=s=>/%/.test(s)?undefined:/no stop|none|ไม่(?:ได้)?ตั้ง|ไม่มี|ไม่ใส่/.test(s)?0:numIn(0.1,5000)(s);
 const pc=n=>n+'%';
 const FLOWS={
  'f:claim':{steps:[
-   {k:'wr',ask:()=>L('c_wr'),ex:'67',chips:()=>[55,67,80,92].map(n=>C('x',{set:n},{x:pc(n)})),parse:numIn(1,100)},
-   {k:'n',ask:()=>L('c_n'),ex:'40',chips:()=>[20,50,200].map(n=>C('x',{set:n},{x:LG()==='th'?n+' ไม้':n+' trades'})).concat([C('c_n_x',{set:null})]),parse:or(nb,numIn(1,100000))},
-   {k:'rr',ask:()=>L('c_rr'),ex:'1.5',chips:()=>[C('c_rr_b',{set:2}),C('c_rr_s',{set:1}),C('c_rr_l',{set:0.5}),C('c_rr_x',{set:null})],parse:or(nb,s=>{const x=extract(s);if(x.rr)return x.rr;if(/bigger|มากกว่า|ชนะได้/.test(s))return 2;if(/same|เท่า|พอๆ/.test(s))return 1;return numIn(0.05,20)(s);})},
+   {k:'wr',ask:()=>L('c_wr'),ex:'67',chips:()=>[55,67,80,92].map(n=>C('x',{set:n},{x:pc(n)})),parse:numIn(1,100,1)},
+   {k:'n',rng:[1,100000],ask:()=>L('c_n'),ex:'40',chips:()=>[20,50,200].map(n=>C('x',{set:n},{x:LG()==='th'?n+' ไม้':n+' trades'})).concat([C('c_n_x',{set:null})]),parse:or(nb,numIn(1,100000))},
+   {k:'rr',rng:[0.05,20],ask:()=>L('c_rr'),ex:'1.5',chips:()=>[C('c_rr_b',{set:2}),C('c_rr_s',{set:1}),C('c_rr_l',{set:0.5}),C('c_rr_x',{set:null})],parse:or(nb,s=>{const x=extract(s);if(x.rr)return x.rr;if(/bigger|มากกว่า|ชนะได้/.test(s))return 2;if(/same|เท่า|พอๆ/.test(s))return 1;return numIn(0.05,20)(s);})},
    {k:'sh',ask:()=>L('c_sh'),chips:()=>[C('c_sh_a',{set:'all'}),C('c_sh_p',{set:'pay'}),C('c_sh_x',{set:null})],parse:or(nb,s=>/all|every|live|ทุกไม้|สด/.test(s)?'all':/payout|screen|slip|สลิป|แคป/.test(s)?'pay':undefined)}],
    done:claimDone},
  'f:blow':{steps:[
    {k:'bal',ask:()=>L('b_bal'),ex:'1000',chips:()=>[100,500,1000,5000].map(n=>C('x',{set:n},{x:usd(n)})),parse:numIn(1,1e8)},
    {k:'sym',ask:()=>L('b_sym'),chips:()=>[C('x',{set:'XAUUSD'},{x:LG()==='th'?'ทอง (XAUUSD)':'Gold (XAUUSD)'}),C('x',{set:'EURUSD'},{x:'EURUSD'}),C('x',{set:'USDJPY'},{x:'USDJPY'}),C('b_oth',{set:'OTHER'})],parse:symParse},
    {k:'lot',ask:()=>L('b_lot'),ex:'0.1',chips:()=>[0.01,0.1,0.5,1].map(n=>C('x',{set:n},{x:String(n)})),parse:numIn(0.01,500)},
-   {k:'stop',ask:()=>SYM[S.sl.sym||'OTHER'].g?L('b_stop_g'):L('b_stop'),ex:'30',chips:()=>stopChips(),parse:stopParse},
-   {k:'add',ask:()=>L('b_add'),chips:()=>[C('b_add_y',{set:'y'}),C('b_add_e',{set:'e'}),C('b_add_n',{set:'n'})],parse:s=>/ea|grid|bot|กริด|บอท/.test(s)?'e':/yes|yeah|added|ใช่|เปิดเพิ่ม|เคย/.test(s)?'y':/no|nope|ไม่/.test(s)?'n':undefined}],
+   {k:'stop',rng:[0.1,5000],ask:()=>SYM[S.sl.sym||'OTHER'].g?L('b_stop_g'):L('b_stop'),ex:'30',chips:()=>stopChips(),parse:stopParse},
+   {k:'add',ask:()=>L('b_add'),chips:()=>[C('b_add_y',{set:'y'}),C('b_add_e',{set:'e'}),C('b_add_n',{set:'n'})],parse:s=>/ea|grid|bot|กริด|บอท/.test(s)?'e':/yes|yeah|added|ใช่|เปิดเพิ่ม|เคย/.test(s)?'y':/no|nope|ไม่/.test(s)?'n':undefined},
+   {k:'how',ask:()=>L('b_how'),chips:()=>[C('b_how_f',{set:'f'}),C('b_how_s',{set:'s'}),C('skip','skip')],parse:s=>/fast|quick|sudden|one trade|เร็ว|ไม่กี่|ทีเดียว|วันเดียว/.test(s)?'f':/slow|bit by bit|gradual|month|ช้า|ค่อยๆ|เดือน/.test(s)?'s':/not sure|dunno|don.?t know|ไม่แน่ใจ|ไม่รู้/.test(s)?null:undefined}],
    done:blowDone},
  'f:size':{steps:[
    {k:'bal',ask:()=>L('s_bal'),ex:'1000',chips:()=>[100,500,1000,5000].map(n=>C('x',{set:n},{x:usd(n)})),parse:numIn(1,1e8)},
    {k:'sym',ask:()=>L('b_sym'),chips:()=>[C('x',{set:'XAUUSD'},{x:LG()==='th'?'ทอง (XAUUSD)':'Gold (XAUUSD)'}),C('x',{set:'EURUSD'},{x:'EURUSD'}),C('x',{set:'USDJPY'},{x:'USDJPY'}),C('b_oth',{set:'OTHER'})],parse:symParse},
    {k:'stop',ask:()=>SYM[S.sl.sym||'OTHER'].g?L('b_stop_g'):L('b_stop'),ex:'30',chips:()=>stopChips().filter(c=>c.v.set!==0),parse:numIn(0.1,5000)},
-   {k:'risk',ask:()=>L('s_risk'),ex:'1',chips:()=>[0.5,1,2].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(0.01,100)}],
+   {k:'risk',rng:[0.01,100],ask:()=>L('s_risk'),ex:'1',chips:()=>[0.5,1,2].map(n=>C('x',{set:n},{x:n+'%'})),parse:riskParse}],
    done:sizeDone},
  'f:prop':{steps:[
-   {k:'wr',ask:()=>L('p_wr'),ex:'45',chips:()=>[40,50,60].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(1,99)},
-   {k:'rr',ask:()=>L('p_rr'),ex:'1.5',chips:()=>[1,1.5,2].map(n=>C('x',{set:n},{x:'1:'+n})),parse:s=>{const x=extract(s);return x.rr||numIn(0.1,20)(s);}},
-   {k:'risk',ask:()=>L('p_risk'),ex:'1',chips:()=>[0.5,1,2].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(0.05,20)}],
+   {k:'wr',ask:()=>L('p_wr'),ex:'45',chips:()=>[40,50,60].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(1,99,1)},
+   {k:'rr',rng:[0.1,20],ask:()=>L('p_rr'),ex:'1.5',chips:()=>[1,1.5,2].map(n=>C('x',{set:n},{x:'1:'+n})),parse:s=>{if(/%/.test(s))return undefined;const x=extract(s);return x.rr||numIn(0.1,20)(s);}},
+   {k:'risk',rng:[0.01,100],ask:()=>L('p_risk'),ex:'1',chips:()=>[0.5,1,2].map(n=>C('x',{set:n},{x:n+'%'})),parse:riskParse},
+   {k:'acct',when:()=>S.sl.risk&&S.sl.risk.usd,rng:()=>[Math.max(100,S.sl.risk.usd),1e7],ask:()=>L('p_acct'),ex:'10000',chips:()=>[5000,10000,25000,100000].filter(n=>n>=S.sl.risk.usd).map(n=>C('x',{set:n},{x:usd(n)})),parse:s=>{const n=numIn(100,1e7)(s);return n!==undefined&&n>=S.sl.risk.usd?n:undefined;}}],
    done:propDone}};
 function stopChips(){const g=SYM[S.sl.sym||'OTHER'].g;return(g?[3,5,10]:[20,50,100]).map(n=>C('x',{set:n},{x:g?'$'+n:n+(LG()==='th'?' จุด':' pips')})).concat([C('b_nostop',{set:0})]);}
 function startFlow(id,x){
@@ -714,7 +770,7 @@ function startFlow(id,x){
 function nextStep(){S.step++;turn([]);}
 /* ask the next missing number, or finish */
 function turn(pre){const f=FLOWS[S.flow];
-  while(S.step<f.steps.length&&S.sl[f.steps[S.step].k]!==undefined)S.step++;
+  while(S.step<f.steps.length&&(S.sl[f.steps[S.step].k]!==undefined||(f.steps[S.step].when&&!f.steps[S.step].when())))S.step++;
   if(S.step>=f.steps.length){const fl=S.flow,sl=Object.assign({},S.sl);S.flow=null;save();f.done(sl,fl);return;}
   const st=f.steps[S.step];save();say(()=>pre.concat([P(st.ask())]),()=>st.chips().concat([C('m_menu','menu')]));}
 function endFlow(){S.flow=null;S.step=0;save();}
@@ -745,20 +801,26 @@ function blowDone(sl){sayFn(()=>{
   else{const loss=lot*sl.stop*sy.v;rp=loss/bal*100;
     out.push(P(L('b_risk',{loss:usd(loss),rp:pc(r2(rp))}))+fig(gaugeSvg(rp),L('b_fig',{rp:pc(r2(rp))}),[[L('w_risk'),pc(r2(rp))],[LG()==='th'?'เสียต่อไม้':'Loss per trade',usd(loss)]]));
     out.push(P(rp<=1?L('b_g1'):rp<=2?L('b_g2'):L('b_g3')));
-    const r=rp/100;if(r>=0.5)out.push(P(L('b_k1')));else{const k=Math.ceil(Math.log(0.5)/Math.log(1-r));out.push(P(L('b_k',{k,p:pct(streakP(k,200,0.5))})));}}
+    const r=rp/100;if(r>=0.5)out.push(P(L('b_k1')));else{const k=Math.ceil(Math.log(0.5)/Math.log(1-r));out.push(P(rp<=2?L('b_k_s',{k}):L('b_k',{k,p:pct(streakP(k,200,0.5))})));}}
   if(sl.add==='y'||sl.add==='e')out.push(P(L('b_add_t',{lot:num(lot),lot3:num(r2(lot*3))})));
-  if(rp>2||sl.add!=='n')out.push(P(L('b_disc')));
+  /* one verdict that fits all the answers: no stop, then adding, then size; a small size with no adding points at the edge or at trades that broke the plan */
+  const added=sl.add==='y'||sl.add==='e',how=sl.how;let edge=false;
+  if(!sl.stop)out.push(P(L('b_v_ns')));
+  else if(added){out.push(P(L(rp>2?'b_v_add_big':'b_v_add')));if(how==='s'&&rp<=2){out.push(P(L('b_also_edge')));edge=true;}}
+  else if(rp>2){out.push(P(L('b_v_size')));if(how==='s'){out.push(P(L('b_also_edge')));edge=true;}}
+  else{edge=how!=='f';out.push(P(how==='s'?L('b_v_edge'):how==='f'?L('b_v_odd',{rp:pc(r2(rp))}):L('b_v_unk')));}
   const safe=sl.stop?bal*0.01/(sl.stop*sy.v):null;
   LAST={k:'blow',rp:Math.min(100,Math.max(0.1,r2(rp))),safe,bal,sym:sl.sym,stop:sl.stop,lot,add:sl.add};
   const ch=[];
-  if(sl.stop)ch.push(C('b_go','go:blow',{main:1}));
+  if(edge)ch.push(C('b_edge_c','card:edge',{main:1}));
+  if(sl.stop)ch.push(C('b_go','go:blow',{main:!edge}));
   if(sl.add==='y'||sl.add==='e')ch.push(C('b_go_x','go:grid',{main:!sl.stop}));
   if(!sl.stop)ch.push(C('b_go_ns','go:nostop',{main:1}));
-  if(safe)ch.push(C('b_safe_c','go:safe'));
+  if(safe&&rp>1)ch.push(C('b_safe_c','go:safe'));
   ch.push(C('m_menu','menu'));
   return[out,ch];});}
 function sizeDone(sl){sayFn(()=>{
-  const sy=SYM[sl.sym||'OTHER'],bal=sl.bal||1000,risk=sl.risk==null?1:sl.risk,stop=sl.stop||(sy.g?5:30),loss=bal*risk/100,lot=loss/(stop*sy.v);
+  const sy=SYM[sl.sym||'OTHER'],bal=sl.bal||1000,risk=sl.risk==null?1:sl.risk.usd?r2(Math.min(100,sl.risk.usd/bal*100)):sl.risk,stop=sl.stop||(sy.g?5:30),loss=bal*risk/100,lot=loss/(stop*sy.v);
   const symN=sl.sym&&sl.sym!=='OTHER'?sl.sym:(LG()==='th'?'คู่เงินนี้':'this pair'),st=sy.g?'$'+num(stop):num(stop)+(LG()==='th'?' จุด':' pips');
   const out=[P(L('s_res',{rp:pc(risk),bal:usd(bal),loss:usd(loss),stop:st,sym:symN,lot:lot>=0.01?num(Math.floor(lot*100)/100):'0.01'}))];
   if(lot<0.01)out.push(P(L('s_min',{rp2:pc(r2(0.01*stop*sy.v/bal*100))})));
@@ -766,13 +828,13 @@ function sizeDone(sl){sayFn(()=>{
   LAST={k:'size',risk};
   return[out,[C('b_go','go:size',{main:1}),C('s_again','f:size'),C('m_menu','menu')]];});}
 function propDone(sl){sayFn(()=>{
-  const wr=sl.wr==null?45:sl.wr,rr=sl.rr==null?1.5:sl.rr,risk=sl.risk==null?1:sl.risk,pass=propPass(wr,rr,risk),e=wr/100*rr-(1-wr/100);
+  const wr=sl.wr==null?45:sl.wr,rr=sl.rr==null?1.5:sl.rr,risk=sl.risk==null?1:sl.risk.usd?r2(Math.min(100,sl.risk.usd/(sl.acct||10000)*100)):sl.risk,pass=propPass(wr,rr,risk),e=wr/100*rr-(1-wr/100);
   const out=[P(L('p_res',{pass:pct(pass)}))+fig(splitSvg(pass),L('p_fig',{pass:pct(pass),fail:pct(1-pass)}),[[LG()==='th'?'ผ่าน':'Passed',pct(pass)],[LG()==='th'?'ตก':'Failed',pct(1-pass)]])];
   out.push(P(e<=0?L('p_neg'):L('p_exp',{e:(e>0?'+':'')+r2(e)+'R',more:''})));
-  out.push(P(L('p_tip')));
+  out.push(P(risk>=5?L('p_big',{r:pc(risk)}):L('p_tip')));
   LAST={k:'prop',wr,rr,risk};
   const lo=r2(Math.max(0.25,risk/2)),hi=r2(Math.min(10,risk*2));
-  return[out,[C('p_lo','go:prop_lo',{p:{r:lo+'%'}}),C('p_hi','go:prop_hi',{p:{r:hi+'%'}}),C('p_go','go:prop',{main:1}),C('card:propbiz','card:propbiz',{x:LG()==='th'?'ทำไมคนส่วนใหญ่สอบตก':'Why most traders fail'}),C('m_menu','menu')]];});}
+  return[out,[C('p_lo','go:prop_lo',{p:{r:lo+'%'}})].concat(hi>risk?[C('p_hi','go:prop_hi',{p:{r:hi+'%'}})]:[]).concat([C('p_go','go:prop',{main:1}),C('card:propbiz','card:propbiz',{x:LG()==='th'?'ทำไมคนส่วนใหญ่สอบตก':'Why most traders fail'}),C('m_menu','menu')])];});}
 const GO={
   claim:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
   claim_lo:()=>LAST&&toCalc({wr:LAST.lo,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
@@ -833,7 +895,20 @@ function expand(){
 bar.addEventListener('click',()=>{if(S.st==='bar')expand();else fold(false);});
 $('cx-min').addEventListener('click',()=>{fold(false);bar.focus({preventScroll:true});});
 $('cx-app').addEventListener('click',openApp);
-$('cx-clr').addEventListener('click',()=>{LOG=[];log.innerHTML='';S.flow=null;S.snap=null;S.miss=0;store.del(KEY);status(L('cleared'));greet(true);});
+/* a new chat: stop any reply still typing, forget the answers given so far, greet again; the old chat can be brought back until the next tap */
+let prev=null;
+function newChat(msg,keep){
+  turnId++;typ.hidden=true;busy=Promise.resolve();
+  prev=keep&&LOG.some(m=>m.w==='u')?{log:LOG,s:JSON.parse(JSON.stringify({flow:S.flow,step:S.step,sl:S.sl,chips:S.chips,miss:S.miss,fmiss:S.fmiss,snap:S.snap}))}:null;
+  LOG=[];log.innerHTML='';Object.assign(S,{flow:null,step:0,sl:{},chips:[],miss:0,fmiss:0,snap:null,seen:0});store.del(KEY);status(L(msg));
+  say(()=>[P(L('hi')),P(L('hi2'))],()=>(prev?[C('undo','undo')]:[]).concat(MAIN()));}
+function undoChat(){
+  if(!prev)return;turnId++;typ.hidden=true;busy=Promise.resolve();
+  LOG=prev.log;Object.assign(S,prev.s);prev=null;
+  log.innerHTML=LOG.map(mHtml).join('');[...log.children].forEach((n,i)=>{n._m=LOG[i];});
+  save();renderChips(true);scrollEnd(true);}
+$('cx-new').addEventListener('click',()=>{newChat('newed',true);sc.focus({preventScroll:true});holdFocus=true;});
+$('cx-clr').addEventListener('click',()=>newChat('cleared',false));
 el.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>A.setLang(b.dataset.cl,true)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&(S.st==='full'||S.st==='side')&&A.appSeen()){e.preventDefault();fold(false);bar.focus({preventScroll:true});}});
 function status(s){const n=$('cx-st');n.textContent='';setTimeout(()=>{n.textContent=s;},50);}

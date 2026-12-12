@@ -57,9 +57,90 @@ test('a blown account in Thai: risk per trade from lot, stop and balance', async
   await chip(page, '0.5').click();
   await chip(page, '$5').click();
   await chip(page, 'ไม่ เทรดทีละไม้').click();
+  await chip(page, 'เร็ว').click();
   await expect(page.locator('#cx-log')).toContainText('25% ของพอร์ตต่อไม้');
+  await expect(page.locator('#cx-log')).toContainText('แต่เพราะขนาดไม้');
   await chip(page, 'ลองความเสี่ยงนี้ในเครื่องคำนวณ').click();
   await expect.poll(() => page.evaluate(() => __sfx.PLAY.state().risk)).toBe(25);
+  e.check();
+});
+
+test('a blown account at a small size gets the right verdict: no edge, broken plan, or adding', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  const run = async (add, how) => {
+    await say(page, 'menu');
+    await chip(page, 'I blew my account').click();
+    await chip(page, '$1,000').click();
+    await chip(page, 'EURUSD').click();
+    await chip(page, '0.01').click();
+    await chip(page, '50 pips').click();
+    await chip(page, add).click();
+    await chip(page, how).click();
+    await expect(page.locator('#cx-log')).toContainText('0.5% of the account per trade');
+  };
+  await run('No, one trade at a time', 'Slowly');
+  await expect(lastBot(page)).toContainText('no edge');
+  await expect(page.locator('#cx-log')).not.toContainText('It was the size');
+  await expect(chip(page, 'Do I have an edge?')).toBeVisible();
+  await run('No, one trade at a time', 'Fast');
+  await expect(lastBot(page)).toContainText('a stop moved or removed');
+  await run('Yes, I added more', 'Fast');
+  await expect(lastBot(page)).toContainText('Adding to losers was');
+  await expect(page.locator('#cx-log')).not.toContainText('It was the size');
+  e.check();
+});
+
+test('a prop check never gets stuck on a number: out of range says why, 50 asks % or $', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await chip(page, 'prop challenge').click();
+  await say(page, '500');
+  await expect(lastBot(page)).toContainText('500 is outside what I can check here');
+  await say(page, '45');
+  await chip(page, '1:1.5').click();
+  await say(page, '50');
+  await expect(lastBot(page)).toContainText('50% of the whole account on one trade, or $50 per trade?');
+  await say(page, 'i said 50');
+  await expect(lastBot(page)).toContainText('or $50 per trade?');
+  await chip(page, '50% of the account').click();
+  await expect(page.locator('#cx-log')).toContainText('one or two losses break');
+  /* money instead of a share: the account size turns it into a share */
+  await say(page, 'menu');
+  await chip(page, 'prop challenge').click();
+  await say(page, '45');
+  await chip(page, '1:1.5').click();
+  await say(page, '$50');
+  await expect(lastBot(page)).toContainText('How big is the challenge account?');
+  await chip(page, '$10,000').click();
+  await expect(page.locator('#cx-log .cx-bot').last()).toContainText('Smaller risk passes more often');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('jn_chat')).s.flow)).toBe(null);
+  e.check();
+});
+
+test('New chat starts over mid-check, the old chat can be brought back, and a reload keeps the new one', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await chip(page, 'too good').click();
+  await chip(page, '67%').click();
+  await expect(page.locator('#cx-new')).toHaveAttribute('aria-label', 'New chat');
+  await page.click('#cx-new');
+  await expect(page.locator('#cx-log .cx-me')).toHaveCount(0);
+  await expect(chip(page, 'Bring back the old chat')).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('jn_chat')).s.flow)).toBe(null);
+  await chip(page, 'Bring back the old chat').click();
+  await expect(page.locator('#cx-log .cx-me')).toHaveCount(2);
+  await expect(chip(page, '20 trades')).toBeVisible();
+  await page.click('#cx-new');
+  await expect(chip(page, 'Bring back the old chat')).toBeVisible();
+  await page.reload();
+  await page.waitForFunction(() => window.JNChat && JNChat.state() === 'full');
+  await expect(page.locator('#cx-log .cx-me')).toHaveCount(0);
+  await expect(page.locator('#cx-ch .cx-chip', { hasText: 'Bring back' })).toHaveCount(0);
+  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(6);
+  await page.evaluate(() => window.__sfx.setLang('th', false));
+  await expect(page.locator('#cx-new')).toHaveAttribute('aria-label', 'เริ่มแชตใหม่');
+  await expectNoSideScroll(page);
   e.check();
 });
 
