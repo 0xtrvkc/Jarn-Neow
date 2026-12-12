@@ -44,6 +44,7 @@ A dark trading terminal. Restrained, dense, exact.
 
 ## Layout rules
 
+- **Chat (`chat.js`):** full screen on a first visit (a 720px column on wide screens), a bar at the bottom of the screen while the calculator is in use (380px on the right from 720px wide), docked as a 380px column beside the app from 1240px. Shaman bubbles are cards with the 3px outline and a 6px corner by the mascot; the person's bubbles use the accent. Reply buttons are pills at least 44px tall, the main one gold. The text box is 16px (no zoom on iPhones) and never takes focus by itself, so the phone keyboard only opens when asked. Pictures in the chat are small SVGs with a caption that states the numbers and a "Show numbers" table. Expert mode gets the same chat in its own colours.
 - **Start-up questions (gate):** one question at a time. In Beginner each is a speech bubble from the shaman; in Expert a plain list. Once answered, the route to come is listed above Next.
 - **Lessons (gate):** one beat per screen. The stage shrinks (narrower first, then evenly to no less than 70%) so the whole beat fits a 375×667 phone; the caption and buttons never scale. The bottom bar is a large Continue with a small ‹ back; at the end it names the next illusion.
 - **Results:** verdict first, plan second, details after. Example values are always marked (badge plus dashed outline).

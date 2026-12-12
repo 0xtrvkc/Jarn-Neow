@@ -1,0 +1,810 @@
+/* Jarn Neow chat: the shaman as a scripted guide. No AI, no server: every answer is written below,
+   and every number comes from the same maths as the calculators. Nothing typed here leaves the browser.
+
+   How it works
+   - Most of the talk is taps on reply chips; typing is the fallback. Typed text is cleaned (Thai digits, wrong keyboard
+     layout, laughter), scored against the topics below, and answered when the best topic is a clear winner.
+     Unsure: "did you mean" chips. No idea: say so, show the topics, and after two misses offer the calculators.
+   - Four short guided checks collect numbers (a too-good claim, a blown account, lot size, a prop challenge), answer
+     with a small picture, then fill the calculator and fold the chat into a bar so the calculator gets the screen.
+     Coming back to the chat compares the calculator's result with the numbers it was given.
+   - States: full (front door, the app is inert behind it), side (wide screens, docked beside the app), bar (a button at
+     the bottom of the screen), off. The last state is remembered: a returning visitor lands where they left.
+   - The history (last 60 messages) and the chat state live in localStorage only; "Clear chat" removes them.
+   Accessibility: the conversation is a role=log live region that only ever gets whole new messages appended; replies
+   never move focus; a tapped chip hands focus to the next chips; the bar is a button with aria-expanded.
+   Escape folds the chat. Animations stop with the app's switch or prefers-reduced-motion. */
+(function(){
+'use strict';
+const A=window.__sfx;if(!A||document.getElementById('chat'))return;
+const root=document.documentElement,$=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const LG=()=>root.dataset.lang==='th'?'th':'en';
+const calm=()=>root.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SPR=(n,sc,c)=>'<span class="spr'+(c?' '+c:'')+'" data-s="'+n+'"'+(sc&&sc!==1?' style="--s:'+sc+'"':'')+' aria-hidden="true"></span>';
+const r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100;
+const pct=x=>{const v=x*100;return v<1?'<1%':v>99&&v<100?'>99%':Math.round(v)+'%';};
+const num=x=>(+x).toLocaleString('en-US',{maximumFractionDigits:2});
+const usd=x=>'$'+(+x).toLocaleString('en-US',{maximumFractionDigits:x<10?2:0});
+
+/* ================= words ================= */
+const T={en:{
+  aria:'Chat with Jarn Neow',who:'Jarn Neow',role:'Scripted guide · not AI',app:'Open app',app_l:'Open the full app',
+  min:'Fold chat',log:'Conversation',chips:'Suggested replies',in_l:'Type a message',in_ph:'Type your story…',send:'Send',
+  foot:'Education only, not investment advice. Chats stay on this device.',clear:'Clear chat',cleared:'Chat cleared.',
+  bar:'Talk to Jarn Neow',bar_res:'Blow-up risk {r} · talk to Jarn Neow',bar_x:'Expand chat',typing:'Jarn Neow is typing',
+  folded:'Calculator opened with your numbers. The chat is folded into a bar at the bottom.',sn:'Show numbers',
+  hi:'Hey. I\'m Jarn Neow, spirit doctor for dying trading accounts. I\'m a scripted guide, not AI and not a human: I know risk and survival, not where price goes next.',
+  hi2:'Tap a topic below or tell me your story in your own words.',
+  back:'Welcome back. Where were we?',
+  m_claim:'Someone\'s results look too good',m_blow:'I blew my account. Why?',m_size:'What lot size fits my risk?',m_prop:'Can I pass a prop challenge?',
+  m_topics:'Other topics',m_app:'Just open the calculator',m_else:'Something else',m_over:'Start over',m_menu:'Main topics',m_fb:'Send this question to the maker',
+  menu:'Here\'s what I can help with:',topics:'Pick one, or type a question:',
+  t_wr:'Win rate',t_rr:'R:R',t_dd:'Drawdown',t_mart:'Martingale and grid',t_nosl:'No stop loss',t_lev:'Leverage',t_streak:'Losing streaks',t_scam:'Spot a scam',t_bt:'Backtesting',t_ready:'Am I ready for real money?',
+  dym:'Not sure I got that. Did you mean:',
+  miss1:'I didn\'t catch that. I only know trading risk and survival, and I don\'t read the market.',
+  miss2:'Still lost, sorry. I\'m a script, so I only know a set list of topics. The calculator might answer it better, or send the question to the maker and I\'ll learn it.',
+  nn:'I need a number here, like {ex}.',skip:'Not sure',
+  /* guided check: a claim */
+  c_wr:'Let\'s check it like a skeptic. What win rate do they claim?',
+  c_n:'Over how many trades? Shown somewhere, or just a number in a post?',c_n_x:'Not shown',
+  c_rr:'How big are their wins next to their losses?',c_rr_b:'Wins 2× losses',c_rr_s:'About the same',c_rr_l:'Losses 2× wins',c_rr_x:'Not shown',
+  c_sh:'Last one. Do they show every trade, or only the wins and payouts?',c_sh_a:'Every trade, live',c_sh_p:'Only payouts / screenshots',c_sh_x:'Not sure',
+  c_r1:'With only {n} trades, a {wr} win rate could really be anywhere from {lo} to {hi}. That\'s the honest range (95% confidence).',
+  c_r1x:'No trade count, no proof. Even a coin flip shows {wr} or better over 10 trades {coin} of the time.',
+  c_coin:'A coin flip would show {wr} or better over {n} trades {coin} of the time.',
+  c_be:'At their R:R they need {be} just to break even.',
+  c_be_ok:'Even the low end ({lo}) clears break-even, so the edge looks real. Now ask how long they survived and at what size.',
+  c_be_bad:'The low end ({lo}) is below break-even, so the edge isn\'t proven yet. They might just be lucky.',
+  c_be_neg:'That\'s above their claimed win rate: this strategy loses money even if every number is true.',
+  c_nor:'A win rate without R:R means nothing: if losses are 3× the wins, even 67% loses money (break-even is 75%).',
+  c_pay:'Payout screenshots are survivorship: you see the winners, never the failed challenges and blown accounts. Ask how many they failed.',
+  c_hi:'Win rates above 85% usually come from moving or no stop losses, or averaging down. Those win small and often, then lose the account once.',
+  c_go:'Simulate the claim',c_go_lo:'Simulate the worst case ({lo})',c_again:'Check another claim',
+  c_fig:'Claimed {wr}; real range {lo} to {hi}; break-even {be}.',c_fig_nb:'Claimed {wr}; real range {lo} to {hi}.',
+  /* guided check: a blown account */
+  b_bal:'Sorry about the account. Let\'s find out what really happened, no judging. How much was in the account?',
+  b_sym:'What were you trading?',b_oth:'Something else',
+  b_lot:'What lot size did you usually open?',
+  b_stop:'How far was your stop loss?',b_stop_g:'How far was your stop loss, in dollars of gold price?',b_nostop:'No stop',
+  b_add:'When a trade went against you, did you open more trades or bigger lots?',b_add_y:'Yes, I added more',b_add_e:'An EA / grid did it',b_add_n:'No, one trade at a time',
+  b_risk:'Each loss cost about {loss}, which is {rp} of the account per trade.',
+  b_g1:'That\'s careful. At this size, discipline really can protect you.',
+  b_g2:'That\'s on the edge. Survivable, but a bad month will hurt.',
+  b_g3:'That\'s too big. Following your rules perfectly can\'t save an account at this size.',
+  b_k:'{k} losses in a row would cut the account in half. At a 50% win rate that streak shows up within 200 trades {p} of the time.',
+  b_k1:'One loss at this size takes half the account or more.',
+  b_ns:'No stop means your risk was the whole account. A move of {d} against you empties it, and {sym} often moves about {day} in a single day.',
+  b_add_t:'Adding to losers hides the real size: three trades at {lot} lot is a {lot3} lot position. It wins often, until the one move that doesn\'t come back.',
+  b_safe:'For 1% risk with that stop, the lot would be about {lot}.',
+  b_disc:'So it wasn\'t your discipline. It was the size.',
+  b_go:'Test this risk in the calculator',b_go_x:'Test the grid in Expert',b_go_ns:'Test no-stop in Expert',b_safe_c:'Show me a safer size',
+  b_fig:'Risk per trade {rp}. Zones: up to 1% careful, 1 to 2% edgy, over 2% too big.',
+  /* guided check: lot size */
+  s_bal:'Let\'s size it. How much is in the account?',s_risk:'How much of the account are you willing to lose on one trade?',
+  s_res:'Risking {rp} of {bal} is {loss} per trade. With a {stop} stop on {sym}, that\'s a lot size of about {lot}.',
+  s_min:'That\'s below the smallest lot (0.01). Widen nothing: trade 0.01 only if you accept {rp2} risk, or add to the account first.',
+  s_note:'Maths, not advice: the stop should come from your plan, then the size from the stop. Never the other way round.',
+  s_again:'Size another trade',
+  /* guided check: a prop challenge */
+  p_wr:'Let\'s see the odds. What\'s your win rate?',p_rr:'And your R:R (average win ÷ average loss)?',p_risk:'How much do you risk per trade?',
+  p_res:'In 4,000 simulated challenges (target +8%, max loss −10%, daily loss −5%), you passed {pass}.',
+  p_exp:'Your edge is {e} per trade risked. {more}',p_neg:'Your numbers lose money on average, so passing would be luck.',p_pos:'',
+  p_tip:'Smaller risk passes more often but takes longer; bigger risk is a coin toss with the fee.',
+  p_lo:'Try {r} risk',p_hi:'Try {r} risk',p_go:'Open my numbers in the calculator',p_why:'Why most traders fail',
+  p_fig:'Passed {pass}, failed {fail} of 4,000 simulated challenges.',
+  /* after the calculator */
+  f_same:'Your calculator result: chance of blowing up {ruin}, chance of surviving {surv} over {h} trades.',
+  f_chg:'You changed {what}. Chance of blowing up went from {a} to {b}.',
+  f_ok:'That\'s survivable. Keep the size there.',f_warn:'Shaky. Halving the risk usually helps most.',f_bad:'Fragile. One bad streak ends it at this size.',f_noedge:'The numbers have no edge, so size can\'t save it: it only changes how fast.',
+  f_thin:'Low blow-up risk, but the app still flags it: too few trades or too thin an edge to trust yet.',f_check:'What does my result mean?',f_half:'Halve the risk',f_worst:'Worst-case win rate',f_back:'Back to the calculator',
+  w_wr:'win rate',w_rr:'R:R',w_risk:'risk',w_n:'trades',
+  /* refusals */
+  sig:'I don\'t call trades: no buy or sell, no entries, no targets. Nobody knows the next candle, and anyone selling that certainty is the red flag. What I can do is make sure one wrong call can\'t hurt you.',
+  sig_c1:'Check my lot size',sig_c2:'Spot a fake guru',
+  laugh:'555 I\'ll take that as a yes. Want to check something?',
+  thanks:'Any time. Survive first, profit later.',
+  greet:'Hey! What brings you here?',
+  lang_done:'Switched to English.',
+  dont:'I can\'t do that one. I only know risk and survival.',
+  },th:{
+  aria:'แชตกับจารย์เหนียว',who:'จารย์เหนียว',role:'ไกด์ตามสคริปต์ · ไม่ใช่ AI',app:'เปิดแอป',app_l:'เปิดแอปเต็ม',
+  min:'ย่อแชต',log:'บทสนทนา',chips:'คำตอบที่แนะนำ',in_l:'พิมพ์ข้อความ',in_ph:'เล่ามาได้เลย…',send:'ส่ง',
+  foot:'เพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน แชตเก็บไว้ในเครื่องนี้เท่านั้น',clear:'ล้างแชต',cleared:'ล้างแชตแล้ว',
+  bar:'คุยกับจารย์เหนียว',bar_res:'โอกาสพอร์ตแตก {r} · คุยกับจารย์เหนียว',bar_x:'ขยายแชต',typing:'จารย์เหนียวกำลังพิมพ์',
+  folded:'เปิดเครื่องคำนวณพร้อมตัวเลขของเจ้าแล้ว แชตย่อเป็นแถบอยู่ด้านล่าง',sn:'ดูตัวเลข',
+  hi:'ว่าไง ข้าคือจารย์เหนียว หมอผีประจำพอร์ตแตก ข้าเป็นไกด์ตามสคริปต์ ไม่ใช่ AI และไม่ใช่คน ข้ารู้เรื่องความเสี่ยงกับการรอด แต่ไม่รู้ว่าราคาจะไปทางไหน',
+  hi2:'แตะหัวข้อด้านล่าง หรือพิมพ์เล่าเรื่องของเจ้ามาเลย',
+  back:'กลับมาแล้วเหรอ คุยถึงไหนแล้วนะ',
+  m_claim:'ผลงานคนอื่นดูดีเกินจริง',m_blow:'พอร์ตแตก ทำไม?',m_size:'ควรออกกี่ล็อต',m_prop:'จะผ่าน Prop firm ไหม',
+  m_topics:'หัวข้ออื่น',m_app:'ขอเครื่องคำนวณเลย',m_else:'เรื่องอื่น',m_over:'เริ่มใหม่',m_menu:'หัวข้อหลัก',m_fb:'ส่งคำถามนี้ให้คนทำ',
+  menu:'ข้าช่วยเรื่องพวกนี้ได้:',topics:'เลือกสักเรื่อง หรือพิมพ์ถามมา:',
+  t_wr:'วินเรท',t_rr:'R:R',t_dd:'Drawdown',t_mart:'Martingale กับ Grid',t_nosl:'ไม่ตั้ง SL',t_lev:'Leverage',t_streak:'แพ้ติดกัน',t_scam:'ดูให้ออกว่าหลอก',t_bt:'Backtest',t_ready:'พร้อมเทรดเงินจริงยัง',
+  dym:'ข้าไม่แน่ใจ หมายถึงเรื่องนี้หรือเปล่า:',
+  miss1:'ข้าจับใจความไม่ได้ ข้ารู้แค่เรื่องความเสี่ยงกับการรอด และอ่านตลาดไม่เป็น',
+  miss2:'ยังไม่เข้าใจอยู่ดี ขอโทษนะ ข้าเป็นสคริปต์ เลยรู้แค่หัวข้อที่เขียนไว้ ลองเครื่องคำนวณดู หรือส่งคำถามนี้ให้คนทำ แล้วข้าจะได้เรียนรู้เพิ่ม',
+  nn:'ตรงนี้ข้าขอเป็นตัวเลขนะ เช่น {ex}',skip:'ไม่แน่ใจ',
+  c_wr:'มาเช็กแบบคนขี้สงสัยกัน เขาอ้างว่าวินเรทเท่าไหร่',
+  c_n:'จากกี่ไม้ มีให้ดูจริง หรือแค่ตัวเลขในโพสต์',c_n_x:'ไม่ได้บอก',
+  c_rr:'ตอนชนะได้เยอะแค่ไหน เทียบกับตอนแพ้',c_rr_b:'ชนะได้ 2 เท่าของที่แพ้',c_rr_s:'พอๆ กัน',c_rr_l:'แพ้ 2 เท่าของที่ชนะ',c_rr_x:'ไม่ได้บอก',
+  c_sh:'ข้อสุดท้าย เขาโชว์ทุกไม้ หรือโชว์แค่ไม้ชนะกับสลิปถอนเงิน',c_sh_a:'โชว์ทุกไม้ แบบสด',c_sh_p:'แค่สลิป / ภาพแคป',c_sh_x:'ไม่แน่ใจ',
+  c_r1:'จากแค่ {n} ไม้ วินเรท {wr} ของจริงอาจอยู่ตรงไหนก็ได้ ตั้งแต่ {lo} ถึง {hi} นี่คือช่วงที่ซื่อตรง (มั่นใจ 95%)',
+  c_r1x:'ไม่บอกจำนวนไม้ ก็ไม่มีหลักฐาน แค่โยนเหรียญ 10 ครั้ง ยังได้ {wr} ขึ้นไป {coin} ของเวลาเลย',
+  c_coin:'แค่โยนเหรียญ {n} ครั้ง ก็ได้ {wr} ขึ้นไป {coin} ของเวลา',
+  c_be:'ที่ R:R ระดับนี้ เขาต้องชนะ {be} แค่เพื่อเท่าทุน',
+  c_be_ok:'ขนาดขอบล่าง ({lo}) ยังเกินจุดเท่าทุน แปลว่า edge น่าจะมีจริง ทีนี้ถามต่อว่าเขารอดมานานแค่ไหน และออกไม้ใหญ่แค่ไหน',
+  c_be_bad:'ขอบล่าง ({lo}) ต่ำกว่าจุดเท่าทุน edge จึงยังพิสูจน์ไม่ได้ อาจแค่ดวงดี',
+  c_be_neg:'ซึ่งสูงกว่าวินเรทที่เขาอ้างอีก ระบบนี้ขาดทุนแม้ทุกตัวเลขจะจริง',
+  c_nor:'วินเรทที่ไม่บอก R:R ไม่มีความหมาย ถ้าตอนแพ้เสียมากกว่าตอนชนะ 3 เท่า ต่อให้ชนะ 67% ก็ยังขาดทุน (จุดเท่าทุนคือ 75%)',
+  c_pay:'สลิปถอนเงินคือการโชว์แต่คนรอด เจ้าเห็นแต่ผู้ชนะ ไม่เห็นชาเลนจ์ที่สอบตกหรือพอร์ตที่แตก ลองถามเขาว่าตกไปกี่รอบ',
+  c_hi:'วินเรทเกิน 85% ส่วนใหญ่มาจากการเลื่อน SL ไม่ตั้ง SL หรือถัวขาดทุน แบบนี้ชนะทีละนิดบ่อยๆ แล้วแพ้ทีเดียวหมดพอร์ต',
+  c_go:'จำลองตามที่เขาอ้าง',c_go_lo:'จำลองกรณีแย่สุด ({lo})',c_again:'เช็กอีกเคส',
+  c_fig:'อ้าง {wr} ช่วงจริง {lo} ถึง {hi} จุดเท่าทุน {be}',c_fig_nb:'อ้าง {wr} ช่วงจริง {lo} ถึง {hi}',
+  b_bal:'เสียใจด้วยเรื่องพอร์ตนะ มาดูกันว่าเกิดอะไรขึ้นจริงๆ ข้าไม่ตัดสินเจ้าหรอก ในพอร์ตมีเงินเท่าไหร่',
+  b_sym:'เทรดตัวไหนอยู่',b_oth:'ตัวอื่น',
+  b_lot:'ปกติออกไม้กี่ล็อต',
+  b_stop:'ตั้ง SL ห่างแค่ไหน',b_stop_g:'ตั้ง SL ห่างแค่ไหน นับเป็นดอลลาร์ของราคาทอง',b_nostop:'ไม่ได้ตั้ง',
+  b_add:'ตอนไม้สวนทาง เจ้าเปิดไม้เพิ่มหรือเพิ่มล็อตไหม',b_add_y:'ใช่ เปิดเพิ่ม',b_add_e:'EA / Grid เปิดให้',b_add_n:'ไม่ เทรดทีละไม้',
+  b_risk:'แพ้แต่ละไม้เสียประมาณ {loss} คิดเป็น {rp} ของพอร์ตต่อไม้',
+  b_g1:'ระดับนี้ระวังดี ที่ขนาดนี้ วินัยช่วยปกป้องพอร์ตได้จริง',
+  b_g2:'ระดับนี้เสี่ยงอยู่ รอดได้ แต่เดือนแย่ๆ จะเจ็บ',
+  b_g3:'ระดับนี้ใหญ่เกินไป ต่อให้ทำตามกฎเป๊ะ ก็รักษาพอร์ตที่ขนาดนี้ไม่ได้',
+  b_k:'แพ้ติดกัน {k} ไม้ พอร์ตจะหายไปครึ่งหนึ่ง ถ้าวินเรท 50% การแพ้ติดกันขนาดนั้นจะเกิดภายใน 200 ไม้ {p} ของเวลา',
+  b_k1:'ที่ขนาดนี้ แพ้ไม้เดียวพอร์ตหายครึ่งหนึ่งหรือมากกว่า',
+  b_ns:'ไม่ตั้ง SL แปลว่าความเสี่ยงคือทั้งพอร์ต ราคาวิ่งสวน {d} พอร์ตก็หมด และ {sym} วิ่งประมาณ {day} ได้ในวันเดียวบ่อยๆ',
+  b_add_t:'การเปิดเพิ่มตอนแพ้ซ่อนขนาดจริงไว้ เปิด 3 ไม้ ไม้ละ {lot} ล็อต ก็คือถือ {lot3} ล็อต ชนะบ่อยก็จริง จนเจอราคาที่วิ่งไปแล้วไม่กลับมา',
+  b_safe:'ถ้าจะเสี่ยง 1% ด้วย SL เท่านี้ ควรออกประมาณ {lot} ล็อต',
+  b_disc:'สรุปคือไม่ใช่เพราะเจ้าขาดวินัย แต่เพราะขนาดไม้',
+  b_go:'ลองความเสี่ยงนี้ในเครื่องคำนวณ',b_go_x:'ทดสอบ Grid ในโหมดโปร',b_go_ns:'ทดสอบแบบไม่ตั้ง SL ในโหมดโปร',b_safe_c:'ขอดูขนาดที่ปลอดภัยกว่า',
+  b_fig:'เสี่ยงต่อไม้ {rp} โซน: ไม่เกิน 1% ระวังดี, 1–2% เริ่มเสี่ยง, เกิน 2% ใหญ่เกินไป',
+  s_bal:'มาคำนวณขนาดไม้กัน ในพอร์ตมีเงินเท่าไหร่',s_risk:'ยอมเสียได้กี่เปอร์เซ็นต์ของพอร์ตต่อไม้',
+  s_res:'เสี่ยง {rp} ของ {bal} คือเสีย {loss} ต่อไม้ ถ้า SL ห่าง {stop} บน {sym} ควรออกประมาณ {lot} ล็อต',
+  s_min:'ต่ำกว่าล็อตเล็กสุด (0.01) ถ้าจะเทรด 0.01 ต้องรับความเสี่ยง {rp2} ได้ หรือเติมพอร์ตก่อน',
+  s_note:'นี่คือคณิตศาสตร์ ไม่ใช่คำแนะนำ SL ต้องมาจากแผนก่อน แล้วค่อยได้ขนาดไม้จาก SL ห้ามทำกลับกัน',
+  s_again:'คำนวณไม้อื่น',
+  p_wr:'มาดูโอกาสกัน วินเรทของเจ้าเท่าไหร่',p_rr:'แล้ว R:R ล่ะ (กำไรเฉลี่ย ÷ ขาดทุนเฉลี่ย)',p_risk:'เสี่ยงต่อไม้กี่เปอร์เซ็นต์',
+  p_res:'จำลองชาเลนจ์ 4,000 รอบ (เป้า +8% ขาดทุนสูงสุด −10% ขาดทุนต่อวัน −5%) เจ้าผ่าน {pass}',
+  p_exp:'edge ของเจ้าคือ {e} ต่อความเสี่ยงที่ลงไป {more}',p_neg:'ตัวเลขของเจ้าขาดทุนโดยเฉลี่ย ถ้าผ่านก็คือดวง',p_pos:'',
+  p_tip:'เสี่ยงน้อยผ่านบ่อยกว่าแต่ช้ากว่า เสี่ยงเยอะก็เหมือนโยนเหรียญพร้อมจ่ายค่าสมัคร',
+  p_lo:'ลองเสี่ยง {r}',p_hi:'ลองเสี่ยง {r}',p_go:'เปิดตัวเลขในเครื่องคำนวณ',p_why:'ทำไมคนส่วนใหญ่สอบตก',
+  p_fig:'ผ่าน {pass} ตก {fail} จากชาเลนจ์จำลอง 4,000 รอบ',
+  f_same:'ผลจากเครื่องคำนวณ: โอกาสพอร์ตแตก {ruin} โอกาสรอด {surv} ใน {h} ไม้',
+  f_chg:'เจ้าเปลี่ยน{what} แล้ว โอกาสพอร์ตแตกเปลี่ยนจาก {a} เป็น {b}',
+  f_ok:'แบบนี้รอดได้ คุมขนาดไว้ที่ระดับนี้',f_warn:'ยังไม่มั่นคง ลดความเสี่ยงลงครึ่งหนึ่งมักช่วยได้มากสุด',f_bad:'เปราะมาก แพ้ติดกันชุดเดียวก็จบที่ขนาดนี้',f_noedge:'ตัวเลขชุดนี้ไม่มี edge ขนาดไม้ช่วยไม่ได้ แค่เปลี่ยนว่าจะหมดเร็วหรือช้า',
+  f_thin:'โอกาสพอร์ตแตกต่ำ แต่แอปยังเตือนอยู่ เพราะจำนวนไม้น้อยไป หรือ edge บางเกินกว่าจะเชื่อได้',f_check:'ผลนี้แปลว่าอะไร',f_half:'ลดความเสี่ยงลงครึ่ง',f_worst:'วินเรทกรณีแย่สุด',f_back:'กลับไปเครื่องคำนวณ',
+  w_wr:'วินเรท',w_rr:'R:R',w_risk:'ความเสี่ยง',w_n:'จำนวนไม้',
+  sig:'ข้าไม่บอกจังหวะเทรด ไม่บอกซื้อหรือขาย ไม่บอกจุดเข้าหรือเป้า ไม่มีใครรู้แท่งเทียนถัดไป ใครขายความมั่นใจแบบนั้นนั่นแหละสัญญาณอันตราย ที่ข้าช่วยได้คือทำให้การทายผิดครั้งเดียวทำร้ายเจ้าไม่ได้',
+  sig_c1:'เช็กขนาดล็อตของข้า',sig_c2:'ดูให้ออกว่ากูรูปลอม',
+  laugh:'555 ข้าถือว่าตกลงนะ อยากเช็กอะไรดี',
+  thanks:'ยินดีเสมอ รอดก่อน รวยทีหลัง',
+  greet:'ว่าไง มีเรื่องอะไรให้ช่วย',
+  lang_done:'เปลี่ยนเป็นภาษาไทยแล้ว',
+  dont:'เรื่องนี้ข้าช่วยไม่ได้ ข้ารู้แค่เรื่องความเสี่ยงกับการรอด',
+  }};
+const L=(k,v)=>{const s=(T[LG()][k]!==undefined?T[LG()][k]:T.en[k]);if(s===undefined)return k;return v?s.replace(/\{(\w+)\}/g,(m,n)=>v[n]!==undefined?v[n]:m):s;};
+
+/* ================= knowledge cards =================
+   k: words that point strongly at the topic (3 points each), w: weaker hints (1 point). Matching is on the cleaned text;
+   English words match whole words (with a small typo allowance on long words), Thai matches as text. */
+const CARDS=[
+ {id:'wr',k:['win rate','winrate','win%','วินเรท','วินเรต','อัตราชนะ','เปอร์เซ็นต์ชนะ'],w:['win','wins','ชนะ','%'],
+  en:'A win rate alone says nothing. What matters is win rate together with how big the wins are next to the losses (R:R). 90% wins at 1:10 loses money; 35% wins at 3:1 makes money.',
+  th:'วินเรทอย่างเดียวไม่บอกอะไรเลย ต้องดูคู่กับว่าตอนชนะได้มากแค่ไหนเทียบกับตอนแพ้ (R:R) ชนะ 90% แต่ได้ 1 เสีย 10 ก็ขาดทุน ชนะ 35% แต่ได้ 3 เสีย 1 กลับกำไร',
+  c:['f:claim','card:rr']},
+ {id:'rr',k:['r:r','rr','risk reward','risk:reward','reward to risk','risk to reward','อาร์อาร์','กำไรต่อขาดทุน'],w:['reward','ratio'],
+  en:'R:R compares your average win with your average loss. Break-even win rate = 1 ÷ (1 + R:R): at 2:1 you need 33%, at 1:1 you need 50%, at 1:2 you need 67%.',
+  th:'R:R คือกำไรเฉลี่ยเทียบกับขาดทุนเฉลี่ย วินเรทเท่าทุน = 1 ÷ (1 + R:R) ที่ 2:1 ต้องชนะ 33% ที่ 1:1 ต้องชนะ 50% ที่ 1:2 ต้องชนะ 67%',
+  c:['f:claim','card:edge']},
+ {id:'edge',k:['expectancy','edge','positive expectancy','ความได้เปรียบ','ค่าคาดหวัง','อีดจ์'],w:['profit factor','average'],
+  en:'Edge = win rate × average win − loss rate × average loss. Positive means each trade earns a little on average, but it only shows up over many trades. Over 20 trades, luck is louder than edge.',
+  th:'edge = วินเรท × กำไรเฉลี่ย − อัตราแพ้ × ขาดทุนเฉลี่ย ถ้าเป็นบวก แต่ละไม้ได้เล็กน้อยโดยเฉลี่ย แต่จะเห็นผลก็ต่อเมื่อเทรดหลายไม้ ใน 20 ไม้ ดวงยังดังกว่า edge',
+  c:['card:sample','a:calc']},
+ {id:'sample',k:['how many trades','sample size','enough trades','กี่ไม้ถึงพอ','จำนวนไม้','กี่ไม้','พอไหม'],w:['sample','trades','ไม้'],
+  en:'Under about 30 trades a result is mostly luck. Around 100 a win rate starts to mean something, and even then the true rate can sit 10 points either side.',
+  th:'ต่ำกว่าประมาณ 30 ไม้ ผลส่วนใหญ่คือดวง ราว 100 ไม้วินเรทเริ่มมีความหมาย และถึงอย่างนั้น ของจริงก็ยังห่างได้ 10 จุดทั้งบนและล่าง',
+  c:['f:claim','card:bt']},
+ {id:'dd',k:['drawdown','draw down','max dd','ดรอว์ดาวน์','ดรอดาวน์','ขาดทุนสะสม'],w:['dd','ติดลบ'],
+  en:'Drawdown is the drop from the account\'s peak. The way back is steeper than the way down: −20% needs +25%, −50% needs +100%, −80% needs +400%.',
+  th:'Drawdown คือการลดลงจากจุดสูงสุดของพอร์ต ขาขึ้นกลับชันกว่าขาลง −20% ต้อง +25% −50% ต้อง +100% −80% ต้อง +400%',
+  c:['card:streak','a:calc']},
+ {id:'ruin',k:['risk of ruin','ruin','chance to blow','โอกาสพอร์ตแตก','โอกาสล้างพอร์ต'],w:['survive','รอด'],
+  en:'Risk of ruin is the chance that a run of losses takes the account below the point you can recover from. It depends on risk per trade far more than on win rate. The calculator simulates 10,000 futures to estimate it.',
+  th:'Risk of ruin คือโอกาสที่การแพ้ติดกันพาพอร์ตลงไปต่ำกว่าจุดที่กู้คืนได้ ขึ้นกับความเสี่ยงต่อไม้มากกว่าวินเรทเยอะ เครื่องคำนวณจำลองอนาคต 10,000 แบบเพื่อประมาณค่านี้',
+  c:['a:calc','f:blow']},
+ {id:'mart',k:['martingale','grid','average down','averaging down','double down','มาติงเกล','มาร์ติงเกล','กริด','ถัวขาดทุน','ถัวเฉลี่ย','แก้ไม้','เบิ้ลล็อต','เบิ้ลไม้'],w:['ถัว','double','เบิ้ล'],
+  en:'Adding to losers or doubling the lot wins often and loses rarely, but the rare loss is the whole account. A 90%+ win rate with smooth equity is the classic sign. Expert mode can stress-test a grid with your settings.',
+  th:'เปิดเพิ่มตอนแพ้หรือเบิ้ลล็อต ชนะบ่อย แพ้นานๆ ที แต่แพ้ทีเดียวคือทั้งพอร์ต วินเรท 90% ขึ้นไปกับกราฟพอร์ตเรียบๆ คืออาการคลาสสิก โหมดโปรทดสอบ Grid ด้วยค่าของเจ้าได้',
+  c:['a:x_grid','f:blow']},
+ {id:'nosl',k:['no stop','no sl','without stop','without sl','never use stop','ไม่ตั้ง sl','ไม่ตั้งsl','ไม่ใส่ sl','ไม่มี sl','ไม่ตั้งสต็อป','ไม่คัท','ไม่คัทลอส','ลากยาว','ไม่ตัดขาดทุน','ไม่ตั้งสตอป'],w:['hold','ถือยาว'],
+  en:'Without a stop, the risk on every trade is the whole account. It feels safe because most trades come back. The one that doesn\'t decides everything.',
+  th:'ไม่ตั้ง SL ความเสี่ยงทุกไม้คือทั้งพอร์ต รู้สึกปลอดภัยเพราะส่วนใหญ่ราคากลับมา แต่ไม้เดียวที่ไม่กลับมาคือตัวตัดสินทุกอย่าง',
+  c:['a:x_nostop','f:blow']},
+ {id:'lev',k:['leverage','เลเวอเรจ','เลเวอร์เรจ','เลฟเวอเรจ','1:500','1:1000','1:2000'],w:['margin','มาร์จิ้น'],
+  en:'Leverage doesn\'t set your risk. Lot size and stop distance do. High leverage only lets you open a bigger lot than your account should carry.',
+  th:'Leverage ไม่ได้กำหนดความเสี่ยง ขนาดล็อตกับระยะ SL ต่างหากที่กำหนด Leverage สูงแค่ทำให้เปิดล็อตใหญ่เกินกว่าที่พอร์ตควรแบกได้',
+  c:['f:size','card:pip']},
+ {id:'pip',k:['pip value','per pip','ค่าต่อจุด','จุดละ','pip ละ','pipละ'],w:['pip','pips','จุด'],
+  en:'Roughly: 1.00 lot of EURUSD moves $10 per pip, 0.01 lot moves $0.10. On gold (XAUUSD), 1.00 lot moves $100 for every $1 the price moves.',
+  th:'โดยประมาณ 1.00 ล็อตของ EURUSD ขยับจุดละ $10 ส่วน 0.01 ล็อตขยับจุดละ $0.10 ทอง (XAUUSD) 1.00 ล็อตขยับ $100 ทุกๆ $1 ที่ราคาเปลี่ยน',
+  c:['f:size']},
+ {id:'propbiz',k:['how prop firms make money','prop firm scam','prop firm business','ค่าสมัคร prop','prop firm หลอก','พร็อพเฟิร์มหลอก'],w:['fee','ค่าสมัคร','business','หากิน','scam','หลอก'],
+  en:'Most prop firms earn mainly from challenge fees, because most attempts fail. Payout posts are the few who passed. A fair question for any firm: what share of buyers ever get paid?',
+  th:'Prop firm ส่วนใหญ่ได้เงินหลักจากค่าสมัครชาเลนจ์ เพราะคนส่วนใหญ่สอบตก โพสต์โชว์ถอนเงินคือคนส่วนน้อยที่ผ่าน คำถามที่ควรถามทุกเจ้า: คนซื้อกี่เปอร์เซ็นต์ที่เคยได้ถอนจริง',
+  c:['f:prop','f:claim']},
+ {id:'proof',k:['payout proof','screenshot','certificate','สลิปถอน','สลิป','ภาพแคป','แคปกำไร','โชว์กำไร','โชว์พอร์ต'],w:['proof','payout','หลักฐาน'],
+  en:'A screenshot shows one moment, picked by the person selling. Real proof is a full live track record: every trade, the drawdowns, over months. Ask for the failures, not the wins.',
+  th:'ภาพแคปคือแค่ช่วงเวลาเดียวที่คนขายเลือกมาโชว์ หลักฐานจริงคือประวัติเทรดแบบสดครบทุกไม้ รวม drawdown ต่อเนื่องหลายเดือน ขอดูไม้ที่แพ้ ไม่ใช่ไม้ที่ชนะ',
+  c:['f:claim','card:scam']},
+ {id:'fast',k:['10% a day','10% per day','10% daily','วันละ 10%','วันละ10%','x2','double my account','รวยเร็ว','ทบต้น','compound'],w:['per day','วันละ','ต่อวัน'],
+  en:'10% a day would turn $100 into over $500,000 in 90 trading days. Nobody does that for long; the promise itself is the warning. Real funds are happy with 10–20% a year.',
+  th:'วันละ 10% จะเปลี่ยน $100 เป็นกว่า $500,000 ใน 90 วันทำการ ไม่มีใครทำได้นาน คำสัญญาแบบนี้คือสัญญาณเตือนเอง กองทุนจริงพอใจกับ 10–20% ต่อปี',
+  c:['card:scam','f:claim']},
+ {id:'kelly',k:['kelly','kelly criterion','optimal size','optimal f'],w:[],
+  en:'Kelly gives the size that grows an account fastest if your numbers are exactly right. They never are, so even pros use a quarter or half of it. Expert mode shows the Kelly curve for your numbers.',
+  th:'Kelly คือขนาดที่ทำให้พอร์ตโตเร็วสุด ถ้าตัวเลขของเจ้าถูกเป๊ะ ซึ่งไม่เคยถูกเป๊ะ มือโปรจึงใช้แค่ครึ่งหรือหนึ่งในสี่ โหมดโปรแสดงกราฟ Kelly ของตัวเลขเจ้าได้',
+  c:['a:x','f:size']},
+ {id:'streak',k:['losing streak','loss streak','losses in a row','แพ้ติดกัน','เสียติดกัน','แพ้ติด','ขาดทุนติดกัน'],w:['streak','ติดกัน'],
+  en:'Streaks are longer than they feel. At a 50% win rate, 7 losses in a row happen within 200 trades {p7} of the time. Size so the longest streak you expect costs less than a quarter of the account.',
+  th:'การแพ้ติดกันยาวกว่าที่รู้สึก ที่วินเรท 50% แพ้ติด 7 ไม้เกิดขึ้นภายใน 200 ไม้ {p7} ของเวลา ตั้งขนาดไม้ให้การแพ้ติดกันที่ยาวที่สุดที่คาดไว้ กินพอร์ตไม่ถึงหนึ่งในสี่',
+  c:['f:blow','a:calc']},
+ {id:'bt',k:['backtest','back test','แบ็กเทสต์','แบ็คเทส','แบคเทส','ทดสอบย้อนหลัง','overfit','curve fit','optimize','optimise'],w:['history','ย้อนหลัง'],
+  en:'A backtest is a start, not proof. Tweak settings enough and any strategy fits the past. Leave costs (spread, commission, slippage) in, keep the settings simple, and check it still works on data it never saw.',
+  th:'Backtest คือจุดเริ่ม ไม่ใช่หลักฐาน ปรับค่าไปเรื่อยๆ ระบบไหนก็ฟิตกับอดีตได้ ใส่ต้นทุน (สเปรด ค่าคอม slippage) ด้วย ตั้งค่าให้เรียบง่าย และเช็กว่ายังใช้ได้กับข้อมูลที่ไม่เคยเห็น',
+  c:['card:ft','a:app']},
+ {id:'ft',k:['forward test','demo account','paper trade','ฟอร์เวิร์ดเทสต์','บัญชีทดลอง','บัญชีเดโม่','เดโม่','demo'],w:['forward'],
+  en:'A forward test runs the plan live (demo or small real) on new data. It shows the real costs and, more importantly, whether you actually follow the rules. Compare it with the backtest before adding money.',
+  th:'Forward test คือการเทรดตามแผนแบบสด (เดโม่หรือเงินจริงน้อยๆ) กับข้อมูลใหม่ จะเห็นต้นทุนจริง และที่สำคัญกว่าคือเห็นว่าเจ้าทำตามกฎได้จริงไหม เทียบกับ backtest ก่อนเติมเงิน',
+  c:['card:bt','a:ready']},
+ {id:'cost',k:['spread','commission','swap','slippage','สเปรด','ค่าคอม','ค่าธรรมเนียม','ค่าสวอป'],w:['cost','fee','ต้นทุน'],
+  en:'Costs are a loss you take on every trade. On small targets they eat most of the edge: a 2-pip spread on a 10-pip target is 20% gone before price moves. Expert mode subtracts them.',
+  th:'ต้นทุนคือขาดทุนที่จ่ายทุกไม้ ถ้าเป้าเล็ก มันกิน edge ไปเกือบหมด สเปรด 2 จุดกับเป้า 10 จุด เท่ากับหายไป 20% ก่อนราคาจะขยับ โหมดโปรหักต้นทุนให้',
+  c:['a:x','card:edge']},
+ {id:'ea',k:['expert advisor','trading bot','trading robot','robot','อีเอ','บอทเทรด','โรบอท','ขาย ea','ea'],w:['bot','บอท','auto'],
+  en:'Most EAs sold with 90%+ win rates and smooth curves are grids or martingales. Ask for the max drawdown and a live record of at least a year. Expert mode can stress-test grid settings.',
+  th:'EA ที่ขายพร้อมวินเรท 90% ขึ้นไปและกราฟเรียบๆ ส่วนใหญ่คือ Grid หรือ Martingale ขอดู drawdown สูงสุดและผลสดอย่างน้อยหนึ่งปี โหมดโปรทดสอบค่า Grid ได้',
+  c:['a:x_grid','card:mart']},
+ {id:'sigs',k:['signal group','vip group','telegram','copy trade','copytrade','กลุ่มสัญญาณ','กลุ่ม vip','ห้องเทรด','ก๊อปเทรด','ก็อปเทรด','ห้องvip'],w:['group','กลุ่ม','ห้อง'],
+  en:'Signal groups earn from memberships, not from trading. Red flags: only wins posted, deleted losers, "limited seats", pressure to pay fast. If they were that good, they wouldn\'t need your fee.',
+  th:'กลุ่มสัญญาณได้เงินจากค่าสมาชิก ไม่ใช่จากการเทรด สัญญาณอันตราย: โพสต์แต่ไม้ชนะ ลบไม้แพ้ "ที่นั่งจำกัด" เร่งให้จ่ายเร็ว ถ้าเก่งขนาดนั้นจริง คงไม่ต้องพึ่งค่าสมาชิกของเจ้า',
+  c:['card:scam','f:claim']},
+ {id:'scam',k:['manage my money','fund manager','guaranteed','guarantee','การันตี','รับประกัน','ฝากเงินเทรด','เทรดแทน','บริหารพอร์ตให้','ปันผลรายเดือน','ผลตอบแทนต่อเดือน','scam','แชร์ลูกโซ่','หลอกลวง','มิจฉาชีพ'],w:['ปันผล','ผลตอบแทน','โอนเงิน','หลอก'],
+  en:'Guaranteed returns, "we trade for you" and monthly payouts are the classic investment-scam shape. In Thailand, check any firm in the SEC Check First app or call the SEC on 1207 before you transfer anything.',
+  th:'ผลตอบแทนการันตี "เทรดแทนให้" และปันผลรายเดือน คือรูปแบบคลาสสิกของการหลอกลงทุน ก่อนโอนเงิน เช็กบริษัทในแอป SEC Check First หรือโทรหา ก.ล.ต. ที่ 1207 ก่อนเสมอ',
+  c:['card:sigs','card:fast']},
+ {id:'disc',k:['discipline','psychology','emotion','revenge trade','fomo','วินัย','อารมณ์','เอาคืน','จิตวิทยา','ใจร้อน'],w:['mindset','ใจ'],
+  en:'Discipline means following a plan. It can\'t make an oversized trade safe. Fix the size first, then discipline has something to protect.',
+  th:'วินัยคือการทำตามแผน แต่ทำให้ไม้ที่ใหญ่เกินไปปลอดภัยไม่ได้ แก้ขนาดไม้ก่อน แล้ววินัยถึงจะมีอะไรให้ปกป้อง',
+  c:['f:blow','f:size']},
+ {id:'privacy',k:['privacy','my data','personal data','ข้อมูลส่วนตัว','เก็บข้อมูล','ปลอดภัยไหม','ความเป็นส่วนตัว'],w:['data','ข้อมูล'],
+  en:'Everything here runs in your browser. The chat and your numbers stay on this device; nothing you type is sent anywhere. Don\'t type account numbers or passwords anyway. "Clear chat" below wipes the history.',
+  th:'ทุกอย่างทำงานในเบราว์เซอร์ของเจ้า แชตและตัวเลขเก็บอยู่ในเครื่องนี้ ไม่มีอะไรที่พิมพ์ถูกส่งออกไป แต่อย่างไรก็อย่าพิมพ์เลขบัญชีหรือรหัสผ่าน ปุ่ม "ล้างแชต" ด้านล่างลบประวัติได้',
+  c:['menu']},
+ {id:'about',k:['what can you do','help','menu','what is this','who are you','ทำอะไรได้','ช่วยอะไรได้','เมนู','คุณคือใคร','แกคือใคร','เจ้าคือใคร','ใช้ยังไง'],w:['how','ยังไง'],
+  en:'I\'m a scripted guide, not AI. I can check a claim, find out why an account blew up, size a lot, estimate prop-challenge odds, and explain the risk ideas behind the calculators. I don\'t predict prices.',
+  th:'ข้าเป็นไกด์ตามสคริปต์ ไม่ใช่ AI ข้าเช็กผลงานที่อ้าง หาสาเหตุพอร์ตแตก คำนวณขนาดล็อต ประเมินโอกาสผ่าน prop challenge และอธิบายเรื่องความเสี่ยงที่อยู่เบื้องหลังเครื่องคำนวณได้ แต่ไม่ทายราคา',
+  c:['main']},
+ {id:'who',k:['who made','creator','contact','ใครทำ','ผู้สร้าง','ติดต่อ','คนทำ'],w:['maker','dev'],
+  en:'Jarn Neow is a free, independent project. The maker reads every message sent from the feedback form.',
+  th:'จารย์เหนียวเป็นโปรเจกต์อิสระ ใช้ฟรี คนทำอ่านทุกข้อความที่ส่งมาจากฟอร์มติชม',
+  c:['a:fb','menu']},
+];
+
+/* actions and flows the text can trigger directly */
+const INTENTS=[
+ {id:'f:claim',k:['too good','legit','real or fake','is it real','suspicious','fake','claims','claim','เชื่อได้ไหม','จริงไหม','จริงเหรอ','น่าสงสัย','เวอร์','ดูดีเกิน','อ้างว่า','โม้','ของจริงไหม'],w:['someone','guru','กูรู','เขา','percent']},
+ {id:'f:blow',k:['blew','blown','blow up','blew up','liquidat','margin call','lost everything','wiped','stop out','stopped out','lost my account','พอร์ตแตก','ล้างพอร์ต','โดนล้าง','หมดพอร์ต','หมดตัว','สต็อปเอาท์','สตอปเอาท์','มาร์จิ้นคอล','ขาดทุนหมด','เงินหมด','เจ๊ง'],w:['lost','loss','why','ขาดทุน','ทำไม','แตก']},
+ {id:'f:size',k:['lot size','what lot','how many lots','position size','how big','ออกไม้เท่าไหร่','ขนาดล็อต','ขนาดไม้','กี่ล็อต','ล็อตเท่าไหร่','ลอตเท่าไหร่','ออกกี่ล็อต','ไม้ละกี่'],w:['lot','lots','ล็อต','ลอต','size']},
+ {id:'f:prop',k:['prop firm','propfirm','prop challenge','challenge','ftmo','funded','pass the','พร็อพ','พร๊อพ','ชาเลนจ์','ชาเลน','ฟันด์','สอบผ่าน','prop'],w:['pass','ผ่าน','payout']},
+ {id:'a:ready',k:['ready for real','real money','ready to trade','พร้อมเทรด','เงินจริง','เริ่มเทรด','พร้อมหรือยัง'],w:['ready','พร้อม']},
+ {id:'a:calc',k:['calculator','simulator','simulate','open calc','เครื่องคำนวณ','เครื่องคิด','จำลอง','คำนวณ'],w:['calc']},
+ {id:'a:x',k:['expert mode','expert','dashboard','monte carlo','myfxbook','csv','โหมดโปร','มอนติคาร์โล','มอนติ'],w:['pro']},
+ {id:'a:fb',k:['feedback','bug','report a problem','suggestion','ติชม','แจ้งปัญหา','บั๊ก','เสนอแนะ'],w:[]},
+ {id:'a:app',k:['open app','full app','the app','lessons','เปิดแอป','แอปเต็ม','บทเรียน'],w:['app','แอป']},
+ {id:'sig',k:['buy or sell','should i buy','should i sell','buy now','sell now','entry point','where to enter','take profit','signal','signals','will gold go','will it go up','will it go down','price prediction','forecast','ซื้อหรือขาย','ควรซื้อ','ควรขาย','ซื้อดีไหม','ขายดีไหม','เข้าตอนไหน','เข้าไม้ตรงไหน','จุดเข้า','เป้าราคา','สัญญาณ','ทองจะขึ้น','ทองจะลง','จะขึ้นไหม','จะลงไหม','ขึ้นหรือลง','แนะนำคู่เงิน','ตั้ง tp','ตั้งtp','long or short'],w:['ซื้อ','ขาย','tp','entry','buy','sell']},
+ {id:'greet',k:['hello','hi','hey','yo','สวัสดี','หวัดดี','ดีจ้า','ดีครับ','ดีค่ะ','ทักทาย'],w:[]},
+ {id:'thanks',k:['thanks','thank you','thx','ty','ขอบคุณ','ขอบใจ','แต๊งกิ้ว','แต๊ง'],w:[]},
+ {id:'lang:th',k:['ภาษาไทย','thai please','speak thai','in thai'],w:[]},
+ {id:'lang:en',k:['english please','in english','speak english','ภาษาอังกฤษ','อังกฤษ'],w:[]},
+];
+const ALL=INTENTS.concat(CARDS.map(c=>({id:'card:'+c.id,k:c.k,w:c.w})));
+
+/* ================= cleaning and scoring ================= */
+const TH_DIG='๐๑๒๓๔๕๖๗๘๙';
+/* Thai Kedmanee keys -> the Latin key in the same place, for text typed with the wrong layout on ("หส" -> "sl") */
+const KED={'ๅ':'1','/':'2','-':'3','ภ':'4','ถ':'5','ุ':'6','ึ':'7','ค':'8','ต':'9','จ':'0','ข':'-','ช':'=','ๆ':'q','ไ':'w','ำ':'e','พ':'r','ะ':'t','ั':'y','ี':'u','ร':'i','น':'o','ย':'p','บ':'[','ล':']','ฟ':'a','ห':'s','ก':'d','ด':'f','เ':'g','้':'h','่':'j','า':'k','ส':'l','ว':';','ง':"'",'ผ':'z','ป':'x','แ':'c','อ':'v','ิ':'b','ื':'n','ท':'m','ม':',','ใ':'.','ฝ':'/'};
+function clean(s){
+  s=String(s||'').normalize('NFC').toLowerCase();
+  s=s.replace(/[๐-๙]/g,d=>String(TH_DIG.indexOf(d)));
+  s=s.replace(/(\d),(\d{3})\b/g,'$1$2');
+  s=s.replace(/(\d+(?:\.\d+)?)\s*k\b/g,(m,a)=>String(parseFloat(a)*1000));
+  s=s.replace(/[“”"'`’]/g,'').replace(/[!?.,;]+(\s|$)/g,' ').replace(/\s+/g,' ').trim();
+  /* polite particles add nothing to the meaning */
+  s=s.replace(/(ครับ|คับ|ค่ะ|คะ|ค่า|จ้า|จ้ะ|นะคะ|นะครับ)(?=\s|$)/g,'').trim();
+  return s;}
+const laughOnly=s=>/^(5{3,}|(ha){2,}h?|lol|lmao|ฮ่า+|ฮา+|อิอิ+|ถถถ+|kkk+)$/.test(s.replace(/\s/g,''));
+const isThai=s=>/[฀-๿]/.test(s);
+const words=s=>s.split(/[^a-z0-9%:.฀-๿]+/).filter(Boolean);
+function lev1(a,b){/* true when a and b are at most one edit apart */
+  if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0,j=0,e=0;
+  while(i<la&&j<lb){if(a[i]===b[j]){i++;j++;continue;}if(++e>1)return false;if(la>lb)i++;else if(lb>la)j++;else{i++;j++;}}
+  return e+(la-i)+(lb-j)<=1;}
+function hit(s,ws,kw){
+  if(isThai(kw)||/[^a-z0-9 ]/.test(kw))return s.includes(kw);
+  if(kw.includes(' '))return(' '+s+' ').includes(' '+kw+' ')||(kw.length>8&&s.includes(kw));
+  for(const w of ws){if(w===kw)return true;if(kw.length>=5&&w.length>=5&&lev1(w,kw))return true;if(kw.length>=4&&w.startsWith(kw)&&w.length-kw.length<=3)return true;}
+  return false;}
+function score(s){
+  const ws=words(s),out=[];
+  for(const it of ALL){let sc=0,strong=0;for(const k of it.k)if(hit(s,ws,k)){sc+=3;strong++;}for(const k of it.w)if(hit(s,ws,k))sc+=1;if(sc)out.push({id:it.id,sc,strong});}
+  return out.sort((a,b)=>b.sc-a.sc);}
+
+/* numbers inside free text: "67% win rate over 40 trades", "ทุน 1000 ออก 0.5 ล็อต sl 30 จุด" */
+function extract(s){
+  const o={};let m;
+  const WIN='(?:win\\s*rate|winrate|win|wins|วินเรท|วินเรต|ชนะ|อัตราชนะ)';
+  if((m=s.match(new RegExp(WIN+'[^\\d%]{0,12}(\\d{1,3}(?:\\.\\d+)?)\\s*%?')))||(m=s.match(new RegExp('(\\d{1,3}(?:\\.\\d+)?)\\s*%\\s*'+WIN))))o.wr=+m[1];
+  if((m=s.match(/(\d{1,5})\s*(?:trades?|orders?|deals?|ไม้|ออเดอร์|เทรด)/)))o.n=+m[1];
+  if((m=s.match(/(?:balance|account|capital|ทุน|พอร์ต|บัญชี|เงิน)\D{0,6}\$?\s*(\d+(?:\.\d+)?)/))||(m=s.match(/\$\s*(\d+(?:\.\d+)?)(?!\s*(?:stop|sl))/))||(m=s.match(/(\d+(?:\.\d+)?)\s*(?:usd|dollars?|bucks|ดอลล?่?า?ร์?|เหรียญ)/)))o.bal=+m[1];
+  if((m=s.match(/(\d*\.?\d+)\s*(?:lots?|ล็อต|ลอต|ล๊อต)/))||(m=s.match(/(?:lot|ล็อต|ลอต)\s*(\d*\.?\d+)/)))o.lot=+m[1];
+  if((m=s.match(/(?:sl|stop loss|stop|สต็อป|สตอป|ตัดขาดทุน)\D{0,8}(\d+(?:\.\d+)?)/))||(m=s.match(/(\d+(?:\.\d+)?)\s*(?:pips?|จุด)/)))o.stop=+m[1];
+  if(/(?:no|without|ไม่(?:ได้)?(?:ตั้ง|ใส่|มี))\s*(?:sl|stop|สต็อป|สตอป)/.test(s))o.stop=0;
+  if((m=s.match(/(?:rr|r:r|risk reward|risk:reward)\D{0,4}(?:1\s*[:/]\s*)?(\d+(?:\.\d+)?)/)))o.rr=+m[1];
+  else if((m=s.match(/\b1\s*:\s*(\d+(?:\.\d+)?)\b/))&&!/leverage|เลเวอ/.test(s)&&+m[1]<=20)o.rr=+m[1];
+  if((m=s.match(/(?:risk|เสี่ยง)\D{0,6}(\d+(?:\.\d+)?)\s*%/))||(m=s.match(/(\d+(?:\.\d+)?)\s*%\s*(?:risk|per trade|ต่อไม้|ความเสี่ยง)/)))o.risk=+m[1];
+  if(/xau|gold|ทอง/.test(s))o.sym='XAUUSD';else{const sm=s.match(/\b(eurusd|gbpusd|usdjpy|audusd|nzdusd|usdchf|usdcad|gbpjpy|eurjpy)\b/);if(sm)o.sym=sm[1].toUpperCase();}
+  return o;}
+const firstNum=s=>{const m=clean(s).match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):NaN;};
+
+/* ================= maths (the same ideas as the calculators) ================= */
+const SYM={XAUUSD:{v:100,day:50,g:1},EURUSD:{v:10,day:70},GBPUSD:{v:10,day:90},USDJPY:{v:1000/150,day:100},AUDUSD:{v:10,day:60},NZDUSD:{v:10,day:55},USDCHF:{v:12.5,day:60},USDCAD:{v:10/1.38,day:70},GBPJPY:{v:1000/150,day:150},EURJPY:{v:1000/150,day:110},OTHER:{v:10,day:80}};
+const wil=(p,n)=>typeof window.wilson==='function'?window.wilson(p,n):(function(z){const d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,(c-h)/d),Math.min(1,(c+h)/d)];})(1.96);
+function coinTail(n,k){/* chance of k or more wins in n fair coin flips */
+  let lp=n*Math.log(0.5),acc=0;const lc=[0];for(let i=1;i<=n;i++)lc[i]=lc[i-1]+Math.log((n-i+1)/i);
+  for(let i=Math.max(0,k);i<=n;i++)acc+=Math.exp(lc[i]+lp);return Math.min(1,acc);}
+function streakP(k,n,q){/* chance of at least k losses in a row within n trades, loss chance q */
+  if(k<=1)return 1-Math.pow(1-q,n);let dp=new Array(k).fill(0);dp[0]=1;
+  for(let i=0;i<n;i++){const nx=new Array(k).fill(0),tot=dp.reduce((a,b)=>a+b,0);nx[0]=tot*(1-q);for(let j=1;j<k;j++)nx[j]=dp[j-1]*q;dp=nx;}
+  return 1-dp.reduce((a,b)=>a+b,0);}
+function rnd(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};}
+function propPass(wr,rr,risk){/* phase one of a typical challenge, risk as % of the starting balance, three trades a day, 60 days */
+  const R=rnd(4242),N=4000,p=wr/100;let pass=0;
+  for(let i=0;i<N;i++){let b=0,ok=null;
+    for(let d=0;d<60&&ok===null;d++){const s0=b;for(let t=0;t<3;t++){b+=R()<p?risk*rr:-risk;if(b<=-10||b<=s0-5){ok=false;break;}if(b>=8){ok=true;break;}}}
+    if(ok)pass++;}
+  return pass/N;}
+
+/* ================= pictures (small, labelled, never colour alone) ================= */
+function fig(svg,cap,rows){
+  const tb=rows?`<details class="cx-num"><summary>${esc(L('sn'))}</summary><table>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table></details>`:'';
+  return`<figure class="cx-fig">${svg}<figcaption>${esc(cap)}</figcaption>${tb}</figure>`;}
+function rangeSvg(wr,lo,hi,be){
+  const x=v=>8+v*284,mk=be!==null&&be!==undefined?`<line x1="${x(be)}" y1="8" x2="${x(be)}" y2="40" class="cx-be"/><text x="${x(be)}" y="54" text-anchor="middle" class="cx-tx">${esc(LG()==='th'?'เท่าทุน':'break-even')}</text>`:'';
+  return`<svg viewBox="0 0 300 60" aria-hidden="true" focusable="false"><line x1="8" y1="24" x2="292" y2="24" class="cx-ax"/>${[0,.25,.5,.75,1].map(v=>`<line x1="${x(v)}" y1="20" x2="${x(v)}" y2="28" class="cx-ax"/>`).join('')}<rect x="${x(lo)}" y="15" width="${Math.max(2,x(hi)-x(lo))}" height="18" rx="4" class="cx-rg"/><circle cx="${x(wr)}" cy="24" r="6" class="cx-dot"/>${mk}<text x="8" y="54" class="cx-tx">0%</text><text x="292" y="54" text-anchor="end" class="cx-tx">100%</text></svg>`;}
+function gaugeSvg(rp){
+  const mx=10,x=v=>8+Math.min(v,mx)/mx*284;
+  return`<svg viewBox="0 0 300 52" aria-hidden="true" focusable="false"><rect x="8" y="12" width="${x(1)-8}" height="16" class="cx-z1"/><rect x="${x(1)}" y="12" width="${x(2)-x(1)}" height="16" class="cx-z2"/><rect x="${x(2)}" y="12" width="${292-x(2)}" height="16" class="cx-z3"/><path d="M${x(rp)} 8 l-6 -6 h12z" class="cx-dot"/><line x1="${x(rp)}" y1="8" x2="${x(rp)}" y2="32" class="cx-mk"/>${[0,1,2,5,10].map(v=>`<text x="${x(v)}" y="46" text-anchor="${v===0?'start':v===10?'end':'middle'}" class="cx-tx">${v}%${v===10?'+':''}</text>`).join('')}</svg>`;}
+function splitSvg(a){
+  const w=Math.round(a*284);
+  return`<svg viewBox="0 0 300 36" aria-hidden="true" focusable="false"><rect x="8" y="6" width="284" height="22" rx="6" class="cx-z3"/>${w>0?`<rect x="8" y="6" width="${w}" height="22" rx="6" class="cx-z1"/>`:''}<line x1="${8+w}" y1="2" x2="${8+w}" y2="32" class="cx-mk"/></svg>`;}
+
+/* ================= look ================= */
+const CSS=`
+#chat{font-family:var(--font);color:var(--ink)}
+#chat[data-st=off],#chat .cx-bar,#chat[data-st=bar] .cx-panel{display:none}
+#chat [hidden]{display:none!important}
+#chat[data-st=full] .cx-panel{position:fixed;z-index:90;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);height:var(--vvh,100dvh)}
+#chat[data-st=side] .cx-lang,#chat[data-st=side] .cx-who p{display:none}
+#chat[data-st=side] .cx-panel{position:fixed;z-index:65;top:0;right:0;bottom:0;width:380px;border-left:var(--bw) solid var(--line)}
+.cx-panel{display:flex;flex-direction:column;background:var(--bg);background-image:radial-gradient(1px 1px at 12% 18%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 72% 8%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 38% 62%,#fff4 50%,transparent 51%);background-size:420px 420px}
+html[data-mode=desk] .cx-panel{background-image:none}
+.cx-panel{--gut:max(14px,calc((100% - 720px)/2))}
+.cx-h{display:flex;align-items:center;gap:.5rem;padding:.5rem var(--gut);padding-top:max(.5rem,env(safe-area-inset-top));border-bottom:var(--bw) solid color-mix(in srgb,var(--onbg,var(--ink)) 18%,transparent);color:var(--onbg,var(--ink))}
+.cx-h .cx-av{flex:none}
+.cx-who{flex:1;min-width:0}
+.cx-who h2{font-size:1.05rem;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-who p{margin:0;font-size:.78rem;line-height:1.3;color:var(--onbg2,var(--muted));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-lang{flex:none}.cx-lang button{height:2.4rem;padding:0 .6rem;color:var(--ink)}.cx-lang button[aria-pressed=true]{color:var(--card)}
+.cx-ib{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.cx-ib svg,.cx-send svg,.cx-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cx-app{flex:none;min-height:44px;padding:.35rem .85rem;font-size:.92rem}
+.cx-sc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.8rem var(--gut) .4rem;scroll-padding-bottom:1rem}
+.cx-m{width:fit-content;max-width:min(86%,560px);padding:.65rem .9rem;margin:.4rem 0;border-radius:18px;border:var(--bw) solid var(--line);line-height:1.5;overflow-wrap:break-word}
+.cx-m:lang(th){line-height:1.7}
+.cx-m p{margin:0}.cx-m p+p,.cx-m p+figure{margin-top:.45rem}
+.cx-bot{background:var(--card);color:var(--ink);border-bottom-left-radius:6px}
+.cx-me{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px}
+html[data-mode=desk] .cx-m{border-radius:4px}
+.cx-in-a{animation:cxin .28s cubic-bezier(.22,1,.36,1)}
+@keyframes cxin{from{opacity:0;transform:translateY(8px)}}
+.cx-typ{display:flex;gap:5px;align-items:center;min-height:2.6rem}
+.cx-typ span{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:cxdot 1s infinite ease-in-out}
+.cx-typ span:nth-child(2){animation-delay:.15s}.cx-typ span:nth-child(3){animation-delay:.3s}
+@keyframes cxdot{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+html.noanim #chat *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){#chat *{animation:none!important;transition:none!important}}
+.cx-fig{margin:.5rem 0 0}
+.cx-fig svg{display:block;width:100%;height:auto;max-height:84px}
+.cx-fig figcaption{font-size:.84rem;color:var(--muted);margin-top:.25rem}
+.cx-ax{stroke:var(--muted);stroke-width:1.5}.cx-rg{fill:var(--accent);opacity:.35}.cx-dot{fill:var(--accent)}
+.cx-be{stroke:#c62a43;stroke-width:2.5;stroke-dasharray:4 3}.cx-mk{stroke:var(--ink);stroke-width:3}
+.cx-tx{font:600 11px var(--font);fill:var(--muted)}
+.cx-z1{fill:#1fb86a}.cx-z2{fill:#f5a300}.cx-z3{fill:#e8474c}
+.cx-num summary{cursor:pointer;font-size:.84rem;text-decoration:underline;margin-top:.3rem;width:fit-content}
+.cx-num table{border-collapse:collapse;font-size:.84rem;margin-top:.3rem}
+.cx-num th,.cx-num td{text-align:left;padding:.1rem .8rem .1rem 0;font-weight:400}.cx-num td{font-weight:700}
+.cx-ch:empty{padding:0}.cx-ch{display:flex;flex-wrap:wrap;gap:.45rem;padding:.45rem var(--gut) .3rem;max-height:42%;overflow-y:auto}
+.cx-chip{min-height:44px;padding:.4rem .95rem;border-radius:999px;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem/1.25 var(--font);cursor:pointer;box-shadow:0 3px 0 var(--line);text-align:left;max-width:100%}
+.cx-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.cx-chip.main{background:var(--p3,var(--accent));color:var(--ink)}
+html[data-mode=desk] .cx-chip{border-radius:2px;box-shadow:none;border-color:var(--line)}
+html[data-mode=desk] .cx-chip.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cx-in{display:flex;gap:.5rem;padding:.35rem var(--gut) .2rem}
+.cx-in input{flex:1;min-width:0;min-height:48px;font:400 16px var(--font);border-radius:999px;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);padding:0 1rem}
+.cx-in input::placeholder{color:var(--muted)}
+.cx-send{flex:none;width:48px;height:48px;border-radius:50%;border:var(--bw) solid var(--line);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;padding:0}
+html[data-mode=desk] .cx-in input,html[data-mode=desk] .cx-send,html[data-mode=desk] .cx-ib{border-radius:2px}
+.cx-ft{margin:0;padding:.15rem var(--gut) max(.45rem,env(safe-area-inset-bottom));font-size:.78rem;line-height:1.4;color:var(--onbg2,var(--muted));text-align:center}
+.cx-ft .link{color:inherit;font-size:inherit;min-height:24px}
+#chat[data-st=bar] .cx-bar{display:flex;position:fixed;z-index:65;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));min-height:60px;align-items:center;gap:.6rem;padding:.25rem 1rem .25rem .35rem;border-radius:999px;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem/1.3 var(--font);box-shadow:0 4px 0 var(--line),0 10px 24px rgba(0,0,0,.4);cursor:pointer;text-align:left}
+#chat[data-st=bar] .cx-bar span:not(.spr){flex:1}
+html[data-mode=desk] #chat[data-st=bar] .cx-bar{border-radius:2px;border-color:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.55)}
+@media (min-width:720px){#chat[data-st=bar] .cx-bar{left:auto;width:380px}}
+html.cx-bar body{padding-bottom:92px}html.cx-bar{scroll-padding-bottom:100px}
+html.cx-side body{margin-right:380px}
+html.cx-on .fbl,html.cx-on .fbtip{display:none!important}
+html.cx-full body{overflow:hidden}
+@media (max-width:400px){.cx-h .cx-av{display:none}.cx-app{padding:.35rem .7rem}}
+`;
+{const st=document.createElement('style');st.id='cx-css';st.textContent=CSS;document.head.appendChild(st);}
+
+/* ================= state ================= */
+const KEY='jn_chat';
+let S={st:'off',flow:null,step:0,sl:{},chips:[],miss:0,snap:null,seen:0};
+let LOG=[];
+try{const d=JSON.parse(store.get(KEY)||'null');if(d&&d.v===1){LOG=Array.isArray(d.log)?d.log.slice(-60):[];if(d.s)S=Object.assign(S,d.s);}}catch(e){}
+const save=()=>{try{store.set(KEY,JSON.stringify({v:1,log:LOG.slice(-60),s:{flow:S.flow,step:S.step,sl:S.sl,chips:S.chips,miss:S.miss,snap:S.snap,seen:Date.now()}}));}catch(e){}};
+
+/* ================= the page ================= */
+const el=document.createElement('section');el.id='chat';el.className='cx';el.dataset.st='off';
+el.innerHTML=`<div class="cx-panel" id="cx-panel">
+  <header class="cx-h">${SPR('shaman_happy',1,'cx-av')}<div class="cx-who"><h2 id="cx-t"></h2><p id="cx-role"></p></div>
+    <div class="seg langseg cx-lang" role="group" aria-label="Language"><button type="button" data-cl="en">EN</button><button type="button" data-cl="th">ไทย</button></div>
+    <button type="button" class="cx-ib" id="cx-min"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 14l7-7 7 7" transform="rotate(180 12 12)"/></svg></button>
+    <button type="button" class="btn cx-app" id="cx-app"></button></header>
+  <div class="cx-sc" id="cx-sc"><div class="cx-log" id="cx-log" role="log" aria-live="polite" aria-relevant="additions" aria-atomic="false"></div>
+    <div class="cx-m cx-bot cx-typ" id="cx-typ" hidden><span></span><span></span><span></span></div></div>
+  <p class="sr-only" id="cx-st" role="status"></p>
+  <div class="cx-ch" id="cx-ch" role="group"></div>
+  <form class="cx-in" id="cx-in" autocomplete="off"><label for="cx-q" class="sr-only" id="cx-ql"></label><input id="cx-q" type="text" maxlength="300" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" class="cx-send" id="cx-send"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l16-8-6 16-2-7z"/></svg></button></form>
+  <p class="cx-ft"><span id="cx-ft"></span> <button type="button" class="link" id="cx-clr"></button></p>
+</div>
+<button type="button" class="cx-bar" id="cx-bar" aria-expanded="false" aria-controls="cx-panel">${SPR('shaman_thinking',1,'cx-av')}<span id="cx-bt"></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg></button>`;
+/* the log gets its saved history before it is on the page, so a screen reader doesn't read it all out again */
+const log=el.querySelector('#cx-log');
+log.innerHTML=LOG.map(m=>m.h).join('');
+document.body.appendChild(el);
+const sc=$('cx-sc');sc.tabIndex=0;const chipsEl=$('cx-ch'),q=$('cx-q'),typ=$('cx-typ'),bar=$('cx-bar');
+
+function paintText(){
+  const lg=LG();el.setAttribute('aria-label',L('aria'));$('cx-t').textContent=L('who');$('cx-role').textContent=L('role');
+  $('cx-app').textContent=L('app')+' ›';$('cx-app').title=L('app_l');$('cx-min').setAttribute('aria-label',L('min'));
+  log.setAttribute('aria-label',L('log'));chipsEl.setAttribute('aria-label',L('chips'));$('cx-ql').textContent=L('in_l');q.placeholder=L('in_ph');
+  $('cx-send').setAttribute('aria-label',L('send'));$('cx-ft').textContent=L('foot');$('cx-clr').textContent=L('clear');
+  el.querySelectorAll('[data-cl]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cl===lg)));
+  renderChips(false);barText();}
+
+/* ----- messages ----- */
+const nearBottom=()=>sc.scrollHeight-sc.scrollTop-sc.clientHeight<120;
+function scrollEnd(force){if(force||nearBottom())requestAnimationFrame(()=>{sc.scrollTop=sc.scrollHeight;});}
+/* a reply scrolls into view, but never past its own first message: long answers are read from the top */
+let turnTop=null;
+function scrollTurn(){requestAnimationFrame(()=>{const max=sc.scrollHeight-sc.clientHeight;sc.scrollTop=turnTop&&turnTop.isConnected?Math.min(max,turnTop.offsetTop-10):max;});}
+function push(who,html){
+  const lg=LG(),h=`<div class="cx-m ${who==='u'?'cx-me':'cx-bot'}" lang="${lg}">${html}</div>`;
+  const tmp=document.createElement('div');tmp.innerHTML=h;const node=tmp.firstChild;if(!calm())node.classList.add('cx-in-a');
+  log.appendChild(node);LOG.push({h,t:Date.now()});if(LOG.length>60)LOG=LOG.slice(-60);save();scrollEnd(who==='u');return node;}
+const P=s=>`<p>${esc(s)}</p>`;
+/* a bot turn: messages appear one by one with a short typing pause (shorter for returning visitors, none without animation) */
+let busy=Promise.resolve(),turnId=0;
+function say(parts,chips){
+  const my=++turnId;setChips([]);
+  busy=busy.then(async()=>{
+    for(let i=0;i<parts.length;i++){if(my!==turnId)return;
+      const html=parts[i],len=html.replace(/<[^>]+>/g,'').length;
+      if(!calm()){const d=Math.min(1100,Math.max(350,200+len*9))*(S.seen?0.55:1);typ.hidden=false;if(i===0)scrollEnd(true);else scrollTurn();await wait(i===0?Math.min(d,600):d);typ.hidden=true;}
+      if(my!==turnId)return;const nd=push('b',html);if(i===0)turnTop=nd;scrollTurn();}
+    if(my===turnId){setChips(chips||[]);scrollTurn();}});
+  return busy;}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ----- chips ----- */
+/* a chip is {l: words key or literal text, v: what it does}; labels are looked up on each paint, so a language switch relabels them */
+const C=(l,v,o)=>Object.assign({l,v},o||{});
+function chipLabel(c){return c.x?c.x:c.p?L(c.l,c.p):L(c.l);}
+function setChips(list){S.chips=list;save();renderChips(true);}
+let holdFocus=false;
+function renderChips(fresh){
+  const had=chipsEl.contains(document.activeElement)||(holdFocus&&document.activeElement===sc);
+  chipsEl.innerHTML=S.chips.map((c,i)=>`<button type="button" class="cx-chip${c.main?' main':''}" data-i="${i}">${esc(chipLabel(c))}</button>`).join('');
+  chipsEl.hidden=!S.chips.length;
+  if(fresh&&had){const f=chipsEl.querySelector('button');if(f){f.focus({preventScroll:true});holdFocus=false;}else{sc.focus({preventScroll:true});holdFocus=true;}}}
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)return;const c=S.chips[+b.dataset.i];if(!c)return;
+  push('u',P(chipLabel(c)));act(c.v,true);});
+
+/* ----- menus ----- */
+const MAIN=()=>[C('m_claim','f:claim',{main:1}),C('m_blow','f:blow',{main:1}),C('m_size','f:size'),C('m_prop','f:prop'),C('m_topics','topics'),C('m_app','a:calc')];
+const TOPICS=()=>[C('t_wr','card:wr'),C('t_rr','card:rr'),C('t_mart','card:mart'),C('t_nosl','card:nosl'),C('t_streak','card:streak'),C('t_scam','card:scam'),C('t_bt','card:bt'),C('t_ready','a:ready')];
+const nameOf=id=>{const m={'f:claim':'m_claim','f:blow':'m_blow','f:size':'m_size','f:prop':'m_prop','a:calc':'m_app','a:app':'app_l','a:x':'w_x','a:ready':'t_ready','a:fb':'m_fb','card:wr':'t_wr','card:rr':'t_rr','card:dd':'t_dd','card:mart':'t_mart','card:nosl':'t_nosl','card:lev':'t_lev','card:streak':'t_streak','card:scam':'t_scam','card:bt':'t_bt','sig':'sig_c1'};return m[id];};
+const CARD_NAMES={edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],lev:['Leverage','Leverage']};
+function chipFor(id){
+  if(id==='menu')return C('m_menu','menu');
+  if(id==='a:x_grid')return C('b_go_x','a:x_grid');if(id==='a:x_nostop')return C('b_go_ns','a:x_nostop');
+  if(id==='a:fb')return C('x','a:fb',{x:LG()==='th'?'ส่งข้อความถึงคนทำ':'Message the maker'});
+  if(id==='a:x')return C('x','a:x',{x:LG()==='th'?'เปิดโหมดโปร':'Open Expert mode'});
+  const k=nameOf(id);if(k&&T.en[k])return C(k,id);
+  if(id.startsWith('card:')){const n=CARD_NAMES[id.slice(5)];if(n)return C('x',id,{x:n[LG()==='th'?1:0]});}
+  return C('m_menu','menu');}
+
+/* ================= understanding typed text ================= */
+function heard(raw){
+  const s=clean(raw);if(!s)return;
+  if(laughOnly(s)){say([P(L('laugh'))],MAIN());return;}
+  /* inside a guided check, a number (or a known chip word) answers the question */
+  /* a request for a trade call is always answered first, whatever else is going on */
+  const sig=score(s).find(o=>o.id==='sig');
+  if(sig&&sig.strong){S.miss=0;act('sig');return;}
+  if(S.flow){const f=FLOWS[S.flow],st=f.steps[S.step];
+    if(st){const r=st.parse(s,raw);if(r!==undefined){S.sl[st.k]=r;S.miss=0;
+      /* "67% over 40 trades" answers more than one question at once */
+      const x=extract(s);for(const o of f.steps)if(o!==st&&S.sl[o.k]===undefined&&x[o.k]!==undefined)S.sl[o.k]=x[o.k];
+      S.fmiss=0;nextStep();return;}}}
+  let sc0=score(s);
+  /* nothing matched and the text is Thai letters only: maybe it was typed with the wrong keyboard layout */
+  if(!sc0.length&&isThai(s)&&!/[a-z]/.test(s)){const alt=[...s].map(ch=>KED[ch]!==undefined?KED[ch]:ch).join('');const a2=score(clean(alt));if(a2.length&&a2[0].sc>=3)sc0=a2;}
+  const x=extract(s),top=sc0[0],second=sc0[1];
+  /* numbers that only make sense for one check start it with those numbers filled in */
+  if(x.wr!==undefined&&(!top||top.id==='card:wr'||top.id==='f:claim'||top.sc<3)){startFlow('f:claim',x);return;}
+  if((x.lot!==undefined||x.stop!==undefined)&&(!top||top.sc<3||top.id==='f:blow'||top.id==='f:size'||top.id==='card:pip')){startFlow(top&&top.id==='f:blow'?'f:blow':top&&top.id==='f:size'?'f:size':(x.lot!==undefined?'f:blow':'f:size'),x);return;}
+  /* inside a check, only a clear change of topic leaves it; anything else gets a reminder of what it needs */
+  if(S.flow&&(!top||top.sc<3)){const st=FLOWS[S.flow].steps[S.step];
+    if(st&&++S.fmiss>2){endFlow();S.miss=1;say([P(L('miss2'))],[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);lastMiss=raw;return;}
+    if(st){say(st.ex?[P(L('nn',{ex:st.ex}))]:[P(st.ask())],st.chips().concat([C('m_menu','menu')]));return;}}
+  if(top&&top.sc>=3&&(!second||top.sc-second.sc>=2||top.strong>second.strong)){S.miss=0;act(top.id,false,x);return;}
+  if(top&&top.sc>=3&&second){S.miss=0;say([P(L('dym'))],sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
+  if(top&&top.sc>=1){S.miss=0;say([P(L('dym'))],sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
+  S.miss++;lastMiss=raw;
+  if(S.miss>=2)say([P(L('miss2'))],[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);
+  else say([P(L('miss1')),P(L('menu'))],MAIN());}
+let lastMiss='';
+
+$('cx-in').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim();if(!v)return;q.value='';push('u',P(v.slice(0,300)));heard(v);});
+
+/* ================= what each choice does ================= */
+function act(v,fromChip,x){
+  if(typeof v==='object'&&v){if(v.set!==undefined){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){S.sl[st.k]=v.set;nextStep();}return;}}
+  if(v==='skip'){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){S.sl[st.k]=null;nextStep();}return;}
+  if(v==='menu'){endFlow();say([P(L('menu'))],MAIN());return;}
+  if(v==='topics'){endFlow();say([P(L('topics'))],TOPICS().concat([C('m_menu','menu')]));return;}
+  if(v.startsWith('f:')){startFlow(v,x||{});return;}
+  if(v.startsWith('card:')){endFlow();const c=CARDS.find(k=>k.id===v.slice(5));if(!c)return;
+    let t=c[LG()];if(t.includes('{p7}'))t=t.replace('{p7}',pct(streakP(7,200,0.5)));
+    say([P(t)],c.c.includes('main')?MAIN():c.c.map(chipFor).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
+  if(v==='sig'){endFlow();say([P(L('sig'))],[C('sig_c1','f:size',{main:1}),C('sig_c2','card:sigs'),C('m_menu','menu')]);return;}
+  if(v==='greet'){say([P(L('greet'))],MAIN());return;}
+  if(v==='thanks'){say([P(L('thanks'))],MAIN());return;}
+  if(v==='lang:th'||v==='lang:en'){A.setLang(v.slice(5),true);say([P(L('lang_done'))],S.flow?S.chips:MAIN());return;}
+  if(v==='a:calc'){toCalc(null);return;}
+  if(v==='a:app'){openApp();return;}
+  if(v==='a:x'){toExpert(null);return;}
+  if(v==='a:x_grid'){toExpert('grid');return;}
+  if(v==='a:x_nostop'){toExpert('nostop');return;}
+  if(v==='a:ready'){fold();if(A.RD)A.RD.open();return;}
+  if(v==='a:fb'){feedback();return;}
+  if(v.startsWith('go:')){GO[v.slice(3)]&&GO[v.slice(3)]();return;}}
+
+/* ================= guided checks ================= */
+const numIn=(lo,hi)=>s=>{const n=firstNum(s);return isFinite(n)&&n>=lo&&n<=hi?n:undefined;};
+const nb=s=>/not sure|don.?t know|dunno|idk|skip|ไม่รู้|ไม่แน่ใจ|ไม่ได้บอก|ข้าม/.test(s)?null:undefined;
+const or=(...f)=>s=>{for(const g of f){const r=g(s);if(r!==undefined)return r;}return undefined;};
+const symParse=s=>{const x=extract(s);if(x.sym)return x.sym;if(/other|อื่น/.test(s))return'OTHER';return undefined;};
+const stopParse=s=>/no stop|none|ไม่(?:ได้)?ตั้ง|ไม่มี|ไม่ใส่/.test(s)?0:numIn(0.1,5000)(s);
+const pc=n=>n+'%';
+const FLOWS={
+ 'f:claim':{steps:[
+   {k:'wr',ask:()=>L('c_wr'),ex:'67',chips:()=>[55,67,80,92].map(n=>C('x',{set:n},{x:pc(n)})),parse:numIn(1,100)},
+   {k:'n',ask:()=>L('c_n'),ex:'40',chips:()=>[20,50,200].map(n=>C('x',{set:n},{x:LG()==='th'?n+' ไม้':n+' trades'})).concat([C('c_n_x',{set:null})]),parse:or(nb,numIn(1,100000))},
+   {k:'rr',ask:()=>L('c_rr'),ex:'1.5',chips:()=>[C('c_rr_b',{set:2}),C('c_rr_s',{set:1}),C('c_rr_l',{set:0.5}),C('c_rr_x',{set:null})],parse:or(nb,s=>{const x=extract(s);if(x.rr)return x.rr;if(/bigger|มากกว่า|ชนะได้/.test(s))return 2;if(/same|เท่า|พอๆ/.test(s))return 1;return numIn(0.05,20)(s);})},
+   {k:'sh',ask:()=>L('c_sh'),chips:()=>[C('c_sh_a',{set:'all'}),C('c_sh_p',{set:'pay'}),C('c_sh_x',{set:null})],parse:or(nb,s=>/all|every|live|ทุกไม้|สด/.test(s)?'all':/payout|screen|slip|สลิป|แคป/.test(s)?'pay':undefined)}],
+   done:claimDone},
+ 'f:blow':{steps:[
+   {k:'bal',ask:()=>L('b_bal'),ex:'1000',chips:()=>[100,500,1000,5000].map(n=>C('x',{set:n},{x:usd(n)})),parse:numIn(1,1e8)},
+   {k:'sym',ask:()=>L('b_sym'),chips:()=>[C('x',{set:'XAUUSD'},{x:LG()==='th'?'ทอง (XAUUSD)':'Gold (XAUUSD)'}),C('x',{set:'EURUSD'},{x:'EURUSD'}),C('x',{set:'USDJPY'},{x:'USDJPY'}),C('b_oth',{set:'OTHER'})],parse:symParse},
+   {k:'lot',ask:()=>L('b_lot'),ex:'0.1',chips:()=>[0.01,0.1,0.5,1].map(n=>C('x',{set:n},{x:String(n)})),parse:numIn(0.01,500)},
+   {k:'stop',ask:()=>SYM[S.sl.sym||'OTHER'].g?L('b_stop_g'):L('b_stop'),ex:'30',chips:()=>stopChips(),parse:stopParse},
+   {k:'add',ask:()=>L('b_add'),chips:()=>[C('b_add_y',{set:'y'}),C('b_add_e',{set:'e'}),C('b_add_n',{set:'n'})],parse:s=>/ea|grid|bot|กริด|บอท/.test(s)?'e':/yes|yeah|added|ใช่|เปิดเพิ่ม|เคย/.test(s)?'y':/no|nope|ไม่/.test(s)?'n':undefined}],
+   done:blowDone},
+ 'f:size':{steps:[
+   {k:'bal',ask:()=>L('s_bal'),ex:'1000',chips:()=>[100,500,1000,5000].map(n=>C('x',{set:n},{x:usd(n)})),parse:numIn(1,1e8)},
+   {k:'sym',ask:()=>L('b_sym'),chips:()=>[C('x',{set:'XAUUSD'},{x:LG()==='th'?'ทอง (XAUUSD)':'Gold (XAUUSD)'}),C('x',{set:'EURUSD'},{x:'EURUSD'}),C('x',{set:'USDJPY'},{x:'USDJPY'}),C('b_oth',{set:'OTHER'})],parse:symParse},
+   {k:'stop',ask:()=>SYM[S.sl.sym||'OTHER'].g?L('b_stop_g'):L('b_stop'),ex:'30',chips:()=>stopChips().filter(c=>c.v.set!==0),parse:numIn(0.1,5000)},
+   {k:'risk',ask:()=>L('s_risk'),ex:'1',chips:()=>[0.5,1,2].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(0.01,100)}],
+   done:sizeDone},
+ 'f:prop':{steps:[
+   {k:'wr',ask:()=>L('p_wr'),ex:'45',chips:()=>[40,50,60].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(1,99)},
+   {k:'rr',ask:()=>L('p_rr'),ex:'1.5',chips:()=>[1,1.5,2].map(n=>C('x',{set:n},{x:'1:'+n})),parse:s=>{const x=extract(s);return x.rr||numIn(0.1,20)(s);}},
+   {k:'risk',ask:()=>L('p_risk'),ex:'1',chips:()=>[0.5,1,2].map(n=>C('x',{set:n},{x:n+'%'})),parse:numIn(0.05,20)}],
+   done:propDone}};
+function stopChips(){const g=SYM[S.sl.sym||'OTHER'].g;return(g?[3,5,10]:[20,50,100]).map(n=>C('x',{set:n},{x:g?'$'+n:n+(LG()==='th'?' จุด':' pips')})).concat([C('b_nostop',{set:0})]);}
+function startFlow(id,x){
+  S.flow=id;S.step=0;S.sl={};S.miss=0;S.fmiss=0;x=x||{};
+  const keys=FLOWS[id].steps.map(s=>s.k);for(const k of keys)if(x[k]!==undefined)S.sl[k]=x[k];
+  turn([]);}
+function nextStep(){S.step++;turn([]);}
+/* ask the next missing number, or finish */
+function turn(pre){const f=FLOWS[S.flow];
+  while(S.step<f.steps.length&&S.sl[f.steps[S.step].k]!==undefined)S.step++;
+  if(S.step>=f.steps.length){const fl=S.flow,sl=Object.assign({},S.sl);S.flow=null;save();f.done(sl,fl);return;}
+  const st=f.steps[S.step];save();say(pre.concat([P(st.ask())]),st.chips().concat([C('m_menu','menu')]));}
+function endFlow(){S.flow=null;S.step=0;save();}
+
+/* ----- the answers ----- */
+let LAST=null;   /* what the last check found, for its hand-off chips */
+function claimDone(sl){
+  const wr=sl.wr==null?67:sl.wr,p=wr/100,out=[],rr=sl.rr,be=rr?1/(1+rr):null;
+  let lo=null,hi=null;
+  if(sl.n){[lo,hi]=wil(p,sl.n);
+    out.push(P(L('c_r1',{n:num(sl.n),wr:pc(wr),lo:pct(lo),hi:pct(hi)}))+fig(rangeSvg(p,lo,hi,be),be!==null?L('c_fig',{wr:pc(wr),lo:pct(lo),hi:pct(hi),be:pct(be)}):L('c_fig_nb',{wr:pc(wr),lo:pct(lo),hi:pct(hi)}),
+      [[L('w_wr'),pc(wr)],['95%',pct(lo)+' – '+pct(hi)]].concat(be!==null?[[LG()==='th'?'จุดเท่าทุน':'Break-even',pct(be)]]:[]).concat([[L('w_n'),num(sl.n)]])));
+    if(sl.n<=60)out.push(P(L('c_coin',{n:num(sl.n),wr:pc(wr),coin:pct(coinTail(sl.n,Math.ceil(p*sl.n-1e-9)))})));}
+  else out.push(P(L('c_r1x',{wr:pc(wr),coin:pct(coinTail(10,Math.ceil(p*10-1e-9)))})));
+  if(be!==null){let t=L('c_be',{be:pct(be)});if(be>=p)t+=' '+L('c_be_neg');else if(lo!==null)t+=' '+(lo>be?L('c_be_ok',{lo:pct(lo)}):L('c_be_bad',{lo:pct(lo)}));out.push(P(t));}
+  else out.push(P(L('c_nor')));
+  if(wr>=85)out.push(P(L('c_hi')));
+  if(sl.sh!=='all')out.push(P(L('c_pay')));
+  LAST={k:'claim',wr,rr:rr||1,n:sl.n||30,lo:lo!==null?r1(lo*100):null};
+  const ch=[C('c_go','go:claim',{main:1})];if(lo!==null&&lo<p)ch.push(C('c_go_lo','go:claim_lo',{p:{lo:pct(lo)}}));
+  ch.push(C('c_again','f:claim'),C('m_menu','menu'));
+  say(out,ch);}
+function blowDone(sl){
+  const sy=SYM[sl.sym||'OTHER'],bal=sl.bal||1000,lot=sl.lot||0.1,out=[],symN=sl.sym&&sl.sym!=='OTHER'?sl.sym:(LG()==='th'?'คู่เงินนี้':'this pair');
+  const dist=v=>sy.g?'$'+num(r2(v)):num(Math.round(v))+(LG()==='th'?' จุด':' pips');
+  let rp;
+  if(!sl.stop){const d=bal/(lot*sy.v);rp=100;out.push(P(L('b_ns',{d:dist(d),sym:symN,day:dist(sy.day)})));}
+  else{const loss=lot*sl.stop*sy.v;rp=loss/bal*100;
+    out.push(P(L('b_risk',{loss:usd(loss),rp:pc(r2(rp))}))+fig(gaugeSvg(rp),L('b_fig',{rp:pc(r2(rp))}),[[L('w_risk'),pc(r2(rp))],[LG()==='th'?'เสียต่อไม้':'Loss per trade',usd(loss)]]));
+    out.push(P(rp<=1?L('b_g1'):rp<=2?L('b_g2'):L('b_g3')));
+    const r=rp/100;if(r>=0.5)out.push(P(L('b_k1')));else{const k=Math.ceil(Math.log(0.5)/Math.log(1-r));out.push(P(L('b_k',{k,p:pct(streakP(k,200,0.5))})));}}
+  if(sl.add==='y'||sl.add==='e')out.push(P(L('b_add_t',{lot:num(lot),lot3:num(r2(lot*3))})));
+  if(rp>2||sl.add!=='n')out.push(P(L('b_disc')));
+  const safe=sl.stop?bal*0.01/(sl.stop*sy.v):null;
+  LAST={k:'blow',rp:Math.min(100,Math.max(0.1,r2(rp))),safe,bal,sym:sl.sym,stop:sl.stop,lot,add:sl.add};
+  const ch=[];
+  if(sl.stop)ch.push(C('b_go','go:blow',{main:1}));
+  if(sl.add==='y'||sl.add==='e')ch.push(C('b_go_x','go:grid',{main:!sl.stop}));
+  if(!sl.stop)ch.push(C('b_go_ns','go:nostop',{main:1}));
+  if(safe)ch.push(C('b_safe_c','go:safe'));
+  ch.push(C('m_menu','menu'));
+  say(out,ch);}
+function sizeDone(sl){
+  const sy=SYM[sl.sym||'OTHER'],bal=sl.bal||1000,risk=sl.risk==null?1:sl.risk,stop=sl.stop||(sy.g?5:30),loss=bal*risk/100,lot=loss/(stop*sy.v);
+  const symN=sl.sym&&sl.sym!=='OTHER'?sl.sym:(LG()==='th'?'คู่เงินนี้':'this pair'),st=sy.g?'$'+num(stop):num(stop)+(LG()==='th'?' จุด':' pips');
+  const out=[P(L('s_res',{rp:pc(risk),bal:usd(bal),loss:usd(loss),stop:st,sym:symN,lot:lot>=0.01?num(Math.floor(lot*100)/100):'0.01'}))];
+  if(lot<0.01)out.push(P(L('s_min',{rp2:pc(r2(0.01*stop*sy.v/bal*100))})));
+  out.push(P(L('s_note')));
+  LAST={k:'size',risk};
+  say(out,[C('b_go','go:size',{main:1}),C('s_again','f:size'),C('m_menu','menu')]);}
+function propDone(sl){
+  const wr=sl.wr==null?45:sl.wr,rr=sl.rr==null?1.5:sl.rr,risk=sl.risk==null?1:sl.risk,pass=propPass(wr,rr,risk),e=wr/100*rr-(1-wr/100);
+  const out=[P(L('p_res',{pass:pct(pass)}))+fig(splitSvg(pass),L('p_fig',{pass:pct(pass),fail:pct(1-pass)}),[[LG()==='th'?'ผ่าน':'Passed',pct(pass)],[LG()==='th'?'ตก':'Failed',pct(1-pass)]])];
+  out.push(P(e<=0?L('p_neg'):L('p_exp',{e:(e>0?'+':'')+r2(e)+'R',more:''})));
+  out.push(P(L('p_tip')));
+  LAST={k:'prop',wr,rr,risk};
+  const lo=r2(Math.max(0.25,risk/2)),hi=r2(Math.min(10,risk*2));
+  say(out,[C('p_lo','go:prop_lo',{p:{r:lo+'%'}}),C('p_hi','go:prop_hi',{p:{r:hi+'%'}}),C('p_go','go:prop',{main:1}),C('card:propbiz','card:propbiz',{x:LG()==='th'?'ทำไมคนส่วนใหญ่สอบตก':'Why most traders fail'}),C('m_menu','menu')]);}
+const GO={
+  claim:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
+  claim_lo:()=>LAST&&toCalc({wr:LAST.lo,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
+  blow:()=>LAST&&toCalc({risk:LAST.rp},{risk:1},false),
+  safe:()=>{if(!LAST||!LAST.safe)return;const l=LAST.safe;push('b',P(L('b_safe',{lot:l>=0.01?num(Math.floor(l*100)/100):'0.01'})));setChips([C('b_go','go:blow',{main:1}),C('m_menu','menu')]);},
+  grid:()=>toExpert('grid',LAST&&LAST.lot),nostop:()=>toExpert('nostop',LAST&&LAST.lot),
+  size:()=>LAST&&toCalc({risk:LAST.risk},{risk:1},false),
+  prop:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:LAST.risk},{wr:1,rr:1,risk:1},false),
+  prop_lo:()=>{if(!LAST)return;propDone({wr:LAST.wr,rr:LAST.rr,risk:r2(Math.max(0.25,LAST.risk/2))});},
+  prop_hi:()=>{if(!LAST)return;propDone({wr:LAST.wr,rr:LAST.rr,risk:r2(Math.min(10,LAST.risk*2))});},
+  half:()=>{const s=A.PLAY.state();toCalc({risk:r2(Math.max(0.1,s.risk/2))},Object.assign(A.PLAY.touched(),{risk:1}),null);},
+  worst:()=>{const s=A.PLAY.state(),lo=wil(s.wr/100,s.n)[0];toCalc({wr:r1(Math.max(5,lo*100))},Object.assign(A.PLAY.touched(),{wr:1}),null);},
+  back:()=>fold(),
+  check:()=>{const now=snapNow();if(now)followUp(S.snap||now,now);}};
+
+/* ================= hand-offs ================= */
+function hideGate(){const g=$('gate');if(g&&!g.hidden&&A.closeGateQuiet)A.closeGateQuiet();}
+function snapNow(){try{const s=A.PLAY.state(),a=A.PLAY.analysis();return{wr:s.wr,rr:s.rr,risk:s.risk,n:s.n,ruin:a?a.ruinP:null};}catch(e){return null;}}
+function toCalc(vals,touched,other){
+  hideGate();if(root.dataset.mode!=='play')A.setMode('play',true);
+  if(vals){if(other!==null&&other!==undefined)A.PLAY.setOther(!!other);A.PLAY.setState(vals,touched);}
+  A.PLAY.render();fold(true);setChips([C('f_check','go:check',{main:1}),C('m_menu','menu')]);
+  setTimeout(()=>{S.snap=snapNow();save();barText();
+    const h=$('verdict-card')||$('inputs');if(h){h.scrollIntoView({block:'start',behavior:'auto'});const t=h.querySelector('h2,h3')||h;if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus({preventScroll:true});}
+    setTimeout(()=>status(L('folded')),400);},120);}
+function toExpert(type,lot){
+  hideGate();fold(true);
+  if(type&&window.__jnExpert){window.__jnExpert(type);
+    if(lot){const set=()=>{const g=$('g-lot');if(!g)return;g.value=String(lot);g.dispatchEvent(new Event('input',{bubbles:true}));g.dispatchEvent(new Event('change',{bubbles:true}));};
+      const tryIt=(n)=>{if(A.DESK&&$('g-lot'))set();else if(n<40)setTimeout(()=>tryIt(n+1),150);};setTimeout(()=>tryIt(0),200);}}
+  else A.setMode('desk',true);}
+function openApp(){
+  setSt('off');store.set('jn_home','app');
+  if(!A.gateDone()&&A.openGate){A.openGate(true);}else{A.PLAY.render();}
+  window.scrollTo(0,0);}
+function feedback(){
+  fold(true);if(window.__fbOpen){window.__fbOpen({from:'chat'});const m=$('fb-msg');if(m&&lastMiss&&!m.value)m.value=lastMiss;}}
+
+/* ================= states: full, side, bar, off ================= */
+const wide=()=>matchMedia('(min-width:1240px)').matches;
+function setSt(st){
+  S.st=st;el.dataset.st=st;
+  root.classList.toggle('cx-full',st==='full');root.classList.toggle('cx-bar',st==='bar');root.classList.toggle('cx-side',st==='side');root.classList.toggle('cx-on',st!=='off');
+  bar.setAttribute('aria-expanded',String(st==='full'||st==='side'));
+  $('cx-min').hidden=st==='full'&&!A.appSeen();
+  if(st==='full')store.set('jn_home','chat');else if(st==='bar'||st==='side')store.set('jn_home','calc');
+  if(A.syncInert)A.syncInert();
+  fitVV();barText();}
+/* fold: the chat steps aside for the app (docked on wide screens, a bar otherwise) */
+function fold(handoff){if(handoff)A.markAppSeen();setSt(wide()&&handoff?'side':'bar');}
+let greeted=false;
+function expand(){
+  setSt(wide()&&A.appSeen()?'side':'full');
+  if(!greeted){greeted=true;greet(false);}
+  const now=snapNow();if(now&&S.snap&&root.dataset.mode==='play')followUp(S.snap,now);
+  /* focus goes to the replies (never the text box, which would open the phone keyboard); if none yet, it waits on the conversation */
+  setTimeout(()=>{scrollEnd(true);const f=chipsEl.querySelector('button');if(f)f.focus({preventScroll:true});else{sc.focus({preventScroll:true});holdFocus=true;}},60);}
+bar.addEventListener('click',()=>{if(S.st==='bar')expand();else fold(false);});
+$('cx-min').addEventListener('click',()=>{fold(false);bar.focus({preventScroll:true});});
+$('cx-app').addEventListener('click',openApp);
+$('cx-clr').addEventListener('click',()=>{LOG=[];log.innerHTML='';S.flow=null;S.snap=null;S.miss=0;store.del(KEY);status(L('cleared'));greet(true);});
+el.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>A.setLang(b.dataset.cl,true)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&(S.st==='full'||S.st==='side')&&A.appSeen()){e.preventDefault();fold(false);bar.focus({preventScroll:true});}});
+function status(s){const n=$('cx-st');n.textContent='';setTimeout(()=>{n.textContent=s;},50);}
+
+/* coming back after using the calculator: say what changed */
+function followUp(a,b){
+  if(b.ruin===null)return;
+  const keys=['wr','rr','risk','n'].filter(k=>a[k]!==b[k]);
+  const an=A.PLAY.analysis(),noedge=an&&an.E<=0,v=an&&an.v,tone=v==='bad'?'f_bad':v==='warn'?(b.ruin>0.05?'f_warn':'f_thin'):'f_ok';
+  const msg=keys.length&&a.ruin!==null?L('f_chg',{what:keys.map(k=>L('w_'+k)).join(', '),a:pct(a.ruin),b:pct(b.ruin)}):L('f_same',{ruin:pct(b.ruin),surv:pct(1-b.ruin),h:an&&an.H?an.H:200});
+  S.snap=b;save();
+  say([P(msg+' '+L(noedge?'f_noedge':tone))],[C('f_half','go:half',{main:b.ruin>0.05}),C('f_worst','go:worst'),C('f_back','go:back'),C('m_menu','menu')]);}
+
+/* the bar shows the live result while the chat is folded */
+function barText(){
+  let s=L('bar');
+  if((S.st==='bar'||S.st==='side')&&root.dataset.mode==='play'&&S.snap){try{const a=A.PLAY.analysis();if(a&&isFinite(a.ruinP))s=L('bar_res',{r:pct(a.ruinP)});}catch(e){}}
+  $('cx-bt').textContent=s;bar.setAttribute('aria-label',s+'. '+L('bar_x'));}
+let bt=null;document.addEventListener('input',e=>{if(S.st==='off'||el.contains(e.target))return;clearTimeout(bt);bt=setTimeout(barText,400);});
+
+/* keep the full chat inside the visible area when the phone keyboard opens (iOS and Android Chrome shrink only the visual viewport) */
+const vv=window.visualViewport;
+function fitVV(){if(!vv||S.st!=='full'){el.style.removeProperty('--vvh');el.style.removeProperty('--vvt');return;}
+  el.style.setProperty('--vvh',vv.height+'px');el.style.setProperty('--vvt',vv.offsetTop+'px');}
+if(vv){let raf=0;const on=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fitVV();if(document.activeElement===q)scrollEnd(true);});};vv.addEventListener('resize',on);vv.addEventListener('scroll',on);}
+addEventListener('resize',()=>{if(S.st==='side'&&!wide())setSt('bar');});
+
+/* ================= start ================= */
+function greet(fresh){
+  if(fresh||!LOG.length){S.seen=0;say([P(L('hi')),P(L('hi2'))],MAIN());return;}
+  /* history kept: pick up where we left off; a long gap gets a short welcome back */
+  const last=LOG[LOG.length-1].t||0;
+  if(S.flow&&FLOWS[S.flow]){const st=FLOWS[S.flow].steps[S.step];renderChips(false);if(!S.chips.length&&st)setChips(st.chips().concat([C('m_menu','menu')]));}
+  else if(Date.now()-last>6*3600e3)say([P(L('back'))],MAIN());
+  else{if(!S.chips.length)S.chips=MAIN();renderChips(false);}}
+window.__chatLang=paintText;
+window.JNChat={open:()=>{if(S.st!=='full'&&S.st!=='side')expand();},fold:()=>fold(false),state:()=>S.st,ask:t=>{push('u',P(t));heard(t);},score:s=>score(clean(s)),extract:s=>extract(clean(s)),clean};
+paintText();
+const boot=window.__jnChatBoot;
+if(boot==='full'){greeted=true;setSt('full');greet(false);setTimeout(()=>{const f=chipsEl.querySelector('button');if(f&&!matchMedia('(pointer:coarse)').matches)f.focus({preventScroll:true});},50);}
+else if(boot==='bar'){greeted=true;greet(false);setSt('bar');}
+else setSt('off');
+scrollEnd(true);
+root.classList.remove('chat-wait');
+})();

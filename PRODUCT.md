@@ -6,7 +6,7 @@ Context for design and copy work on Jarn Neow. Design tools (and people) read th
 
 A free, browser-only risk check for forex traders. It does not hunt for profits. It answers one question: *if your numbers are true, will the account survive, how deep can the falls get, and what position size keeps the risk acceptable?*
 
-One HTML page plus `expert.js`. No account, no server, no tracking. Works offline after one visit.
+One HTML page plus `chat.js` and `expert.js`. No account, no server, no tracking. Works offline after one visit.
 
 ## Who it is for
 
@@ -25,6 +25,7 @@ Both languages are first-class: English and Thai (ไทย). Thai copy is writt
 
 | Surface | Mode | What matters |
 |---|---|---|
+| Chat (front door for new visitors) | Talk, then Operate | A scripted guide, not AI, and says so first. Reply buttons first, typing second. Every check ends in the calculator with the numbers filled; the chat folds into a bar and comments on the result when reopened. Never calls trades. "Open app" is always one tap away |
 | Opening roast and start-up questions (gate) | Persuade, then Ask | One question at a time; each answer opens the next and shows the route it leads to |
 | Lessons (gate) | Read / Experience | The picture carries the point; the caption names it; the reader controls the pace |
 | Beginner results | Operate | Verdict first, then the plan; example values are always labelled |

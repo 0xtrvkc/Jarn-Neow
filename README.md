@@ -13,9 +13,25 @@ Everything runs in your browser from one HTML page plus one script for Expert mo
 ## Use it
 
 - **Online:** **[jarn-neow.vercel.app](https://jarn-neow.vercel.app/)**
-- **Offline:** after one visit to the online version, the app keeps working without a connection, including any gold months you already tested. You can also download `index.html` and `expert.js` into the same folder and open the page from disk: everything works except the gold playground, and system fonts replace the app's fonts. With `index.html` alone, Beginner mode works and Expert mode says it can't load.
+- **Offline:** after one visit to the online version, the app keeps working without a connection, including any gold months you already tested. You can also download `index.html`, `chat.js` and `expert.js` into the same folder and open the page from disk: everything works except the gold playground, and system fonts replace the app's fonts. With `index.html` alone, Beginner mode works and Expert mode says it can't load.
 
 The interface is in **English and Thai (ไทย)**. Switch with the EN / ไทย buttons at the top.
+
+---
+
+## Chat with the shaman
+
+A first visit opens a chat with Jarn Neow, the app's shaman, before anything else. It is a **scripted guide, not AI**: every answer is written in `chat.js`, the numbers come from the same maths as the calculators, and nothing typed leaves the browser.
+
+- **Tap or type.** Most of the talk is tapping reply buttons; typing works as a fallback, in English or Thai (Thai digits, slang like "พอร์ตแตก" and text typed with the wrong keyboard layout are understood).
+- **Four guided checks:**
+  - someone's results look too good (Wilson range on their win rate, break-even, survivorship);
+  - why an account blew up (risk per trade from balance, lot and stop, losing streaks, averaging down);
+  - what lot size fits a chosen risk;
+  - the odds of passing a prop challenge (4,000 simulated challenges).
+- **Into the calculator.** Each check ends with a button that fills the Beginner calculator (or opens Expert's grid / no-stop test) with the numbers, and folds the chat into a bar at the bottom (beside the app on wide screens). The bar shows the live chance of blowing up; tapping it brings the chat back, and the chat says what changed.
+- **Honest limits.** It never calls trades: buy/sell, entries and targets are refused, every time. When it doesn't understand, it says so, offers topics, and after two misses offers the calculator or sending the question to the maker.
+- **The app is one tap away.** "Open app" in the chat's header leads to the start-up questions and lessons as before. Returning visitors land where they left: the chat, the calculator with the chat folded, or the app. Visitors who already did the start-up check go straight to the app; "Chat with the shaman" in the footer (or in the feedback panel) opens the chat.
 
 ---
 
@@ -184,7 +200,7 @@ Answers go to a Google Form and land in its Google Sheet. Add `#feedback` to the
 
 - No accounts, cookies or server.
 - Your inputs and files stay in your browser.
-- Only your language, layout and explanation settings are saved, in your browser's local storage.
+- Only your language, layout and explanation settings are saved, in your browser's local storage. The chat also keeps its last 60 messages there, so it can pick up where you left off; "Clear chat" deletes them.
 - Fonts are served from this site, so no visitor data goes to a font service.
 - Gold data comes from this site or from the jsDelivr CDN (a copy of this repository's files); nothing is sent anywhere.
 - A service worker keeps copies of the page, fonts and downloaded gold months in your browser, so the app loads instantly and works offline. Clearing site data removes them.
@@ -204,6 +220,7 @@ The code is released under the [MIT License](LICENSE). The gold data in `data/go
 
 ```
 index.html                   the app: HTML, CSS and the JavaScript for Beginner mode, the start-up check and the shared engine
+chat.js                      the chat with the shaman: words, topics, guided checks and the chat panel (the front door for new visitors)
 expert.js                    Expert mode's risk calculator, loaded the first time Expert opens
 lab.js                       the gold playground tab, loaded the first time it opens
 lab-worker.js                the playground's background worker: gold data, candles and fills
@@ -226,7 +243,7 @@ LICENSE                      MIT licence for the code
 data/gold/README.md          where the gold data comes from and its terms
 ```
 
-The app itself has no build step and no dependencies. Edit `index.html` or `expert.js` and refresh. After changing `expert.js`, update `EXPERT_V` in `index.html` (any new value, for example the first 8 characters of the file's SHA-1) so browsers fetch the new copy. After changing `lab.js`, `lab-ind.js` or `lab-worker.js`, update `LAB_V` the same way.
+The app itself has no build step and no dependencies. Edit `index.html` or `expert.js` and refresh. After changing `chat.js`, update `CHAT_V` in `index.html` the same way. After changing `expert.js`, update `EXPERT_V` in `index.html` (any new value, for example the first 8 characters of the file's SHA-1) so browsers fetch the new copy. After changing `lab.js`, `lab-ind.js` or `lab-worker.js`, update `LAB_V` the same way.
 
 To check a change, run the tests (`cd tests && npm install && npm test`). They click every start-up route in both languages, scan each screen for accessibility problems and check the layout on phones and desktop. See `tests/README.md`.
 

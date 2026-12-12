@@ -1,0 +1,122 @@
+// The chat front door (chat.js): first visit opens it, the guided checks hand numbers to the calculator,
+// typed questions are understood in English and Thai, trade calls are refused, "Open app" leads to the original start-up,
+// and returning visitors land where they left. Plus an accessibility scan and no sideways scrolling.
+const { test, expect } = require('@playwright/test');
+const { watchErrors, expectNoSideScroll, expectAccessible } = require('./helpers');
+
+/* a first-time visitor (animations off so replies appear at once) */
+async function fresh(page, lang = 'en') {
+  await page.addInitScript(() => { try { localStorage.setItem('jn_anim', '0'); localStorage.setItem('jn_tour', '1'); } catch (e) {} });
+  await page.goto(`/#l=${lang}`);
+  await page.waitForFunction(() => window.JNChat && JNChat.state() === 'full');
+}
+const lastBot = page => page.locator('#cx-log .cx-bot').last();
+const chip = (page, text) => page.locator('#cx-ch .cx-chip', { hasText: text }).first();
+async function say(page, text) { await page.fill('#cx-q', text); await page.press('#cx-q', 'Enter'); }
+
+test('first visit opens the chat; the app behind it is inert', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await expect(page.locator('#cx-panel')).toBeVisible();
+  await expect(page.locator('#gate')).toBeHidden();
+  await expect(lastBot(page)).toContainText('scripted guide', { ignoreCase: true }).catch(async () => {
+    await expect(page.locator('#cx-log')).toContainText('not AI');
+  });
+  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(6);
+  expect(await page.evaluate(() => document.querySelector('main').hasAttribute('inert'))).toBe(true);
+  await expectNoSideScroll(page);
+  await expectAccessible(page, { include: '#chat' });
+  e.check();
+});
+
+test('a too-good claim: Wilson range, then the calculator gets the numbers', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await chip(page, 'too good').click();
+  await chip(page, '67%').click();
+  await chip(page, '20 trades').click();
+  await chip(page, 'Wins 2×').click();
+  await chip(page, 'Only payouts').click();
+  await expect(page.locator('#cx-log')).toContainText('could really be anywhere from 45% to');
+  await expect(page.locator('#cx-log figure')).toHaveCount(1);
+  await chip(page, 'Simulate the claim').click();
+  await expect.poll(() => page.evaluate(() => JNChat.state())).toMatch(/bar|side/);
+  const st = await page.evaluate(() => __sfx.PLAY.state());
+  expect([st.wr, st.rr, st.n]).toEqual([67, 2, 20]);
+  expect(await page.evaluate(() => __sfx.PLAY.ot().on)).toBe(true);   // someone else's strategy checks are on
+  await expect(page.locator('#play')).toBeVisible();
+  e.check();
+});
+
+test('a blown account in Thai: risk per trade from lot, stop and balance', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page, 'th');
+  await say(page, 'พอร์ตแตก ทำไม');
+  await say(page, '1000');
+  await chip(page, 'XAUUSD').click();
+  await chip(page, '0.5').click();
+  await chip(page, '$5').click();
+  await chip(page, 'ไม่ เทรดทีละไม้').click();
+  await expect(page.locator('#cx-log')).toContainText('25% ของพอร์ตต่อไม้');
+  await chip(page, 'ลองความเสี่ยงนี้ในเครื่องคำนวณ').click();
+  await expect.poll(() => page.evaluate(() => __sfx.PLAY.state().risk)).toBe(25);
+  e.check();
+});
+
+test('typed questions: topics, numbers in one message, trade calls refused, honest fallback', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await say(page, 'what is r:r');
+  await expect(lastBot(page)).toContainText('Break-even win rate');
+  await say(page, 'should I buy gold now?');
+  await expect(lastBot(page)).toContainText("I don't call trades");
+  await say(page, 'someone has 80% win rate over 15 trades, legit?');
+  await expect(lastBot(page)).toContainText('wins next to their losses');   // win rate and trades were read from the message
+  await say(page, 'ทองจะขึ้นไหม');                                         // a trade call inside a check is still refused (Thai, read in any language)
+  await expect(lastBot(page)).toContainText("I don't call trades");
+  await say(page, 'qwzx plorp');
+  await expect(page.locator('#cx-log')).toContainText("didn't catch that");
+  await say(page, 'zzzz vvvv');
+  await expect(page.locator('#cx-ch')).toContainText('Send this question to the maker');
+  e.check();
+});
+
+test('Open app leads to the original start-up questions; the next visit opens the app', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await page.click('#cx-app');
+  await expect(page.locator('#gate')).toBeVisible();
+  expect(await page.evaluate(() => JNChat.state())).toBe('off');
+  await page.reload();
+  await expect(page.locator('#gate')).toBeVisible();
+  expect(await page.evaluate(() => !window.JNChat || JNChat.state() === 'off')).toBe(true);
+  e.check();
+});
+
+test('after a hand-off the next visit lands on the calculator with the chat folded', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await chip(page, 'calculator').click();
+  await expect.poll(() => page.evaluate(() => JNChat.state())).toMatch(/bar|side/);
+  await page.reload();
+  await page.waitForFunction(() => window.JNChat);
+  expect(await page.evaluate(() => JNChat.state())).toBe('bar');
+  await expect(page.locator('#gate')).toBeHidden();
+  await page.click('#cx-bar');
+  await expect.poll(() => page.evaluate(() => JNChat.state())).toMatch(/full|side/);
+  await expectNoSideScroll(page);
+  e.check();
+});
+
+test('returning visitors who finished the start-up can open the chat from the footer', async ({ page }) => {
+  const e = watchErrors(page);
+  await page.addInitScript(() => { try { localStorage.setItem('jn_gate', JSON.stringify({ has: 'yes', own: 'yes', bt: 'yes', ft: 'yes' })); localStorage.setItem('jn_tour', '1'); localStorage.setItem('jn_anim', '0'); } catch (x) {} });
+  await page.goto('/#l=en');
+  await expect(page.locator('#gate')).toBeHidden();
+  await page.locator('#chat-open').evaluate(b => b.click());
+  await page.waitForFunction(() => window.JNChat && /full|side/.test(JNChat.state()));
+  await expect(page.locator('#cx-log')).toContainText('not AI');
+  await page.keyboard.press('Escape');
+  await expect.poll(() => page.evaluate(() => JNChat.state())).toBe('bar');
+  e.check();
+});
