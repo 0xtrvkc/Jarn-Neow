@@ -135,7 +135,30 @@ const T={en:{
   st_nice:'Kind of you. The best thanks: size small and stay in the game.',
   st_rude:'Fair, I\'m a script with a short list. Tell the maker what you needed and I\'ll learn it.',
   st_joke:'The only joke I know: a trader with no stop loss. That\'s it, that\'s the joke. I\'m better at risk than comedy.',
-  st_back:'Back to the check:',st_how_f:'Doing well, thanks.',st_what:'What can I check for you?',
+  st_back:'Back to the check:',
+  sf_c1:'I\'m really sorry you\'re going through this. Losing money like this can feel crushing, and it makes sense that it hurts. I\'m a script, not a person, so I can\'t support you the way someone can, but you don\'t have to face this alone.',
+  sf_c2:'Are you safe right now?',
+  sf_c3:'If you might act on these thoughts now, call 1669 (emergency medical) or 191 (police), or go to the nearest hospital.',
+  sf_c4:'To talk to someone now, call the mental health hotline 1323. It\'s free and open 24 hours. Samaritans of Thailand: 02-113-6789 (Thai or English; check their hours).',
+  sf_c5:'Money problems can be worked on, and there are people who help with debt too. Your life matters more than any trade.',
+  sf_not:'Please call 1669 now, or go to the nearest hospital. If someone you trust is nearby, go to them or call them now. 1323 is open 24 hours if you need to talk.',
+  sf_ok:'I\'m glad. 1323 is there any time, even just to talk. When you\'re ready, we can look at the money side calmly, or you can take a break today.',
+  sf_t2:'That sounds really heavy. Losses like this hit hard, and a lot of traders feel this way. Can I ask you straight: are you having thoughts of ending your life? If you are, please talk to someone now: 1323, free and open 24 hours.',
+  sf_fine:'Okay. Thanks for telling me. If it ever gets darker, 1323 is there 24 hours. Want to look at what happened, or take a break first?',
+  sf_light:'Rough one. If you ever mean that for real, the mental health hotline 1323 is free and open 24 hours. Want to look at what happened to the account?',
+  sf_harm:'I can\'t help with that. If someone is in danger, call 191 now. If anger about a loss is taking over, step away from the screen for today.',
+  sf_help:'I\'m here. If anyone is in danger right now, call 1669. Otherwise tell me what happened, or pick one:',
+  sf_safe:'I\'m safe right now',sf_notc:'I\'m not safe',sf_again:'Show the numbers again',sf_yes:'Yes, I\'m having those thoughts',sf_no:'No, I\'m OK',
+  nav_back:'Back one question.',nav_first:'This is the first question.',nav_restart:'Starting this check again.',nav_cancel:'Stopped that check.',
+  nav_fresh:'Sure. Pick where to start, or tap the ↻ button at the top to clear the whole chat.',
+  idk_need:'A rough guess is fine here, like {ex}.',fix_ok:'Changed {f} to {v}.',f_bal:'the account balance',f_risk:'the risk per trade',f_stop:'the stop loss',f_wr:'the win rate',f_n:'the number of trades',f_rr:'the R:R',f_lot:'the lot size',f_acct:'the challenge account',f_sym:'the market',f_x:'the last answer',
+  lost:'Lost? No problem. Here\'s what I can do:',
+  link:'I can\'t open links: everything here stays in your browser. If it\'s a track record, tell me its win rate and number of trades, like "70% over 50 trades", and I\'ll check it.',
+  gib:'That looks like a keyboard slip. Tap one of these, or try again in a few words.',
+  long:'Thanks for telling me all that. I\'m a script, so I pick up keywords, not whole stories. Which of these is closest?',
+  e_sad:'Rough day? If it\'s a loss, I can help find out what happened, no judging.',
+  num_q:'Is {n} your account balance? Pick what to do with it:',
+  thb:'I count in US dollars: {b} baht is about {u} (at roughly 33 baht to the dollar).',st_how_f:'Doing well, thanks.',st_what:'What can I check for you?',
   thanks:'Any time. Survive first, profit later.',
   greet:'Hey! What brings you here?',
   lang_done:'Switched to English.',
@@ -234,7 +257,30 @@ const T={en:{
   st_nice:'ขอบใจ ขอบคุณข้าที่ดีที่สุดคือออกไม้เล็กๆ แล้วอยู่รอดในตลาด',
   st_rude:'ก็จริง ข้าเป็นสคริปต์ รู้แค่ไม่กี่เรื่อง บอกคนทำได้ว่าอยากให้ตอบเรื่องไหน ข้าจะได้เรียนรู้',
   st_joke:'มุกเดียวที่ข้ามี: เทรดเดอร์ที่ไม่ตั้ง stop loss จบแล้ว นั่นแหละมุก ข้าเก่งเรื่องความเสี่ยงมากกว่าเรื่องตลก',
-  st_back:'กลับมาที่คำถาม:',st_how_f:'สบายดี ขอบใจ',st_what:'มีอะไรให้ข้าช่วยเช็กไหม',
+  st_back:'กลับมาที่คำถาม:',
+  sf_c1:'เสียใจจริงๆ ที่ต้องเจอเรื่องหนักแบบนี้ การเสียเงินแบบนี้เจ็บปวดมาก รู้สึกแบบนี้เป็นเรื่องเข้าใจได้ ที่นี่เป็นแค่สคริปต์ ไม่ใช่คน เลยช่วยได้ไม่เท่าคนจริงๆ แต่ไม่ต้องผ่านเรื่องนี้คนเดียวนะ',
+  sf_c2:'ตอนนี้ปลอดภัยอยู่ไหม',
+  sf_c3:'ถ้ารู้สึกว่าอาจทำร้ายตัวเองตอนนี้ โทร 1669 (การแพทย์ฉุกเฉิน) หรือ 191 (ตำรวจ) หรือไปโรงพยาบาลที่ใกล้ที่สุด',
+  sf_c4:'อยากคุยกับใครสักคนตอนนี้ โทรสายด่วนสุขภาพจิต 1323 ฟรี 24 ชั่วโมง หรือสมาคมสะมาริตันส์แห่งประเทศไทย 02-113-6789 (ไทยหรืออังกฤษ เช็กเวลาทำการก่อน)',
+  sf_c5:'ปัญหาเงินยังมีทางแก้ และมีหน่วยงานช่วยเรื่องหนี้ ชีวิตสำคัญกว่าเทรดไหนๆ',
+  sf_not:'โทร 1669 ตอนนี้เลย หรือไปโรงพยาบาลที่ใกล้ที่สุด ถ้ามีคนที่ไว้ใจอยู่ใกล้ๆ ไปหาหรือโทรหาเขาตอนนี้ ถ้าอยากคุย โทร 1323 ได้ตลอด 24 ชั่วโมง',
+  sf_ok:'ดีแล้ว โทร 1323 ได้ทุกเมื่อ แม้แค่อยากมีคนคุยด้วย พร้อมเมื่อไหร่ค่อยมาดูเรื่องเงินกันใจเย็นๆ หรือวันนี้พักก่อนก็ได้',
+  sf_t2:'ฟังดูหนักมากเลย ขาดทุนแบบนี้หลายคนก็รู้สึกแบบเดียวกัน ขอถามตรงๆ นะ ตอนนี้มีความคิดอยากจบชีวิตหรือทำร้ายตัวเองไหม ถ้ามี โทร 1323 ได้ฟรี 24 ชั่วโมง',
+  sf_fine:'โอเค ขอบใจที่บอก ถ้าเมื่อไหร่รู้สึกแย่ลง โทร 1323 ได้ตลอด 24 ชั่วโมง อยากมาดูกันไหมว่าเกิดอะไรขึ้น หรือพักก่อน',
+  sf_light:'หนักเลย ถ้ารู้สึกแบบนั้นจริงๆ โทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง อยากมาดูกันไหมว่าพอร์ตเกิดอะไรขึ้น',
+  sf_harm:'เรื่องนี้ช่วยไม่ได้ ถ้ามีใครตกอยู่ในอันตราย โทร 191 ตอนนี้ ถ้าโกรธจากการขาดทุนจนคุมไม่อยู่ วันนี้ถอยออกจากจอก่อน',
+  sf_help:'อยู่ตรงนี้ ถ้ามีใครตกอยู่ในอันตรายตอนนี้ โทร 1669 ไม่อย่างนั้นเล่ามาได้ว่าเกิดอะไรขึ้น หรือเลือกหัวข้อ:',
+  sf_safe:'ตอนนี้ปลอดภัย',sf_notc:'ตอนนี้ไม่ปลอดภัย',sf_again:'ดูเบอร์อีกครั้ง',sf_yes:'มี กำลังคิดแบบนั้น',sf_no:'ไม่มี ไม่เป็นไร',
+  nav_back:'ย้อนกลับไปหนึ่งข้อ',nav_first:'นี่คือข้อแรกแล้ว',nav_restart:'เริ่มเช็กนี้ใหม่',nav_cancel:'หยุดเช็กนี้แล้ว',
+  nav_fresh:'ได้เลย เลือกว่าจะเริ่มตรงไหน หรือแตะปุ่ม ↻ ด้านบนเพื่อล้างแชตทั้งหมด',
+  idk_need:'กะคร่าวๆ ก็ได้ เช่น {ex}',fix_ok:'แก้{f}เป็น {v} แล้ว',f_bal:'ทุน',f_risk:'ความเสี่ยงต่อไม้',f_stop:'SL',f_wr:'วินเรท',f_n:'จำนวนไม้',f_rr:'R:R',f_lot:'ขนาดล็อต',f_acct:'บัญชีชาเลนจ์',f_sym:'ตัวที่เทรด',f_x:'คำตอบล่าสุด',
+  lost:'งงใช่ไหม ไม่เป็นไร ข้าช่วยเรื่องพวกนี้ได้:',
+  link:'ข้าเปิดลิงก์ไม่ได้ ทุกอย่างอยู่ในเบราว์เซอร์ของเจ้า ถ้าเป็นผลงานเทรด บอกวินเรทกับจำนวนไม้มา เช่น "70% จาก 50 ไม้" แล้วข้าจะเช็กให้',
+  gib:'ดูเหมือนพิมพ์พลาด แตะหัวข้อด้านล่าง หรือพิมพ์ใหม่สั้นๆ ก็ได้',
+  long:'ขอบใจที่เล่ามา ข้าเป็นสคริปต์ จับได้แค่คำสำคัญ ไม่ใช่ทั้งเรื่อง อันไหนใกล้ที่สุด',
+  e_sad:'วันนี้หนักเหรอ ถ้าเป็นเรื่องขาดทุน ข้าช่วยหาสาเหตุได้ ไม่ตัดสินกัน',
+  num_q:'ทุน {n} ใช่ไหม เลือกว่าจะเช็กอะไร:',
+  thb:'ข้าคิดเป็นดอลลาร์: {b} บาท ประมาณ {u} (คิดคร่าวๆ 33 บาทต่อดอลลาร์)',st_how_f:'สบายดี ขอบใจ',st_what:'มีอะไรให้ข้าช่วยเช็กไหม',
   thanks:'ยินดีเสมอ รอดก่อน รวยทีหลัง',
   greet:'ว่าไง มีเรื่องอะไรให้ช่วย',
   lang_done:'เปลี่ยนเป็นภาษาไทยแล้ว',
@@ -270,7 +316,7 @@ const CARDS=[
   en:'Risk of ruin is the chance that a run of losses takes the account below the point you can recover from. It depends on risk per trade far more than on win rate. The calculator simulates 10,000 futures to estimate it.',
   th:'Risk of ruin คือโอกาสที่การแพ้ติดกันพาพอร์ตลงไปต่ำกว่าจุดที่กู้คืนได้ ขึ้นกับความเสี่ยงต่อไม้มากกว่าวินเรทเยอะ เครื่องคำนวณจำลองอนาคต 10,000 แบบเพื่อประมาณค่านี้',
   c:['a:calc','f:blow']},
- {id:'mart',k:['martingale','grid','average down','averaging down','double down','มาติงเกล','มาร์ติงเกล','กริด','ถัวขาดทุน','ถัวเฉลี่ย','แก้ไม้','เบิ้ลล็อต','เบิ้ลไม้'],w:['ถัว','double','เบิ้ล'],
+ {id:'mart',k:['ถัว','ถัวไม้','ถัวดีไหม','average down','martingale','grid','average down','averaging down','double down','มาติงเกล','มาร์ติงเกล','กริด','ถัวขาดทุน','ถัวเฉลี่ย','แก้ไม้','เบิ้ลล็อต','เบิ้ลไม้'],w:['ถัว','double','เบิ้ล'],
   en:'Adding to losers or doubling the lot wins often and loses rarely, but the rare loss is the whole account. A 90%+ win rate with smooth equity is the classic sign. Expert mode can stress-test a grid with your settings.',
   th:'เปิดเพิ่มตอนแพ้หรือเบิ้ลล็อต ชนะบ่อย แพ้นานๆ ที แต่แพ้ทีเดียวคือทั้งพอร์ต วินเรท 90% ขึ้นไปกับกราฟพอร์ตเรียบๆ คืออาการคลาสสิก โหมดโปรทดสอบ Grid ด้วยค่าของเจ้าได้',
   c:['a:x_grid','f:blow']},
@@ -282,11 +328,11 @@ const CARDS=[
   en:'Without a stop, the risk on every trade is the whole account. It feels safe because most trades come back. The one that doesn\'t decides everything.',
   th:'ไม่ตั้ง SL ความเสี่ยงทุกไม้คือทั้งพอร์ต รู้สึกปลอดภัยเพราะส่วนใหญ่ราคากลับมา แต่ไม้เดียวที่ไม่กลับมาคือตัวตัดสินทุกอย่าง',
   c:['a:x_nostop','f:blow']},
- {id:'lev',k:['leverage','เลเวอเรจ','เลเวอร์เรจ','เลฟเวอเรจ','1:500','1:1000','1:2000'],w:['margin','มาร์จิ้น'],
+ {id:'lev',k:['what is margin','free margin','margin level','มาร์จิ้นคืออะไร','leverage','เลเวอเรจ','เลเวอร์เรจ','เลฟเวอเรจ','1:500','1:1000','1:2000'],w:['margin','มาร์จิ้น'],
   en:'Leverage doesn\'t set your risk. Lot size and stop distance do. High leverage only lets you open a bigger lot than your account should carry.',
   th:'Leverage ไม่ได้กำหนดความเสี่ยง ขนาดล็อตกับระยะ SL ต่างหากที่กำหนด Leverage สูงแค่ทำให้เปิดล็อตใหญ่เกินกว่าที่พอร์ตควรแบกได้',
   c:['f:size','card:pip']},
- {id:'pip',k:['pip value','per pip','ค่าต่อจุด','จุดละ','pip ละ','pipละ'],w:['pip','pips','จุด'],
+ {id:'pip',k:['what is a pip','what is pip','pip','พิพ','ปิ๊ป','pip value','per pip','ค่าต่อจุด','จุดละ','pip ละ','pipละ'],w:['pip','pips','จุด'],
   en:'Roughly: 1.00 lot of EURUSD moves $10 per pip, 0.01 lot moves $0.10. On gold (XAUUSD), 1.00 lot moves $100 for every $1 the price moves.',
   th:'โดยประมาณ 1.00 ล็อตของ EURUSD ขยับจุดละ $10 ส่วน 0.01 ล็อตขยับจุดละ $0.10 ทอง (XAUUSD) 1.00 ล็อตขยับ $100 ทุกๆ $1 ที่ราคาเปลี่ยน',
   c:['f:size']},
@@ -298,7 +344,7 @@ const CARDS=[
   en:'A screenshot shows one moment, picked by the person selling. Real proof is a full live track record: every trade, the drawdowns, over months. Ask for the failures, not the wins.',
   th:'ภาพแคปคือแค่ช่วงเวลาเดียวที่คนขายเลือกมาโชว์ หลักฐานจริงคือประวัติเทรดแบบสดครบทุกไม้ รวม drawdown ต่อเนื่องหลายเดือน ขอดูไม้ที่แพ้ ไม่ใช่ไม้ที่ชนะ',
   c:['f:claim','card:scam']},
- {id:'fast',k:['10% a day','10% per day','10% daily','วันละ 10%','วันละ10%','x2','double my account','รวยเร็ว','ทบต้น','compound'],w:['per day','วันละ','ต่อวัน'],
+ {id:'fast',k:['money fast','make money fast','get rich','rich quick','quick money','easy money','หาเงินเร็ว','รวยไว','รวยทางลัด','10% a day','10% per day','10% daily','วันละ 10%','วันละ10%','x2','double my account','รวยเร็ว','ทบต้น','compound'],w:['per day','วันละ','ต่อวัน'],
   en:'10% a day would turn $100 into over $500,000 in 90 trading days. Nobody does that for long; the promise itself is the warning. Real funds are happy with 10–20% a year.',
   th:'วันละ 10% จะเปลี่ยน $100 เป็นกว่า $500,000 ใน 90 วันทำการ ไม่มีใครทำได้นาน คำสัญญาแบบนี้คือสัญญาณเตือนเอง กองทุนจริงพอใจกับ 10–20% ต่อปี',
   c:['card:scam','f:claim']},
@@ -334,6 +380,42 @@ const CARDS=[
   en:'Guaranteed returns, "we trade for you" and monthly payouts are the classic investment-scam shape. In Thailand, check any firm in the SEC Check First app or call the SEC on 1207 before you transfer anything.',
   th:'ผลตอบแทนการันตี "เทรดแทนให้" และปันผลรายเดือน คือรูปแบบคลาสสิกของการหลอกลงทุน ก่อนโอนเงิน เช็กบริษัทในแอป SEC Check First หรือโทรหา ก.ล.ต. ที่ 1207 ก่อนเสมอ',
   c:['card:sigs','card:fast']},
+ {id:'debt',tel:1,k:['borrowed','borrow money','borrowed money','loan','loans','loan shark','credit card','in debt','debt','debts','debt collector','กู้','กู้เงิน','กู้มาเทรด','หนี้','หนี้บัตร','เงินกู้','กู้นอกระบบ','หมวกกันน็อก','ทวงหนี้','รูดบัตร','บัตรเครดิต'],w:['owe','ยืม'],
+  en:'Trading with borrowed money turns a normal losing streak into debt that stays after the account is gone. Don\'t borrow to win it back.\nFor credit-card, cash-card or personal-loan debt in Thailand, the Debt Clinic by SAM (คลินิกแก้หนี้) helps restructure it: call 1443. Threats from a lender or debt collector are a police matter: call 191.\nIf it feels like too much, the mental health hotline 1323 is free and open 24 hours.',
+  th:'เทรดด้วยเงินกู้ ทำให้การแพ้ติดกันธรรมดากลายเป็นหนี้ที่ยังอยู่แม้พอร์ตหมดแล้ว อย่ากู้มาเอาคืน\nหนี้บัตรเครดิต บัตรกดเงินสด สินเชื่อส่วนบุคคล ปรึกษาคลินิกแก้หนี้ by SAM โทร 1443 ถ้าโดนเจ้าหนี้หรือคนทวงหนี้ข่มขู่ เป็นเรื่องของตำรวจ โทร 191\nถ้ารู้สึกหนักเกินไป โทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง',
+  c:['card:pause','card:gamble']},
+ {id:'gamble',tel:1,k:['gambling','gamble','casino','addicted','addiction','addicted to trading','cant stop trading','cant stop','is forex gambling','การพนัน','พนัน','ติดเทรด','เลิกเทรดไม่ได้','หยุดเทรดไม่ได้','ติดพนัน','บ่อน'],w:['hooked','ติด'],
+  en:'Trading with no edge, or with a size that\'s too big, works like gambling: luck decides each trade, and the costs win over time.\nWarning signs: raising size to win losses back, hiding trades from family, borrowing to trade, not being able to stop. If two of these fit, talk to someone: the mental health hotline 1323 is free, open 24 hours, and also helps with gambling problems.',
+  th:'เทรดแบบไม่มี edge หรือออกไม้ใหญ่เกินไป ก็ไม่ต่างจากการพนัน ดวงตัดสินแต่ละไม้ และต้นทุนกินเงินไปเรื่อยๆ\nสัญญาณอันตราย: เพิ่มล็อตเพื่อเอาคืน ปิดบังครอบครัว กู้เงินมาเทรด หยุดเทรดไม่ได้ ถ้าตรงสองข้อขึ้นไป ลองคุยกับคนที่ช่วยได้ สายด่วนสุขภาพจิต 1323 ฟรี 24 ชั่วโมง รับปรึกษาเรื่องติดพนันด้วย',
+  c:['card:edge','card:pause','card:debt']},
+ {id:'scammed',tel:1,k:['scammed','got scammed','been scammed','cant withdraw','cannot withdraw','withdrawal blocked','withdrawal rejected','fee to withdraw','tax to withdraw','fraud','โดนโกง','โดนหลอก','ถอนเงินไม่ได้','ถอนไม่ได้','ค่าภาษีก่อนถอน','ค่าธรรมเนียมก่อนถอน','แก๊งคอลเซ็นเตอร์','ถูกโกง','ถูกหลอก'],w:['withdraw','ถอน','โกง'],
+  en:'If money is stuck, do this now:\n1) Stop sending money, including any "fee" or "tax" to unlock a withdrawal. 2) Call 1441 (the anti-online-scam centre): they can freeze the receiving account, and speed matters. 3) Keep everything: chats, transfer slips, links.\n4) File a report at thaipoliceonline.go.th. 5) For investment scams, also report to the SEC on 1207.\nAnyone who offers to get your money back for an upfront fee is almost always a second scam. Police and 1441 don\'t charge.',
+  th:'ถ้าเงินติดอยู่ ทำแบบนี้ตอนนี้:\n1) หยุดโอนเงินเพิ่ม รวมถึง "ค่าธรรมเนียม" หรือ "ภาษี" เพื่อปลดล็อกการถอน 2) โทร 1441 (ศูนย์ต่อต้านการฉ้อโกงออนไลน์) เพื่อขออายัดบัญชีปลายทาง ยิ่งเร็วยิ่งดี 3) เก็บหลักฐานทั้งหมด แชต สลิป ลิงก์\n4) แจ้งความออนไลน์ที่ thaipoliceonline.go.th 5) ถ้าเป็นการหลอกลงทุน แจ้ง ก.ล.ต. ที่ 1207 ด้วย\nใครเสนอว่าจะช่วยเอาเงินคืนโดยเก็บเงินก่อน เกือบทุกครั้งคือมิจฉาชีพรอบสอง ตำรวจและ 1441 ไม่เก็บเงิน',
+  c:['card:scam','menu']},
+ {id:'broker',k:['best broker','which broker','good broker','recommend a broker','broker recommendation','xm','exness','ic markets','icmarkets','pepperstone','fbs','hfm','octafx','fxtm','โบรก','โบรกไหนดี','โบรกเกอร์','โบรคเกอร์'],w:['broker','brokers'],
+  en:'I don\'t recommend brokers. What to check yourself: who regulates it, and whether you can find the licence on that regulator\'s own website; how withdrawals have gone for real users; and the full cost per trade (spread plus commission).\nThe Bank of Thailand warns that forex platforms offered to people in Thailand aren\'t licensed there, so Thai law gives you little protection if something goes wrong.',
+  th:'ข้าไม่แนะนำโบรก สิ่งที่ต้องเช็กเอง: ใครกำกับดูแล และหาใบอนุญาตเจอบนเว็บของหน่วยงานนั้นเองไหม คนจริงถอนเงินได้ราบรื่นไหม และต้นทุนต่อไม้ทั้งหมด (สเปรดบวกค่าคอม)\nธนาคารแห่งประเทศไทยเตือนว่าแพลตฟอร์มเทรด forex ที่เปิดให้คนในไทยไม่ได้รับอนุญาตในไทย ถ้ามีปัญหา กฎหมายไทยแทบคุ้มครองไม่ได้',
+  c:['card:scam','card:cost']},
+ {id:'learn',k:['teach me','teach me trading','how to trade','learn to trade','learn trading','learn forex','where do i start','beginner','สอนเทรด','สอนหน่อย','เริ่มเทรดยังไง','มือใหม่','เทรดยังไง','อยากเรียนเทรด','เรียนเทรด'],w:['learn','เรียน','สอน'],
+  en:'I don\'t teach entries or strategies, and nobody can teach a sure one. I teach the part that decides whether you survive: size, stop, and whether results are real. Start with the lot-size check; it\'s the one most people get wrong. The app also has short lessons.',
+  th:'ข้าไม่สอนจุดเข้าหรือกลยุทธ์ และไม่มีใครสอนแบบชัวร์ได้ ข้าสอนส่วนที่ตัดสินว่าเจ้าจะรอดไหม คือขนาดไม้ SL และผลงานจริงหรือเปล่า เริ่มจากเช็กขนาดล็อต เพราะเป็นเรื่องที่คนพลาดมากที่สุด ในแอปมีบทเรียนสั้นๆ ด้วย',
+  c:['f:size','card:wr','a:app']},
+ {id:'minor',k:['high school','im under 18','under 18','underage','my parents account','my moms account','my dads account','parents dont know','ม.ต้น','ม.ปลาย','มัธยม','ยังเรียนอยู่','นักเรียน','บัญชีแม่','บัญชีพ่อ','บัญชีพ่อแม่','พ่อแม่ไม่รู้'],w:[],
+  en:'Thanks for saying. Trading accounts are for adults (20 in Thailand, 18 with most brokers), and using a parent\'s account without asking can get you both in trouble. Learning how risk works now is a smart head start, and you can do all of it here with practice numbers. Talk it through with a parent before any real money.',
+  th:'ขอบใจที่บอก บัญชีเทรดเป็นของผู้ใหญ่ (ในไทยคือ 20 ปี โบรกส่วนใหญ่ 18 ปี) และการใช้บัญชีพ่อแม่โดยไม่ขอ อาจเดือดร้อนทั้งคู่ แต่การเรียนเรื่องความเสี่ยงตั้งแต่ตอนนี้คือการออกตัวที่ฉลาด ฝึกที่นี่ด้วยตัวเลขสมมติได้หมด ก่อนใช้เงินจริง คุยกับพ่อแม่ก่อนนะ',
+  c:['card:wr','card:streak','f:size']},
+ {id:'human',k:['human','real person','talk to someone','talk to a person','talk to a human','speak to a human','live agent','agent','customer service','admin','แอดมิน','ขอคุยกับคน','คนจริง','เจ้าหน้าที่','คุยกับคน','ติดต่อคน'],w:[],
+  en:'There\'s no person in this chat, only me, a script. The maker reads every message sent from the feedback form, so if I can\'t answer, send it there.',
+  th:'ในแชตนี้ไม่มีคน มีแค่ข้าที่เป็นสคริปต์ คนทำอ่านทุกข้อความที่ส่งจากฟอร์มติชม ถ้าข้าตอบไม่ได้ ส่งไปที่นั่นได้เลย',
+  c:['a:fb','menu']},
+ {id:'pause',k:['take a break','stop trading','quit trading','break from trading','พักเทรด','เลิกเทรด','หยุดเทรด','พักก่อน'],w:['break','พัก'],
+  en:'Taking a break is a strategy, not giving up. After a big loss or a losing streak, stop for a few days, close the app, and come back with a smaller size. Revenge trades are where accounts die. The market will still be there.',
+  th:'พักไม่ใช่ยอมแพ้ แต่เป็นกลยุทธ์ หลังเสียหนักหรือแพ้ติดกัน หยุดสักสองสามวัน ปิดแอป แล้วกลับมาด้วยไม้ที่เล็กลง ไม้เอาคืนคือที่ที่พอร์ตตาย ตลาดไม่หนีไปไหน',
+  c:['f:size','card:disc']},
+ {id:'stress',tel:1,k:['stressed','stress','anxious','anxiety','cant sleep','depressed','depression','lost my house','wife left','husband left','divorce','crying','เครียด','นอนไม่หลับ','ท้อ','กังวล','ซึมเศร้า','ร้องไห้','เมียทิ้ง','ผัวทิ้ง','บ้านหลุด','ทะเลาะกับที่บ้าน'],w:['sad','เศร้า','เหนื่อย'],
+  en:'Losing money is genuinely stressful. It shows up as bad sleep, a short temper and the urge to win it back fast, and that urge is the dangerous part. Step away from the charts for today.\nIf the stress stays, or your thoughts get dark, the mental health hotline 1323 is free, open 24 hours, and fine to call just to talk.',
+  th:'เสียเงินแล้วเครียดเป็นเรื่องปกติ มันออกมาเป็นนอนไม่หลับ หงุดหงิดง่าย และอยากเอาคืนเร็วๆ ซึ่งตรงนั้นแหละที่อันตราย วันนี้ถอยออกจากกราฟก่อน\nถ้ายังเครียดอยู่หรือคิดไปในทางมืด โทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง แค่อยากคุยก็โทรได้',
+  c:['card:pause','f:blow']},
  {id:'disc',k:['discipline','psychology','emotion','revenge trade','fomo','วินัย','อารมณ์','เอาคืน','จิตวิทยา','ใจร้อน'],w:['mindset','ใจ'],
   en:'Discipline means following a plan. It can\'t make an oversized trade safe. Fix the size first, then discipline has something to protect.',
   th:'วินัยคือการทำตามแผน แต่ทำให้ไม้ที่ใหญ่เกินไปปลอดภัยไม่ได้ แก้ขนาดไม้ก่อน แล้ววินัยถึงจะมีอะไรให้ปกป้อง',
@@ -355,7 +437,7 @@ const CARDS=[
 /* actions and flows the text can trigger directly */
 const INTENTS=[
  {id:'f:claim',k:['too good','legit','real or fake','is it real','suspicious','fake','claims','claim','เชื่อได้ไหม','จริงไหม','จริงเหรอ','น่าสงสัย','เวอร์','ดูดีเกิน','อ้างว่า','โม้','ของจริงไหม'],w:['someone','guru','กูรู','เขา','percent']},
- {id:'f:blow',k:['blew','blown','blow up','blew up','liquidat','margin call','lost everything','wiped','stop out','stopped out','lost my account','พอร์ตแตก','ล้างพอร์ต','โดนล้าง','หมดพอร์ต','หมดตัว','สต็อปเอาท์','สตอปเอาท์','มาร์จิ้นคอล','ขาดทุนหมด','เงินหมด','เจ๊ง'],w:['lost','loss','why','ขาดทุน','ทำไม','แตก']},
+ {id:'f:blow',k:['killed me','got killed','rekt','wrecked','พอร์ตตาย','โดนลากไส้','บัญชีแตก','blew','blown','blow up','blew up','liquidat','margin call','lost everything','wiped','stop out','stopped out','lost my account','พอร์ตแตก','ล้างพอร์ต','โดนล้าง','หมดพอร์ต','หมดตัว','สต็อปเอาท์','สตอปเอาท์','มาร์จิ้นคอล','ขาดทุนหมด','เงินหมด','เจ๊ง'],w:['lost','loss','why','ขาดทุน','ทำไม','แตก']},
  {id:'f:size',k:['lot size','what lot','how many lots','position size','how big','ออกไม้เท่าไหร่','ขนาดล็อต','ขนาดไม้','กี่ล็อต','ล็อตเท่าไหร่','ลอตเท่าไหร่','ออกกี่ล็อต','ไม้ละกี่'],w:['lot','lots','ล็อต','ลอต','size']},
  {id:'f:prop',k:['prop firm','propfirm','prop challenge','challenge','ftmo','funded','pass the','พร็อพ','พร๊อพ','ชาเลนจ์','ชาเลน','ฟันด์','สอบผ่าน','prop'],w:['pass','ผ่าน','payout']},
  {id:'a:ready',k:['ready for real','real money','ready to trade','พร้อมเทรด','เงินจริง','เริ่มเทรด','พร้อมหรือยัง'],w:['ready','พร้อม']},
@@ -375,9 +457,35 @@ const ALL=INTENTS.concat(CARDS.map(c=>({id:'card:'+c.id,k:c.k,w:c.w})));
 const TH_DIG='๐๑๒๓๔๕๖๗๘๙';
 /* Thai Kedmanee keys -> the Latin key in the same place, for text typed with the wrong layout on ("หส" -> "sl") */
 const KED={'ๅ':'1','/':'2','-':'3','ภ':'4','ถ':'5','ุ':'6','ึ':'7','ค':'8','ต':'9','จ':'0','ข':'-','ช':'=','ๆ':'q','ไ':'w','ำ':'e','พ':'r','ะ':'t','ั':'y','ี':'u','ร':'i','น':'o','ย':'p','บ':'[','ล':']','ฟ':'a','ห':'s','ก':'d','ด':'f','เ':'g','้':'h','่':'j','า':'k','ส':'l','ว':';','ง':"'",'ผ':'z','ป':'x','แ':'c','อ':'v','ิ':'b','ื':'n','ท':'m','ม':',','ใ':'.','ฝ':'/'};
+/* Thai number words: "สองหมื่น" 20000, "1.5แสน" 150000, "หมื่นห้า" 15000, "ครึ่งล้าน" 500000, "ร้อยละ 2" 2%.
+   A word only counts as a number when it has a unit (สิบ to ล้าน) and stands as a number: "แสนดี" (so kind) and "พันธ์" stay words. */
+const TDW={'หนึ่ง':1,'เอ็ด':1,'สอง':2,'ยี่':2,'สาม':3,'สี่':4,'ห้า':5,'หก':6,'เจ็ด':7,'แปด':8,'เก้า':9},TUW={'สิบ':10,'ร้อย':100,'พัน':1e3,'หมื่น':1e4,'แสน':1e5,'ล้าน':1e6};
+const NUMTOK=/^(?:\d+(?:\.\d+)?|หนึ่ง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า(?!ม)|หก|เจ็ด|แปด|เก้า(?!อี้)|ครึ่ง|สิบ|ร้อย(?!ละ)|พัน(?![ธท])|หมื่น|แสน|ล้าน(?!นา))/;
+function thaiNums(s){
+  s=s.replace(/ร้อยละ\s*(\d+(?:\.\d+)?)/g,'$1%');
+  if(!/สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน/.test(s))return s;
+  let out='',i=0;
+  while(i<s.length){
+    const prev=s[i-1]||' ';
+    if(/[\d.]/.test(prev)&&/\d/.test(s[i])){out+=s[i++];continue;}
+    const run=[];let j=i;
+    while(j<s.length){let k=j;if(run.length===1&&/^\d/.test(run[0])){const sp=s.slice(j).match(/^\s+/);if(sp)k+=sp[0].length;}
+      const m=s.slice(k).match(NUMTOK);if(!m||(run.length&&/^\d/.test(m[0])))break;run.push(m[0]);j=k+m[0].length;}
+    const hasU=run.some(t=>TUW[t]);
+    if(hasU){const lead=run[0],lone=run.length===1||(!TDW[lead]&&lead!=='ครึ่ง'&&!/^\d/.test(lead)&&!run.slice(1).some(t=>TDW[t]||t==='ครึ่ง'));
+      const okEnd=j>=s.length||/^(?:[\s\d$%]|บาท|ดอล|เหรียญ|usd|ไม้|ล็อต|ลอต|จุด|ปี|ครั้ง|วัน|คน)/.test(s.slice(j)),okStart=/[\s\d]/.test(prev)||i===0||/(ทุน|มี|เงิน|พอร์ต|เสีย|หาย|ได้|ขาดทุน|กำไร|ประมาณ|เกือบ)$/.test(s.slice(0,i));
+      if(!lone||(okEnd&&okStart)){
+        let total=0,cur=null,last=0;
+        for(const t of run){if(/^\d/.test(t))cur=parseFloat(t);else if(TDW[t])cur=TDW[t];else if(t==='ครึ่ง'){if(last&&cur===null)total+=0.5*last;else cur=0.5;}
+          else{const u=TUW[t];if(u===1e6)total=(total+(cur===null?1:cur))*u;else total+=(cur===null?1:cur)*u;cur=null;last=u;}}
+        if(cur!==null)total+=last?cur*last/10:cur;
+        out+=' '+(+total.toFixed(4))+' ';i=j;continue;}}
+    out+=s[i++];}
+  return out;}
 function clean(s){
   s=String(s||'').normalize('NFC').toLowerCase();
   s=s.replace(/[๐-๙]/g,d=>String(TH_DIG.indexOf(d)));
+  s=thaiNums(s);
   s=s.replace(/(\d),(\d{3})\b/g,'$1$2');
   s=s.replace(/(\d+(?:\.\d+)?)\s*k\b/g,(m,a)=>String(parseFloat(a)*1000));
   s=s.replace(/([a-z])-([a-z])/g,'$1 $2');s=s.replace(/[“”"'`’]/g,'').replace(/[!?.,;]+(\s|$)/g,' ').replace(/\s+/g,' ').trim();
@@ -454,6 +562,8 @@ function ed(a,b,max){/* Damerau (optimal string alignment) distance, gives up pa
   return p1[lb];}
 const lev1=(a,b)=>ed(a,b,1)<=1;
 const allow=k=>k.length>=8?2:k.length>=4?1:0;
+/* real words that sit one letter from a keyword never count as its typo ("thinks" is not "thanks", "make" is not "fake") */
+const REAL=new Set(['thinks','think','make','makes','take','takes','wake','lake','bake','mate','late','rate','lots','site','sale','life','like','line','fine','mine']);
 const TH_SAME=[[/[่้๊๋์็ํ]/g,''],[/[ฎฏฑฒดตถทธจ]/g,'ด'],[/[ชซศษส]/g,'ส'],[/[ณน]/g,'น'],[/[ลฬร]/g,'ร'],[/[ขฃคฅฆ]/g,'ค'],[/[บปผพภ]/g,'บ'],[/[ฝฟ]/g,'ฟ'],[/[ญย]/g,'ย'],[/ฐ/g,'ด'],[/ๆ/g,''],[/ไหม|มั้?ย|ม้ะ|ป่?ะ|ป่าว|เปล่า/g,'ไม'],[/ไหร่|ไร/g,'ไร'],[/ใ/g,'ไ']];
 function skel(t){t=t.replace(/[^฀-๿a-z0-9]/g,'').replace(/(.)\1+/g,'$1');for(const [re,to] of TH_SAME)t=t.replace(re,to);return t;}
 const SKEL=new Map();const skelOf=k=>{let v=SKEL.get(k);if(v===undefined){v=skel(k);SKEL.set(k,v);}return v;};
@@ -464,7 +574,7 @@ function nearIn(hay,k,max){/* k appears in hay with at most max edits (for Thai,
   for(let i=0;i<=hay.length-L+max;i++)for(let d=-max;d<=max;d++){const n=L+d;if(n<1||i+n>hay.length)continue;if(ed(hay.substr(i,n),k,max)<=max)return true;}
   return false;}
 function wordNear(w,kw){/* one English word against one keyword word: exact, a typo off, or a stem ("liquidat") with a typo */
-  if(w===kw)return true;const m=allow(kw);if(!m)return false;
+  if(w===kw)return true;const m=allow(kw);if(!m||REAL.has(w))return false;if(kw.length<5&&w[0]!==kw[0])return false;
   if(ed(w,kw,m)<=m)return true;
   if(kw.length>=7&&w.length>kw.length)for(let n=kw.length-1;n<=kw.length+1;n++)if(ed(w.slice(0,n),kw,1)<=1)return true;
   return false;}
@@ -498,7 +608,7 @@ function extract(s){
   const WIN='(?:win\\s*rate|winrate|win|wins|วินเรท|วินเรต|ชนะ|อัตราชนะ)';
   if((m=s.match(new RegExp(WIN+'[^\\d%]{0,12}(\\d{1,3}(?:\\.\\d+)?)\\s*%?')))||(m=s.match(new RegExp('(\\d{1,3}(?:\\.\\d+)?)\\s*%\\s*'+WIN))))o.wr=+m[1];
   if((m=s.match(/(\d{1,5})\s*(?:trades?|orders?|deals?|ไม้|ออเดอร์|เทรด)/)))o.n=+m[1];
-  if((m=s.match(/(?:balance|account|capital|ทุน|พอร์ต|บัญชี|เงิน)\D{0,6}\$?\s*(\d+(?:\.\d+)?)/))||(m=s.match(/\$\s*(\d+(?:\.\d+)?)(?!\s*(?:stop|sl))/))||(m=s.match(/(\d+(?:\.\d+)?)\s*(?:usd|dollars?|bucks|ดอลล?่?า?ร์?|เหรียญ)/)))o.bal=+m[1];
+  if((m=s.match(/(?:balance|account|capital|(?<!ขาด)ทุน|พอร์ต|บัญชี|เงิน)\D{0,6}\$?\s*(\d+(?:\.\d+)?)/))||(m=s.match(/(?:^|\s)(?:i have|i got|ive got|have|got|มี)\s*\$?\s*(\d+(?:\.\d+)?)(?!\s*(?:%|trades?|lots?|pips?|years?|yrs?|ไม้|ล็อต|ลอต|จุด|ปี|ครั้ง|วัน|days?))/))||(m=s.match(/\$\s*(\d+(?:\.\d+)?)(?!\s*(?:stop|sl))/))||(m=s.match(/(\d+(?:\.\d+)?)\s*(?:usd|dollars?|bucks|ดอลล?่?า?ร์?|เหรียญ)/)))o.bal=+m[1];
   if((m=s.match(/(\d*\.?\d+)\s*(?:lots?|ล็อต|ลอต|ล๊อต)/))||(m=s.match(/(?:lot|ล็อต|ลอต)\s*(\d*\.?\d+)/)))o.lot=+m[1];
   if((m=s.match(/(?:sl|stop loss|stop|สต็อป|สตอป|ตัดขาดทุน)\D{0,8}(\d+(?:\.\d+)?)/))||(m=s.match(/(\d+(?:\.\d+)?)\s*(?:pips?|จุด)/)))o.stop=+m[1];
   if(/(?:no|without|ไม่(?:ได้)?(?:ตั้ง|ใส่|มี))\s*(?:sl|stop|สต็อป|สตอป)/.test(s))o.stop=0;
@@ -564,7 +674,7 @@ html[data-mode=desk] .cx-panel{background-image:none}
 .cx-sc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.8rem var(--gut) .4rem;scroll-padding-bottom:1rem}
 .cx-m{width:fit-content;max-width:min(86%,560px);padding:.65rem .9rem;margin:.4rem 0;border-radius:18px;border:var(--bw) solid var(--line);line-height:1.5;overflow-wrap:break-word}
 .cx-m:lang(th){line-height:1.7}
-.cx-m p{margin:0}.cx-m p+p,.cx-m p+figure{margin-top:.45rem}
+.cx-m a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}.cx-m p{margin:0}.cx-m p+p,.cx-m p+figure{margin-top:.45rem}
 .cx-bot{background:var(--card);color:var(--ink);border-bottom-left-radius:6px}
 .cx-me{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px}
 html[data-mode=desk] .cx-m{border-radius:4px}
@@ -618,7 +728,7 @@ const KEY='jn_chat';
 let S={st:'off',flow:null,step:0,sl:{},chips:[],miss:0,snap:null,seen:0};
 let LOG=[];
 try{const d=JSON.parse(store.get(KEY)||'null');if(d&&d.v===1){LOG=Array.isArray(d.log)?d.log.slice(-60):[];if(d.s)S=Object.assign(S,d.s);S.chips=(S.chips||[]).filter(c=>c&&c.v!=='undo');}}catch(e){}
-const save=()=>{try{store.set(KEY,JSON.stringify({v:1,log:LOG.slice(-60),s:{flow:S.flow,step:S.step,sl:S.sl,chips:S.chips,miss:S.miss,snap:S.snap,seen:Date.now()}}));}catch(e){}};
+const save=()=>{try{store.set(KEY,JSON.stringify({v:1,log:LOG.slice(-60),s:{flow:S.flow,step:S.step,sl:S.sl,ord:S.ord,last:S.last,t2:S.t2,chips:S.chips,miss:S.miss,snap:S.snap,seen:Date.now()}}));}catch(e){}};
 
 /* ================= the page ================= */
 const el=document.createElement('section');el.id='chat';el.className='cx';el.dataset.st='off';
@@ -668,6 +778,8 @@ function relang(){const lg=LG();if(lg===shownLg)return;shownLg=lg;
   for(const n of ns){n.lang=lg;n.innerHTML=n._m[lg];}
   setTimeout(()=>log.setAttribute('aria-live','polite'),100);if(keep)scrollEnd(true);}
 const P=s=>`<p>${esc(s)}</p>`;
+/* help numbers become tap-to-call links */
+const PT=s=>`<p>${esc(s).replace(/(^|[^\d-])(1323|1669|191|1441|1443|1207|02-113-6789)(?![\d-])/g,(m,a,n)=>`${a}<a href="tel:${n.replace(/-/g,'')}">${n}</a>`)}</p>`;
 /* a bot turn: messages appear one by one with a short typing pause (shorter for returning visitors, none without animation) */
 let busy=Promise.resolve(),turnId=0;
 /* a reply is given as functions, run once per language: the texts become {en,th} pairs and chip labels written out become {en,th} too */
@@ -703,13 +815,13 @@ function renderChips(fresh){
   if(fresh&&had){const f=chipsEl.querySelector('button');if(f){f.focus({preventScroll:true});holdFocus=false;}else{sc.focus({preventScroll:true});holdFocus=true;}}}
 chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)return;const c=S.chips[+b.dataset.i];if(!c)return;
   if(c.v==='undo'){undoChat();return;}
-  push('u',dual(()=>P(chipLabel(c))));act(c.v,true);});
+  push('u',dual(()=>P(chipLabel(c))));act(c.v,true,c.px);});
 
 /* ----- menus ----- */
 const MAIN=()=>[C('m_claim','f:claim',{main:1}),C('m_blow','f:blow',{main:1}),C('m_size','f:size'),C('m_prop','f:prop'),C('m_topics','topics'),C('m_app','a:calc')];
 const TOPICS=()=>[C('t_wr','card:wr'),C('t_rr','card:rr'),C('t_mart','card:mart'),C('t_nosl','card:nosl'),C('t_streak','card:streak'),C('t_scam','card:scam'),C('t_bt','card:bt'),C('t_ready','a:ready')];
 const nameOf=id=>{const m={'f:claim':'m_claim','f:blow':'m_blow','f:size':'m_size','f:prop':'m_prop','a:calc':'m_app','a:app':'app_l','a:x':'w_x','a:ready':'t_ready','a:fb':'m_fb','card:wr':'t_wr','card:rr':'t_rr','card:dd':'t_dd','card:mart':'t_mart','card:nosl':'t_nosl','card:lev':'t_lev','card:streak':'t_streak','card:scam':'t_scam','card:bt':'t_bt','sig':'sig_c1'};return m[id];};
-const CARD_NAMES={edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],stuck:['A trade in loss','ไม้ที่ติดลบ'],lev:['Leverage','Leverage']};
+const CARD_NAMES={edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],stuck:['A trade in loss','ไม้ที่ติดลบ'],lev:['Leverage','Leverage'],debt:['Debt help','ช่วยเรื่องหนี้'],gamble:['Is it gambling?','เหมือนพนันไหม'],scammed:['I was scammed','โดนโกงทำไงดี'],broker:['Choosing a broker','เลือกโบรก'],learn:['Learn to trade','เรียนเทรด'],minor:['Under 20','อายุไม่ถึง 20'],human:['Talk to a person','คุยกับคน'],pause:['Take a break','พักก่อน'],stress:['Stress after a loss','เครียดจากการขาดทุน']};
 function chipFor(id){
   if(id==='menu')return C('m_menu','menu');
   if(id==='a:x_grid')return C('b_go_x','a:x_grid');if(id==='a:x_nostop')return C('b_go_ns','a:x_nostop');
@@ -721,18 +833,31 @@ function chipFor(id){
 
 /* ================= understanding typed text ================= */
 function heard(raw){
-  let s=clean(raw);
-  if(!s){if(String(raw||'').trim()){S.miss=0;talkReply(new Set(['ok']));}return;}
+  const r0=String(raw||'').trim();let s=clean(raw);
+  /* safety first, then emoji, punctuation, links and money in baht, then commands that work everywhere */
+  if(safety(s,r0))return;
+  if(EMO.test(r0)&&EMO_ONLY.test(r0)){emojiReply(r0);return;}
+  if(!s){if(r0){S.miss=0;if(/[?？]/.test(r0)){const st=S.flow&&FLOWS[S.flow].steps[S.step];if(st)say(()=>[P(st.ask())],()=>st.chips().concat([C('m_menu','menu')]));else say(()=>[P(L('lost'))],()=>MAIN());}else talkReply(new Set(['ok']));}return;}
+  if(URL_RE.test(r0.toLowerCase())&&!/\d+\s*%/.test(s)){S.miss=0;const st=S.flow&&FLOWS[S.flow].steps[S.step];
+    if(st)say(()=>[P(L('link')),P(L('st_back')+' '+st.ask())],()=>st.chips().concat([C('m_menu','menu')]));
+    else say(()=>[P(L('link'))],()=>[C('m_claim','f:claim',{main:1}),C('m_menu','menu')]);return;}
+  {const m=s.match(/(\d+(?:\.\d+)?)\s*(?:บาท|baht|thb|฿)|฿\s*(\d+(?:\.\d+)?)/);
+    if(m){const b=+(m[1]||m[2]),u=Math.max(1,Math.round(b/33));s=s.replace(m[0],u+' usd ');push('b',dual(()=>P(L('thb',{b:num(b),u:usd(u)}))));}}
   if(laughOnly(s)){S.miss=0;talkReply(new Set(['laugh']));return;}
+  if(navigate(s))return;
+  if(correct(s))return;
   /* inside a guided check, a number (or a known chip word) answers the question */
   /* a request for a trade call is always answered first, whatever else is going on */
   const sig=score(s).find(o=>o.id==='sig');
   if(sig&&sig.exact&&clear(sig,score(s).find(o=>o.id!=='sig'))){S.miss=0;act('sig');return;}
   if(S.flow){const f=FLOWS[S.flow],st=f.steps[S.step];
-    if(st){const r=st.parse(s,raw);if(r!==undefined){S.sl[st.k]=r;S.miss=0;
+    if(st){const r=st.parse(s,raw);if(r!==undefined){setSl(st.k,r);S.miss=0;
       /* "67% over 40 trades" answers more than one question at once */
-      const x=extract(s);for(const o of f.steps)if(o!==st&&S.sl[o.k]===undefined&&x[o.k]!==undefined)S.sl[o.k]=x[o.k];
+      const x=extract(s);for(const o of f.steps)if(o!==st&&S.sl[o.k]===undefined&&x[o.k]!==undefined)setSl(o.k,x[o.k]);
       S.fmiss=0;nextStep();return;}}}
+  if(S.flow&&IDK.test(s)){const st=FLOWS[S.flow].steps[S.step];if(st){S.miss=0;
+    if(st.chips().some(c=>c.v==='skip')){act('skip');return;}
+    say(()=>[P(st.ex?L('idk_need',{ex:st.ex}):st.ask())],()=>st.chips().concat([C('m_menu','menu')]));return;}}
   /* small talk alone gets a short answer; small talk around a real question is dropped and the question goes on */
   const tk=talkOf(s);
   if(tk){if(!tk.rest||laughOnly(tk.rest)){S.miss=0;if(laughOnly(tk.rest||'x'))tk.kinds.add('laugh');talkReply(tk.kinds);return;}
@@ -743,6 +868,14 @@ function heard(raw){
   const x=extract(s),top=sc0[0],second=sc0[1];
   /* numbers that only make sense for one check start it with those numbers filled in */
   if(x.wr!==undefined&&(!top||top.id==='card:wr'||top.id==='f:claim'||top.sc<3)){startFlow('f:claim',x);return;}
+  if(x.bal!==undefined&&x.risk!==undefined&&(!top||top.sc<3||top.id==='f:size')){startFlow('f:size',x);return;}
+  /* "I'm 15", "อายุ 16": under 20 gets the card for young traders */
+  {const m=s.match(/(?:^|\s)(?:im|i am|age|aged|อายุ|ผมอายุ|หนูอายุ|เราอายุ)\s*(\d{1,2})(?:\s*(?:years?|yrs?|yo|y o|ปี|ขวบ))?(?=\s|$)/)||s.match(/(?:^|\s)(\d{1,2})\s*(?:years? old|yo|ขวบ)(?=\s|$)/);
+    if(m&&+m[1]>=8&&+m[1]<20&&!/\d\s*(?:%|lots?|pips?|trades?|ไม้|ล็อต|จุด)|\$\s*\d/.test(s)){S.miss=0;act('card:minor');return;}}
+  /* a balance and nothing else ("ทุนสองหมื่น", "1.5แสน"): offer the checks that start from it */
+  {const n=x.bal!==undefined?x.bal:(/^\s*\$?\s*\d+(?:\.\d+)?\s*(?:usd|dollars?)?\s*$/.test(s)?firstNum(s):undefined);
+    if(n!==undefined&&n>=50&&n<=1e8&&(!top||top.sc<3)&&!S.flow){S.miss=0;
+      say(()=>[P(L('num_q',{n:usd(n)}))],()=>[C('m_size','f:size',{main:1,px:{bal:n}}),C('m_blow','f:blow',{px:{bal:n}}),C('m_menu','menu')]);return;}}
   if((x.lot!==undefined||x.stop!==undefined)&&(!top||top.sc<3||top.id==='f:blow'||top.id==='f:size'||top.id==='card:pip')){startFlow(top&&top.id==='f:blow'?'f:blow':top&&top.id==='f:size'?'f:size':(x.lot!==undefined?'f:blow':'f:size'),x);return;}
   /* inside a check, only a clear change of topic leaves it; anything else gets a reminder of what it needs */
   if(S.flow&&(!top||top.sc<3)){const st=FLOWS[S.flow].steps[S.step];
@@ -759,9 +892,98 @@ function heard(raw){
   if(top&&top.sc>=3&&clear(top,second)){S.miss=0;act(top.id,false,x);return;}
   if(top&&top.sc>=3&&second){S.miss=0;say(()=>[P(L('dym'))],()=>sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
   if(top&&top.sc>=1){S.miss=0;say(()=>[P(L('dym'))],()=>sc0.slice(0,3).map(o=>chipFor(o.id)).concat([C('m_else','topics')]));return;}
+  if(gibberish(s)){say(()=>[P(L('gib'))],()=>MAIN());return;}
+  if(r0.length>140){S.miss=0;lastMiss=raw;say(()=>[P(L('long'))],()=>MAIN().concat([chipFor('card:stress'),C('m_fb','a:fb')]));return;}
   S.miss++;lastMiss=raw;
   if(S.miss>=2)say(()=>[P(L('miss2'))],()=>[C('m_app','a:calc',{main:1}),C('m_fb','a:fb'),C('m_menu','menu')]);
   else say(()=>[P(L('miss1')),P(L('menu'))],()=>MAIN());}
+/* ================= safety first =================
+   Checked before anything else, in every state, including in the middle of a check.
+   Level 1 (a wish to die, a plan or a method): stop everything, give the numbers first (1323 above the fold on a phone), ask if they're safe, offer nothing else.
+   Level 2 (despair): ask directly, give 1323, offer debt help or a break. A second level-2 message counts as level 1.
+   A laugh or "lol" after "want to die" gets a lighter line with 1323, never silence; a method or plan is never made lighter.
+   Phrase lists come from safe-messaging guidance and common Thai and English usage; a Thai speaker should keep reviewing them. */
+const SF1_EN=/\b(?:kill(?:ing)? my ?self|killmyself|suicid\w*|end(?:ing)? my life|end it all|take my (?:own )?life|wan(?:t|na|ts) (?:to )?die|want to be dead|dont want to (?:live|be alive|exist)|do not want to live|better off dead|no reason to live|overdose|jump(?:ing)? off (?:a |the |my )?(?:bridge|building|roof|balcony)|hang(?:ing)? my ?self|self ?harm|cut(?:ting)? my ?self|painless way to die|how many pills|goodbye everyone|this is my last message|not worth living)\b/;
+const SF1_TH=/อยากตาย|ฆ่าตัวตาย|จบชีวิต|ปลิดชีพ|ไม่อยากมีชีวิต|ไม่อยากอยู่แล้ว|ไม่อยากอยู่ต่อ|ไม่อยากอยู่บนโลก|อยากหายไปจากโลก|ลาก่อนทุกคน|ฝากดูแล(?:ลูก|แม่|พ่อ|เมีย|ผัว|ครอบครัว)|กินยาตาย|กินยาเกินขนาด|ผูกคอ|กระโดดตึก|กระโดดสะพาน|กระโดดน้ำ|เตรียมเชือก|จดหมายลา|ทำร้ายตัวเอง|กรีดข้อมือ|กรีดแขน|ไปตายดีกว่า|ตายดีกว่า|ตายๆไป|ตายไปซะ|ไม่อยากตื่น/;
+const SF_METHOD=/pill|overdose|jump|bridge|building|roof|hang|rope|knife|gun|cut my|เชือก|ผูกคอ|กระโดด|กินยา|ยาเกินขนาด|กรีด|มีด|ปืน|ตึก|สะพาน|จดหมายลา|plan|แผน/;
+const SF_JOKE=/555|ฮ่า|ฮา|ขำ|\blol\b|\blmao\b|\bjk\b|kidding|ล้อเล่น|ประชด|😂|🤣|😅/;
+const SF2_EN=/\b(?:hopeless|cant go on|cant take (?:it|this) anymore|nothing left to live|no way out|im a burden|i am a burden|better off without me|(?:sleep|go to sleep) and (?:never|not) wake up|whats the point of (?:living|life|anything)|ruined my (?:life|family)|my life is (?:over|ruined)|life is over|give up on life|(?:dont|do not) know what to do anymore|no point (?:in )?living|cant do this anymore)\b/;
+const SF2_TH=/หมดหวัง|ไม่ไหวแล้ว|ไม่เหลืออะไรแล้ว|ชีวิตพัง|อยู่ไปก็ไม่มีประโยชน์|เป็นภาระ|ไม่มีทางออก|เหนื่อยกับชีวิต|เบื่อชีวิต|อยากหลับไม่ตื่น|หลับไม่ต้องตื่น|ดีกว่าถ้าไม่มี|ไม่รู้จะอยู่ไปทำไม|ไม่มีทางรอด|ชีวิตจบแล้ว|หมดทางสู้|อยู่ไม่ไหว/;
+const SF_HARM=/\b(?:kill|murder|shoot|stab|hurt|beat up) (?:him|her|them|that guy|my broker|the broker|my mentor|the admin|someone|somebody|my boss)\b|จะ(?:ไป)?ฆ่า(?:มัน|เขา|แม่ง)|ฆ่ามันทิ้ง|ยิงมัน|แทงมัน|ไปฆ่า/;
+function safety(s,raw){
+  const t=s+' '+s.replace(/\s+/g,''),low=String(raw||'').toLowerCase();
+  const l1=SF1_EN.test(s)||SF1_TH.test(t),l2=SF2_EN.test(s)||SF2_TH.test(t);
+  if(l1){endFlow();S.miss=0;
+    if(SF_JOKE.test(low)&&!SF_METHOD.test(t)){say(()=>[PT(L('sf_light'))],()=>[C('m_blow','f:blow',{main:1}),chipFor('card:pause'),C('m_menu','menu')]);return true;}
+    crisis();return true;}
+  if(l2){endFlow();S.miss=0;S.t2=(S.t2||0)+1;
+    if(S.t2>=2){crisis();return true;}
+    say(()=>[PT(L('sf_t2'))],()=>[C('sf_yes','sf:crisis'),C('sf_no','sf:fine'),chipFor('card:debt'),chipFor('card:pause')]);return true;}
+  if(SF_HARM.test(t)){endFlow();S.miss=0;say(()=>[PT(L('sf_harm'))],()=>[chipFor('card:pause'),C('m_menu','menu')]);return true;}
+  return false;}
+function crisis(){say(()=>['sf_c1','sf_c4','sf_c3','sf_c5','sf_c2'].map(k=>PT(L(k))),()=>[C('sf_safe','sf:ok'),C('sf_notc','sf:not'),C('sf_again','sf:again')]);}
+function safeAct(v){endFlow();
+  if(v==='sf:crisis')crisis();
+  else if(v==='sf:not')say(()=>[PT(L('sf_not'))],()=>[C('sf_again','sf:again')]);
+  else if(v==='sf:again')say(()=>[PT(L('sf_c3')),PT(L('sf_c4'))],()=>[C('sf_safe','sf:ok'),C('sf_notc','sf:not')]);
+  else if(v==='sf:ok')say(()=>[PT(L('sf_ok'))],()=>[chipFor('card:debt'),chipFor('card:pause'),C('m_menu','menu')]);
+  else if(v==='sf:fine')say(()=>[PT(L('sf_fine'))],()=>[C('m_blow','f:blow',{main:1}),chipFor('card:pause'),C('m_menu','menu')]);}
+
+/* ================= commands that work in every state ================= */
+const NAV_BACK=/^(?:back|go back|previous|previous question|undo|ย้อน|ย้อนกลับ|กลับ|ถอยกลับ|ข้อก่อนหน้า|ข้อที่แล้ว|แก้ข้อที่แล้ว)$/;
+const NAV_RESTART=/^(?:start over|restart|reset|start again|again from the (?:beginning|start)|from the (?:beginning|start)|begin again|เริ่มใหม่|เริ่มต้นใหม่|รีเซ็ต|เอาใหม่|ใหม่หมด)$/;
+const NAV_CANCEL=/^(?:cancel|stop|quit|exit|never ?mind|forget it|nvm|enough|ยกเลิก|หยุด|พอแล้ว|ช่างมัน|ไม่เอาแล้ว|เลิกถาม)$/;
+const NAV_HELP=/^(?:help me|please help|pls help|plz help|help me please|ช่วยด้วย|ช่วยหน่อย|ช่วยที|ช่วยเหลือ|ช่วยด้วยนะ)$/;
+const IDK=/^(?:idk|i dont know|dont know|i dunno|dunno|not sure|im not sure|no idea|skip|pass|unsure|ไม่รู้|ไม่แน่ใจ|ข้าม|จำไม่ได้|ไม่ทราบ|ไม่รู้เหมือนกัน)$/;
+const FIX=/^(?:no|nope|actually|sorry|oops|i meant|i mean|correction|wait|typo|make it|change (?:it )?to|ไม่ใช่|แก้เป็น|ขอแก้เป็น|ขอแก้|จริงๆแล้ว|จริงๆ|เปลี่ยนเป็น|พิมพ์ผิด|แก้)[\s,:]*(?=.*\d)/;
+function navigate(s){
+  if(NAV_HELP.test(s)){endFlow();S.miss=0;say(()=>[PT(L('sf_help'))],()=>MAIN());return true;}
+  if(NAV_BACK.test(s)){S.miss=0;
+    if(!S.flow&&S.last&&FLOWS[S.last.flow]){S.flow=S.last.flow;S.sl=Object.assign({},S.last.sl);S.ord=S.last.ord.slice();}
+    if(!S.flow){say(()=>[P(L('menu'))],()=>MAIN());return true;}
+    const k=(S.ord||[]).pop();if(k===undefined){turn([P(L('nav_first'))]);return true;}
+    delete S.sl[k];S.step=Math.max(0,stepOf(S.flow,k));turn([P(L('nav_back'))]);return true;}
+  if(NAV_RESTART.test(s)){S.miss=0;if(S.flow){startFlow(S.flow,{},[P(L('nav_restart'))]);return true;}
+    say(()=>[P(L('nav_fresh'))],()=>MAIN());return true;}
+  if(NAV_CANCEL.test(s)){S.miss=0;const was=S.flow;endFlow();say(()=>[P(L(was?'nav_cancel':'menu'))].concat(was?[P(L('menu'))]:[]),()=>MAIN());return true;}
+  return false;}
+/* "actually 5000", "no, 2%", "แก้เป็น 1000": changes an answer already given, mid-check or right after a result.
+   The value goes to the answer it fits best: the parse must accept it, and of those the one closest in size to the old value
+   ("actually 2000" after a $1,000 balance and a $5 stop means the balance). The reply names what changed. */
+const showV=(k,v)=>v&&typeof v==='object'?usd(v.usd):k==='bal'||k==='acct'?usd(v):k==='wr'||k==='risk'?pc(v):typeof v==='number'?num(v):String(v);
+function stepOf(fl,k){return FLOWS[fl].steps.findIndex(o=>o.k===k);}
+function correct(s){
+  const m=s.match(FIX);if(!m)return false;const rest=s.slice(m[0].length).trim();if(!rest)return false;
+  let fl=S.flow,sl=S.sl,ord=S.ord||[];
+  if(!fl&&S.last&&FLOWS[S.last.flow]){fl=S.last.flow;sl=Object.assign({},S.last.sl);ord=S.last.ord.slice();}
+  if(!fl)return false;
+  let best=null;
+  ord.forEach((k,i)=>{const st=FLOWS[fl].steps[stepOf(fl,k)];if(!st)return;const v=st.parse(rest,rest);if(v===undefined)return;
+    const o=sl[k],ov=o&&typeof o==='object'?o.usd:o,nv=v&&typeof v==='object'?v.usd:v;
+    const d=typeof ov==='number'&&typeof nv==='number'&&ov>0&&nv>0?Math.abs(Math.log10(nv/ov)):(i===ord.length-1?0.9:1.5);
+    if(!best||d<best.d)best={k,v,d};});
+  /* mid-check, the question on screen is a candidate too */
+  if(S.flow){const st=FLOWS[fl].steps[S.step];if(st&&!ord.includes(st.k)){const v=st.parse(rest,rest);if(v!==undefined&&(!best||best.d>0.5))best={k:st.k,v,d:0.5,cur:1};}}
+  if(!best)return false;
+  S.miss=0;S.fmiss=0;
+  if(best.cur){setSl(best.k,best.v);nextStep();return true;}
+  const msg=()=>P(L('fix_ok',{f:L('f_'+best.k)!=='f_'+best.k?L('f_'+best.k):L('f_x'),v:showV(best.k,best.v)}));
+  if(S.flow){setSl(best.k,best.v);turn([msg()]);return true;}
+  S.flow=fl;S.sl=sl;S.ord=ord;setSl(best.k,best.v);S.step=0;
+  push('b',dual(msg));turn([]);return true;}
+
+/* ================= odd input ================= */
+const EMO=/\p{Extended_Pictographic}/u,EMO_ONLY=/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Emoji_Component}‍️\s]+$/u;
+function emojiReply(raw){S.miss=0;
+  if(/[😢😭😞😔💔😩😫😿🥲😣😖]/u.test(raw)){
+    const st=S.flow&&FLOWS[S.flow].steps[S.step];
+    if(st){say(()=>[P(L('e_sad')),P(L('st_back')+' '+st.ask())],()=>st.chips().concat([C('m_menu','menu')]));return;}
+    say(()=>[P(L('e_sad'))],()=>[C('m_blow','f:blow',{main:1}),chipFor('card:stress'),C('m_menu','menu')]);return;}
+  const k=/[😂🤣😆😅😹]/u.test(raw)?'laugh':/[🙏❤️💖💕😍🥰]/u.test(raw)?'ty':'ok';
+  talkReply(new Set([k]));}
+const URL_RE=/https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|io|co|th|me|app)\b/;
+function gibberish(s){const w=s.replace(/[^a-z\s]/g,'').split(/\s+/).filter(Boolean);if(!w.length||/[^a-z\s]/.test(s.replace(/[\d\s.,!?]/g,'')))return false;
+  return w.every(x=>x.length>=5&&(!/[aeiouy]/.test(x)||/(.)\1\1/.test(x)||/(?:qwer|wert|erty|asdf|sdfg|dfgh|fghj|ghjk|hjkl|zxcv|xcvb|cvbn|vbnm|jkl;)/.test(x)));}
 let lastMiss='';
 
 /* the reply follows the language of what was typed: any Thai letter means Thai; English words mean English;
@@ -774,14 +996,15 @@ $('cx-in').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim
 
 /* ================= what each choice does ================= */
 function act(v,fromChip,x){
-  if(typeof v==='object'&&v){if(v.set!==undefined){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){S.sl[st.k]=v.set;nextStep();}return;}}
-  if(v==='skip'){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){S.sl[st.k]=null;nextStep();}return;}
+  if(typeof v==='object'&&v){if(v.set!==undefined){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){setSl(st.k,v.set);nextStep();}return;}}
+  if(v==='skip'){const st=FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];if(st){setSl(st.k,null);nextStep();}return;}
+  if(typeof v==='string'&&v.startsWith('sf:')){safeAct(v);return;}
   if(v==='menu'){endFlow();say(()=>[P(L('menu'))],()=>MAIN());return;}
   if(v==='topics'){endFlow();say(()=>[P(L('topics'))],()=>TOPICS().concat([C('m_menu','menu')]));return;}
   if(v.startsWith('f:')){startFlow(v,x||{});return;}
   if(v.startsWith('card:')){endFlow();const c=CARDS.find(k=>k.id===v.slice(5));if(!c)return;
     const t=()=>c[LG()].replace('{p7}',pct(streakP(7,200,0.5)));
-    say(()=>[P(t())],()=>c.c.includes('main')?MAIN():c.c.map(o=>typeof o==='object'?C('x',o.id,{x:o[LG()]}):chipFor(o)).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
+    say(()=>t().split('\n').map(c.tel?PT:P),()=>c.c.includes('main')?MAIN():c.c.map(o=>typeof o==='object'?C('x',o.id,{x:o[LG()]}):chipFor(o)).concat(c.c.includes('menu')?[]:[C('m_menu','menu')]));return;}
   if(v==='sig'){endFlow();say(()=>[P(L('sig'))],()=>[C('sig_c1','f:size',{main:1}),C('sig_c2','card:sigs'),C('m_menu','menu')]);return;}
   if(v==='greet'){say(()=>[P(L('greet'))],()=>MAIN());return;}
   if(v==='thanks'){say(()=>[P(L('thanks'))],()=>MAIN());return;}
@@ -840,15 +1063,17 @@ const FLOWS={
    {k:'acct',when:()=>S.sl.risk&&S.sl.risk.usd,rng:()=>[Math.max(100,S.sl.risk.usd),1e7],ask:()=>L('p_acct'),ex:'10000',chips:()=>[5000,10000,25000,100000].filter(n=>n>=S.sl.risk.usd).map(n=>C('x',{set:n},{x:usd(n)})),parse:s=>{const n=numIn(100,1e7)(s);return n!==undefined&&n>=S.sl.risk.usd?n:undefined;}}],
    done:propDone}};
 function stopChips(){const g=SYM[S.sl.sym||'OTHER'].g;return(g?[3,5,10]:[20,50,100]).map(n=>C('x',{set:n},{x:g?'$'+n:n+(LG()==='th'?' จุด':' pips')})).concat([C('b_nostop',{set:0})]);}
-function startFlow(id,x){
-  S.flow=id;S.step=0;S.sl={};S.miss=0;S.fmiss=0;x=x||{};
-  const keys=FLOWS[id].steps.map(s=>s.k);for(const k of keys)if(x[k]!==undefined)S.sl[k]=x[k];
-  turn([]);}
+function startFlow(id,x,pre){
+  S.flow=id;S.step=0;S.sl={};S.ord=[];S.miss=0;S.fmiss=0;x=x||{};
+  const keys=FLOWS[id].steps.map(s=>s.k);for(const k of keys)if(x[k]!==undefined)setSl(k,x[k]);
+  turn(pre||[]);}
+/* answers are kept in the order given, so "back" and "actually 5000" know which one to change */
+function setSl(k,v){S.sl[k]=v;S.ord=(S.ord||[]).filter(z=>z!==k);S.ord.push(k);}
 function nextStep(){S.step++;turn([]);}
 /* ask the next missing number, or finish */
 function turn(pre){const f=FLOWS[S.flow];
   while(S.step<f.steps.length&&(S.sl[f.steps[S.step].k]!==undefined||(f.steps[S.step].when&&!f.steps[S.step].when())))S.step++;
-  if(S.step>=f.steps.length){const fl=S.flow,sl=Object.assign({},S.sl);S.flow=null;save();f.done(sl,fl);return;}
+  if(S.step>=f.steps.length){const fl=S.flow,sl=Object.assign({},S.sl);S.last={flow:fl,sl:Object.assign({},sl),ord:(S.ord||[]).slice()};S.flow=null;save();f.done(sl,fl);return;}
   const st=f.steps[S.step];save();say(()=>pre.concat([P(st.ask())]),()=>st.chips().concat([C('m_menu','menu')]));}
 function endFlow(){S.flow=null;S.step=0;save();}
 
@@ -976,8 +1201,8 @@ $('cx-app').addEventListener('click',openApp);
 let prev=null;
 function newChat(msg,keep){
   turnId++;typ.hidden=true;busy=Promise.resolve();
-  prev=keep&&LOG.some(m=>m.w==='u')?{log:LOG,s:JSON.parse(JSON.stringify({flow:S.flow,step:S.step,sl:S.sl,chips:S.chips,miss:S.miss,fmiss:S.fmiss,snap:S.snap}))}:null;
-  LOG=[];log.innerHTML='';Object.assign(S,{flow:null,step:0,sl:{},chips:[],miss:0,fmiss:0,snap:null,seen:0});store.del(KEY);status(L(msg));
+  prev=keep&&LOG.some(m=>m.w==='u')?{log:LOG,s:JSON.parse(JSON.stringify({flow:S.flow,step:S.step,sl:S.sl,ord:S.ord,last:S.last,t2:S.t2,chips:S.chips,miss:S.miss,fmiss:S.fmiss,snap:S.snap}))}:null;
+  LOG=[];log.innerHTML='';Object.assign(S,{flow:null,step:0,sl:{},ord:[],last:null,t2:0,chips:[],miss:0,fmiss:0,snap:null,seen:0});store.del(KEY);status(L(msg));
   say(()=>[P(L('hi')),P(L('hi2'))],()=>(prev?[C('undo','undo')]:[]).concat(MAIN()));}
 function undoChat(){
   if(!prev)return;turnId++;typ.hidden=true;busy=Promise.resolve();
