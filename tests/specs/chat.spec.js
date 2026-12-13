@@ -144,6 +144,31 @@ test('New chat starts over mid-check, the old chat can be brought back, and a re
   e.check();
 });
 
+test('small talk gets a short friendly answer, and inside a check the question comes back', async ({ page }) => {
+  const e = watchErrors(page);
+  await fresh(page);
+  await say(page, 'good morning how r u to day?');
+  await expect(lastBot(page)).toContainText('Good morning! Doing well');
+  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(6);
+  await say(page, 'are you a bot?');
+  await expect(lastBot(page)).toContainText('not AI and not a person');
+  await say(page, 'you are useless');
+  await expect(chip(page, 'maker')).toBeVisible();
+  await say(page, 'hi i blew my account');
+  await expect(lastBot(page)).toContainText('How much was in the account');
+  await say(page, 'lol');
+  await expect(lastBot(page)).toContainText('Back to the check');
+  await expect(lastBot(page)).toContainText('How much was in the account');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('jn_chat')).s.flow)).toBe('f:blow');
+  await say(page, 'กินข้าวยัง');
+  await expect(lastBot(page)).toContainText('กลับมาที่คำถาม');
+  await say(page, 'ฝันดีครับ');
+  await expect(page.locator('#cx-log .cx-bot').nth(-2)).toContainText('ฝันดี ปิดกราฟ');
+  await say(page, 'ok thanks bye');
+  await expect(page.locator('#cx-log')).toContainText('Take care');
+  e.check();
+});
+
 test('the reply follows the language typed: mixed Thai and English is Thai', async ({ page }) => {
   const e = watchErrors(page);
   await fresh(page, 'en');

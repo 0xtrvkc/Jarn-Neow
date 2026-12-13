@@ -126,6 +126,16 @@ const T={en:{
   sig:'I don\'t call trades: no buy or sell, no entries, no targets. Nobody knows the next candle, and anyone selling that certainty is the red flag. What I can do is make sure one wrong call can\'t hurt you.',
   sig_c1:'Check my lot size',sig_c2:'Spot a fake guru',
   laugh:'555 I\'ll take that as a yes. Want to check something?',
+  st_hi:'Hey!',st_gm:'Good morning!',st_ga:'Good afternoon!',st_ge:'Good evening!',
+  st_how:'Doing well, thanks for asking. I\'m a script, so every day is the same good day for me. How\'s your trading going?',
+  st_eat:'I only eat numbers. Hope you\'ve eaten, though: hungry traders take bad trades.',
+  st_bye:'Take care. Protect the account tomorrow too.',st_gn:'Good night. Close the charts and sleep: the market will still be there tomorrow.',
+  st_ok:'Good. Anything else to check?',st_ok_f:'Okay.',
+  st_bot:'A script, not AI and not a person. I follow a fixed list of topics, so I won\'t make things up, but I can\'t chat about everything either.',
+  st_nice:'Kind of you. The best thanks: size small and stay in the game.',
+  st_rude:'Fair, I\'m a script with a short list. Tell the maker what you needed and I\'ll learn it.',
+  st_joke:'The only joke I know: a trader with no stop loss. That\'s it, that\'s the joke. I\'m better at risk than comedy.',
+  st_back:'Back to the check:',st_how_f:'Doing well, thanks.',st_what:'What can I check for you?',
   thanks:'Any time. Survive first, profit later.',
   greet:'Hey! What brings you here?',
   lang_done:'Switched to English.',
@@ -215,6 +225,16 @@ const T={en:{
   sig:'ข้าไม่บอกจังหวะเทรด ไม่บอกซื้อหรือขาย ไม่บอกจุดเข้าหรือเป้า ไม่มีใครรู้แท่งเทียนถัดไป ใครขายความมั่นใจแบบนั้นนั่นแหละสัญญาณอันตราย ที่ข้าช่วยได้คือทำให้การทายผิดครั้งเดียวทำร้ายเจ้าไม่ได้',
   sig_c1:'เช็กขนาดล็อตของข้า',sig_c2:'ดูให้ออกว่ากูรูปลอม',
   laugh:'555 ข้าถือว่าตกลงนะ อยากเช็กอะไรดี',
+  st_hi:'ว่าไง',st_gm:'อรุณสวัสดิ์',st_ga:'สวัสดียามบ่าย',st_ge:'สวัสดียามเย็น',
+  st_how:'สบายดี ขอบใจที่ถาม ข้าเป็นสคริปต์ ทุกวันเลยดีเหมือนกันหมด แล้วเจ้าล่ะ เทรดเป็นไงบ้าง',
+  st_eat:'ข้ากินแต่ตัวเลข เจ้ากินข้าวให้อิ่มก่อนนะ หิวแล้วเทรดมักเข้าไม้มั่ว',
+  st_bye:'ดูแลตัวเองนะ พรุ่งนี้ก็รักษาพอร์ตให้ดี',st_gn:'ฝันดี ปิดกราฟแล้วไปนอน ตลาดไม่หนีไปไหน',
+  st_ok:'ได้เลย มีอะไรให้เช็กอีกไหม',st_ok_f:'ได้',
+  st_bot:'ข้าเป็นสคริปต์ ไม่ใช่ AI และไม่ใช่คน ตอบได้เฉพาะเรื่องที่มีในรายการ เลยไม่มั่ว แต่ก็คุยได้ไม่ทุกเรื่อง',
+  st_nice:'ขอบใจ ขอบคุณข้าที่ดีที่สุดคือออกไม้เล็กๆ แล้วอยู่รอดในตลาด',
+  st_rude:'ก็จริง ข้าเป็นสคริปต์ รู้แค่ไม่กี่เรื่อง บอกคนทำได้ว่าอยากให้ตอบเรื่องไหน ข้าจะได้เรียนรู้',
+  st_joke:'มุกเดียวที่ข้ามี: เทรดเดอร์ที่ไม่ตั้ง stop loss จบแล้ว นั่นแหละมุก ข้าเก่งเรื่องความเสี่ยงมากกว่าเรื่องตลก',
+  st_back:'กลับมาที่คำถาม:',st_how_f:'สบายดี ขอบใจ',st_what:'มีอะไรให้ข้าช่วยเช็กไหม',
   thanks:'ยินดีเสมอ รอดก่อน รวยทีหลัง',
   greet:'ว่าไง มีเรื่องอะไรให้ช่วย',
   lang_done:'เปลี่ยนเป็นภาษาไทยแล้ว',
@@ -366,6 +386,58 @@ function clean(s){
   return s;}
 const laughOnly=s=>/^(5{3,}|(ha){2,}h?|lol|lmao|ฮ่า+|ฮา+|อิอิ+|ถถถ+|kkk+)$/.test(s.replace(/\s/g,''));
 const isThai=s=>/[฀-๿]/.test(s);
+/* ================= small talk =================
+   Greetings, "how are you", goodbyes, "ok", "are you a bot", a laugh: answered in a line, and inside a check the question
+   comes back so nothing is lost. A message that is small talk plus a real question ("hi, I blew my account") goes on without the small talk. */
+const EW=a=>new RegExp('(?:^|\\s)(?:'+a+')(?=\\s|$)','g');
+const TALK=[
+ ['gm',EW("(?:good|gud|gd) ?mornin[g]?|morning|mornin|gm|g ?morning")],['ga',EW('(?:good|gud|gd) ?afternoon|afternoon')],['ge',EW('(?:good|gud|gd) ?evening|evening')],
+ ['gn',EW('(?:good|gud|gd) ?night|goodnight|gn|nite|night night|sweet dreams')],['gn',/ฝันดี|ราตรีสวัสดิ์|นอนก่อน|ไปนอน/g],['gm',/อรุณสวัสดิ์|สวัสดีตอนเช้า/g],
+ ['how',EW("how (?:are|r|re|ar) (?:you|u|ya|yu|yall)(?: doing| doin)?|hows? (?:it|life|things|your day|ur day) ?(?:going|goin)?|how (?:is|s) (?:it|your day) ?(?:going)?|how (?:you|u|ya) (?:doing|doin)|how have you been|whats? ?up|wassup|wazzup|sup|you (?:good|ok|okay|alright)|r u (?:ok|good)")],
+ ['how',/สบายดี(ไหม|มั้ย|ป่าว|รึเปล่า|หรือเปล่า|ไม๊|มะ)?|เป็น(ไง|ยังไง)(บ้าง)?|ว่าไง(บ้าง)?|ไหวไหม|โอเคไหม/g],
+ ['eat',/กินข้าว(ยัง|รึยัง|หรือยัง|ไหม|ยางง*)|have you eaten|eaten yet|had (?:lunch|dinner|breakfast)/g],
+ ['bye',EW('bye|bye bye|byee+|goodbye|good bye|see (?:you|ya|u)(?: later| tomorrow)?|cya|later|ttyl|im off|gotta go|g2g')],['bye',/(?<!ส)บาย|ลาก่อน|ไปละ|ไปก่อน(นะ)?|แล้วเจอกัน|ไว้คุยกันใหม่/g],
+ ['bot',EW('are (?:you|u) (?:a |an )?(?:bot|ai|robot|human|real|person|real person|chatgpt|gpt|machine)|is this (?:a )?(?:bot|ai|real person)|bot or human|human or bot|you a bot')],
+ ['bot',/(เป็น|คือ)(บอท|ai|โรบอท|หุ่นยนต์|คนจริง|คน)(ไหม|มั้ย|หรือเปล่า|รึเปล่า|เหรอ|ป่าว)|บอทหรือคน|คนหรือบอท|คนจริงไหม/g],
+ ['nice',EW('love (?:you|u|ya|this|it)|ily|you(?:re| are) (?:great|cool|awesome|smart|the best|amazing|nice|helpful)|good bot|great bot|nice bot|ur (?:great|the best)')],
+ ['nice',/รัก(เจ้า|คุณ|นะ)|ชอบ(เจ้า|คุณ|มาก)|เก่ง(มาก)?|น่ารัก|เจ๋ง|สุดยอด/g],
+ ['rude',EW('useless|stupid|dumb|idiot|sucks?|trash|garbage|bad bot|you(?:re| are) bad|wtf|shut up')],['rude',/โง่|ห่วย|ไร้สาระ|ไม่ได้เรื่อง|กาก|ไม่ฉลาด|ไม่เข้าใจอะไรเลย/g],
+ ['joke',EW('(?:tell me |say )?a joke|joke|make me laugh|something funny')],['joke',/เล่ามุก|มุกตลก|ขำๆ|ตลกหน่อย/g],
+ ['hi',EW("hi+|hello+|hey+|hiya|heya|yo|howdy|hallo|helo|gday|greetings|hi there|hello there")],['hi',/สวัสดี|หวัดดี|ดีจ้า|ดีครับ|ดีค่ะ|ทักทาย|ฮัลโหล|ฮาโหล|ดีคับ/g],
+ ['ok',EW('ok+|okay|okie|k+|cool|nice|great|got it|i see|alright|aight|sure|fine|noted|understood|makes sense|perfect|good|yep|yup')],['ok',/^เค+$|โอเค|เข้าใจแล้ว|อ๋อ+|อืม+|ได้เลย|รับทราบ/g],
+ ['ty',EW('thanks|thank you|thank u|thx|ty|tysm|cheers')],['ty',/ขอบคุณ|ขอบใจ|แต๊ง(กิ้ว)?|ขอบคุง/g],
+];
+/* what is left once the small talk and the filler words are taken out */
+const FILL=EW("to ?day|tonight|there|mate|bro|sis|dude|man|guys|my friend|friend|jarn|neow|jarn neow|shaman|bot|again|too|and|so|then|well|oh|ah|um|uh|please|pls|very|much|lol|i|me|you|u|are|r|is|its|it|this|really|so|just|im|youre|ur|a|an|the|such|totally");
+const FILL_TH=/วันนี้|เจ้า|ท่าน|จารย์|เหนียว|อาจารย์|หมอผี|ด้วย|บ้าง|นะ|จ้ะ|จ๊ะ|เลย|หน่อย|ขอบคุณ|ขอบใจ|ล่ะ|มั้ย|ไหม/g;
+function talkOf(s){const kinds=new Set();let rest=' '+s+' ';
+  for(const [k,re] of TALK){re.lastIndex=0;const t=rest.replace(re,' ');if(t!==rest){kinds.add(k);rest=t;}}
+  if(!kinds.size)return null;
+  rest=rest.replace(FILL,' ').replace(FILL,' ').replace(/[^a-z0-9฀-๿%:.]+/g,' ').trim();
+  /* "rest" is what goes on to be understood; "left" decides whether anything was said besides small talk */
+  const left=rest.replace(FILL_TH,'').replace(/[^a-z0-9฀-๿%]+/g,'').trim();
+  return{kinds,rest:left?rest:''};}
+function smallTalk(kinds){
+  const has=k=>kinds.has(k),out=[],inFlow=S.flow&&FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];
+  const hi=has('gm')?'st_gm':has('ga')?'st_ga':has('ge')?'st_ge':has('hi')?'st_hi':null;
+  if(has('gn'))out.push(L('st_gn'));else if(has('bye'))out.push((has('ty')?L('thanks')+' ':'')+L('st_bye'));
+  else{
+    if(hi&&!has('how'))out.push(L(hi)+(inFlow||kinds.size>1?'':' '+L('st_what')));
+    if(has('how'))out.push((hi?L(hi)+' ':'')+L(inFlow?'st_how_f':'st_how'));
+    if(has('eat'))out.push(L('st_eat'));
+    if(has('bot'))out.push(L('st_bot'));
+    if(has('nice'))out.push(L('st_nice'));
+    if(has('rude'))out.push(L('st_rude'));
+    if(has('joke'))out.push(L('st_joke'));
+    if(has('laugh'))out.push(inFlow?'555':L('laugh'));
+    if(has('ty'))out.push(L('thanks'));
+    if(!out.length&&has('ok'))out.push(L(inFlow?'st_ok_f':'st_ok'));}
+  return out;}
+function talkReply(kinds){
+  const st=S.flow&&FLOWS[S.flow]&&FLOWS[S.flow].steps[S.step];
+  if(st){say(()=>smallTalk(kinds).map(P).concat([P(L('st_back')+' '+st.ask())]),()=>st.chips().concat([C('m_menu','menu')]));return;}
+  const rude=kinds.has('rude');
+  say(()=>smallTalk(kinds).map(P),()=>rude?[C('m_fb','a:fb',{main:1}),C('m_menu','menu')]:MAIN());}
 const words=s=>s.split(/[^a-z0-9%:.฀-๿]+/).filter(Boolean);
 /* ---- typo tolerance ----
    English: about 80% of misspellings are one edit away (a letter missing, added, wrong or two swapped), so a keyword
@@ -649,8 +721,9 @@ function chipFor(id){
 
 /* ================= understanding typed text ================= */
 function heard(raw){
-  const s=clean(raw);if(!s)return;
-  if(laughOnly(s)){say(()=>[P(L('laugh'))],()=>MAIN());return;}
+  let s=clean(raw);
+  if(!s){if(String(raw||'').trim()){S.miss=0;talkReply(new Set(['ok']));}return;}
+  if(laughOnly(s)){S.miss=0;talkReply(new Set(['laugh']));return;}
   /* inside a guided check, a number (or a known chip word) answers the question */
   /* a request for a trade call is always answered first, whatever else is going on */
   const sig=score(s).find(o=>o.id==='sig');
@@ -660,6 +733,10 @@ function heard(raw){
       /* "67% over 40 trades" answers more than one question at once */
       const x=extract(s);for(const o of f.steps)if(o!==st&&S.sl[o.k]===undefined&&x[o.k]!==undefined)S.sl[o.k]=x[o.k];
       S.fmiss=0;nextStep();return;}}}
+  /* small talk alone gets a short answer; small talk around a real question is dropped and the question goes on */
+  const tk=talkOf(s);
+  if(tk){if(!tk.rest||laughOnly(tk.rest)){S.miss=0;if(laughOnly(tk.rest||'x'))tk.kinds.add('laugh');talkReply(tk.kinds);return;}
+    const sc1=score(tk.rest);if(sc1.length||isFinite(firstNum(tk.rest)))s=tk.rest;}
   let sc0=score(s);
   /* nothing matched and the text is Thai letters only: maybe it was typed with the wrong keyboard layout */
   if(!sc0.length&&isThai(s)&&!/[a-z]/.test(s)){const alt=[...s].map(ch=>KED[ch]!==undefined?KED[ch]:ch).join('');const a2=score(clean(alt));if(a2.length&&a2[0].sc>=3)sc0=a2;}

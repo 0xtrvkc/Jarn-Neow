@@ -4695,7 +4695,7 @@ setLang(lang,false);
 setDtab(store.get('jn_dtab'),false);
 if(mode==='desk')loadDesk().then(()=>{if(root.dataset.mode==='desk')DESK.analyze();}).catch(()=>{});else PLAY.render();
 /* the start-up popup runs once; after that, people go straight to their numbers (the footer link runs it again) */
-const CHAT_V='9f3d17ad';let chatBoot=null;
+const CHAT_V='c0531333';let chatBoot=null;
 {let g=null;try{g=JSON.parse(store.get('jn_gate')||'null');}catch(e){}
   const yn=v=>v==='yes'||v==='no';
   const done=!!(g&&(g.has==='no'||yn(g.bt)&&yn(g.ft)));
