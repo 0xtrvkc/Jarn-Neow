@@ -1157,7 +1157,22 @@ html[data-mode=play] .btn{min-height:44px}
 html[data-mode=play] .numwrap{min-height:44px}
 html[data-mode=play] .numwrap input{min-height:36px}
 .help{position:relative}
-html[data-mode=play] .help::after{content:"";position:absolute;inset:-10px -8px}
+html[data-mode=play] .help::after{content:"";position:absolute;inset:-10px}
+.fhint{margin:.05rem 0 .4rem;font-size:.86em;color:var(--muted);line-height:1.45}
+.fhint b{color:var(--ink,inherit);font-weight:600}
+.fhint .fwarn{display:block;color:#b45309;margin-top:.15rem}
+html[data-mode=play] .fhint .fwarn{color:#fbbf24}
+.ftag{display:inline-block;font-size:.78em;font-weight:700;border-radius:999px;padding:.05rem .5rem;margin:0 .35rem .15rem 0;background:var(--soft);border:1px solid var(--line)}
+.ftag.guess{border-style:dashed}
+:lang(th) .fhint{line-height:1.7}
+.handoff{position:relative;padding-right:2.8rem}
+.handoff h2{font-size:1.02rem;margin:0 0 .35rem}
+.handoff ul{list-style:none;padding:0;margin:.2rem 0 .5rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.handoff li{background:var(--soft);border-radius:999px;padding:.15rem .6rem;font-size:.9em;font-weight:600}
+.handoff li.guess{border:1px dashed var(--line);font-weight:500}
+.handoff p{margin:.2rem 0 .6rem}
+.handoff .horow{display:flex;flex-wrap:wrap;gap:.5rem}
+.handoff .hox{position:absolute;top:.35rem;right:.35rem;width:44px;height:44px;border:0;background:transparent;font-size:1.3rem;cursor:pointer;color:inherit}
 html[data-mode=play] details>summary{padding:.55rem 0}
 html[data-mode=play] .link{padding:.6rem .1rem;min-height:44px}
 html[data-mode=play] input[type=range]{height:44px;background:transparent;border:0;margin:0;border-radius:0}
@@ -1359,24 +1374,28 @@ html.noanim .gwc-p{transition:none}
         <p id="example-badge" class="small" hidden><span class="badge" data-i18n="example_badge"></span></p>
         <div class="warnnote unsetnote" id="play-unset" role="status" hidden></div>
 
-        <div class="field" data-f="wr">
+        <div class="field" data-f="wr" id="fld_wr">
           <div class="frow"><label for="n_wr" data-i18n="f_wr"></label><button type="button" class="help" data-help="wr" aria-label="Help">?</button><span class="numwrap"><input id="n_wr" type="number" inputmode="decimal" min="5" max="100" step="0.1"><i>%</i></span></div>
+          <p class="fhint" id="fh_wr"></p>
           <input id="r_wr" type="range" min="5" max="100" step="0.1" aria-label="Win rate">
           <div class="helptxt" id="h_wr" hidden></div>
         </div>
         <div class="field" data-f="rr">
-          <div class="frow"><label for="n_rr" data-i18n="f_rr"></label><button type="button" class="help" data-help="rr" aria-label="Help">?</button><span class="numwrap"><input id="n_rr" type="number" inputmode="decimal" min="0.2" max="100" step="0.01"><i>R</i></span></div>
+          <div class="frow"><label for="n_rr" data-i18n="f_rr"></label><button type="button" class="help" data-help="rr" aria-label="Help">?</button><span class="numwrap"><input id="n_rr" type="number" inputmode="decimal" min="0.2" max="100" step="0.01"><i data-i18n="u_rr"></i></span></div>
+          <p class="fhint" id="fh_rr"></p>
           <input id="r_rr" type="range" min="0.2" max="100" step="0.01" aria-label="Reward to risk">
           <div class="helptxt" id="h_rr" hidden></div>
           <div class="rrcalc" id="rrcalc" hidden><p class="small muted" data-i18n="rc_note"></p><div><label for="a_win"><span data-i18n="rc_win"></span><input id="a_win" class="txt" type="number" inputmode="decimal" min="0" step="any"></label><span class="rcdiv" aria-hidden="true">÷</span><label for="a_loss"><span data-i18n="rc_loss"></span><input id="a_loss" class="txt" type="number" inputmode="decimal" min="0" step="any"></label></div><p class="small rcout" id="rc-out" aria-live="polite"></p></div>
         </div>
         <div class="field" data-f="risk">
           <div class="frow"><label for="n_risk" data-i18n="f_risk"></label><button type="button" class="help" data-help="risk" aria-label="Help">?</button><span class="numwrap"><input id="n_risk" type="number" inputmode="decimal" min="0.1" max="100" step="0.01"><i>%</i></span></div>
+          <p class="fhint" id="fh_risk"></p>
           <input id="r_risk" type="range" min="0.1" max="100" step="0.01" aria-label="Risk per trade">
           <div class="helptxt" id="h_risk" hidden></div>
         </div>
         <div class="field" data-f="n">
           <div class="frow"><label for="n_n" data-i18n="f_n"></label><button type="button" class="help" data-help="n" aria-label="Help">?</button><span class="numwrap"><input id="n_n" type="number" inputmode="numeric" min="5" max="1000" step="1"><i></i></span></div>
+          <p class="fhint" id="fh_n"></p>
           <input id="r_n" type="range" min="5" max="1000" step="1" aria-label="Number of trades">
           <div class="helptxt" id="h_n" hidden></div>
         </div>
@@ -1390,6 +1409,7 @@ html.noanim .gwc-p{transition:none}
     </div>
 
     <div class="col-out">
+      <div class="card handoff" id="handoff" role="region" aria-labelledby="ho-t" hidden></div>
       <div class="errnote inerr" id="play-err" role="alert" hidden></div>
       <div class="card" id="verdict-card"><button type="button" class="rdbadge" id="ready-badge" data-l="none"></button><div id="v-body" aria-live="polite"></div>
         <div class="fbstrip" id="fb-strip" hidden>
@@ -2994,6 +3014,9 @@ Object.assign(I18N.th,{"ro_jk_p": "เทรดเดอร์ที่อยู
 /* the chat's doors (its own words live in chat.js) */
 Object.assign(I18N.en,{chat_foot:"Chat with the shaman",fb_chat:"A question about trading risk? Ask in the chat ›"});
 Object.assign(I18N.th,{chat_foot:"คุยกับจารย์เหนียว",fb_chat:"มีคำถามเรื่องความเสี่ยงในการเทรด? ถามในแชตได้เลย ›"});
+/* Beginner labels (Dec 2026): plain name first, trading term in brackets; live hints; counts out of 100 */
+Object.assign(I18N.en,{"f_wr": "How often you win (win rate)", "f_rr": "How big your wins are (reward : risk)", "f_risk": "Risk per trade (% of your account)", "f_n": "How many trades these numbers come from", "u_rr": "×", "fh_wr": "= about {w} wins and {l} losses in every 10 trades.", "fh_rr": "Risk 100, and an average win makes {x} (RR 1:{rr}). At this size you break even if you win {be}% of trades.", "fh_risk": "= lose {x} of every 10,000 each time a trade hits its stop-loss.", "fh_risk_hi": "Above 5% a trade, a normal losing streak can cut the account in half. Most guides start beginners at 1%.", "fh_n_few": "{n} trades is very few: a result this short can easily be luck. Aim for 100 or more.", "fh_n_mid": "{n} trades: some luck is still possible. 100 or more gives a clearer picture.", "fh_n_ok": "{n} trades: enough to start seeing the long run.", "ft_chat": "from your chat", "ft_guess": "our guess, change it if yours is different", "tile_exp3": "Average result per trade, for every 100 you risk", "tile_blow3": "Out of 100 simulated runs, how many blow the account (fall to half) within {H} trades", "tile_dd3": "Typical worst drop from a high point (drawdown). In 5 out of 100 runs it was deeper than {x}%", "ho_t": "Filled in from your chat", "ho_p": "Check the numbers below. Change any of them and the result updates straight away.", "ho_wr": "Win rate {v}%", "ho_rr": "Wins {v}× the loss", "ho_risk": "Risk {v}% a trade", "ho_n": "{v} trades", "ho_guess": "our guess", "ho_in": "Check my numbers", "ho_tour": "Show me around (3 steps)", "ho_close": "Close", "tc_t1": "Your numbers", "tc_1": "These came from the chat. Each one has a plain example under it, worked out from your own number.", "tc_2": "Not quite right? Type a new number or drag the slider. Everything below updates as you go.", "tc_t2": "Your answer", "tc_3": "The top line says “{ok}”, “{warn}” or “{bad}”. The boxes show the average result per 100 risked, how many of 100 simulated runs blow the account, and the usual worst drop.", "tc_4": "Each thin line is one way your next trades could go with these numbers. Same plan, different luck. Tap the chat bar at the bottom any time to ask the shaman.", "tc_done": "Got it"});
+Object.assign(I18N.th,{"f_wr": "อัตราชนะ (Win rate)", "f_rr": "ไม้ที่ชนะได้กี่เท่าของที่เสี่ยง (RR)", "f_risk": "ความเสี่ยงต่อไม้ (% ของพอร์ต)", "f_n": "ตัวเลขนี้มาจากกี่ไม้", "u_rr": "เท่า", "fh_wr": "= ชนะราว {w} แพ้ {l} ในทุก 10 ไม้", "fh_rr": "เสี่ยง 100 ไม้ที่ชนะได้เฉลี่ย {x} (RR 1:{rr}) ที่ขนาดนี้ ชนะ {be}% ก็เท่าทุน", "fh_risk": "= เสีย {x} จากทุก 10,000 ทุกครั้งที่ไม้โดน SL", "fh_risk_hi": "เกิน 5% ต่อไม้ แพ้ติดกันธรรมดาก็ทำพอร์ตหายครึ่งได้ มือใหม่ส่วนใหญ่เริ่มที่ 1%", "fh_n_few": "{n} ไม้ยังน้อยมาก ผลสั้นๆ แบบนี้อาจเป็นแค่ดวง ควรมี 100 ไม้ขึ้นไป", "fh_n_mid": "{n} ไม้ ยังอาจมีดวงปนอยู่ 100 ไม้ขึ้นไปจะเห็นชัดกว่า", "fh_n_ok": "{n} ไม้ พอเริ่มเห็นภาพระยะยาวแล้ว", "ft_chat": "จากแชท", "ft_guess": "ค่าที่เราเดาไว้ แก้ได้ถ้าไม่ตรง", "tile_exp3": "ผลเฉลี่ยต่อไม้ ทุก 100 ที่เสี่ยง", "tile_blow3": "จาก 100 รอบจำลอง พอร์ตแตก (เหลือไม่ถึงครึ่ง) กี่รอบ ภายใน {H} ไม้", "tile_dd3": "Drawdown ปกติ (ย่อจากจุดสูงสุด) · 5 ใน 100 รอบ ย่อลึกกว่า {x}%", "ho_t": "ใส่ตัวเลขจากแชทให้แล้ว", "ho_p": "เช็กตัวเลขด้านล่างอีกที แก้ช่องไหนก็ได้ ผลจะเปลี่ยนทันที", "ho_wr": "ชนะ {v}%", "ho_rr": "ชนะได้ {v} เท่าของที่เสีย", "ho_risk": "เสี่ยง {v}% ต่อไม้", "ho_n": "{v} ไม้", "ho_guess": "ค่าที่เราเดา", "ho_in": "เช็กตัวเลขของฉัน", "ho_tour": "พาดูหน่อย (3 ขั้น)", "ho_close": "ปิด", "tc_t1": "ตัวเลขของคุณ", "tc_1": "ตัวเลขพวกนี้มาจากแชท ใต้แต่ละช่องมีตัวอย่างง่ายๆ ที่คิดจากตัวเลขของคุณเอง", "tc_2": "ยังไม่ตรง? พิมพ์ตัวเลขใหม่หรือเลื่อนแถบ ผลด้านล่างจะเปลี่ยนตามทันที", "tc_t2": "คำตอบของคุณ", "tc_3": "บรรทัดบนบอกว่า “{ok}”, “{warn}” หรือ “{bad}” กล่องด้านล่างคือ ผลเฉลี่ยต่อทุก 100 ที่เสี่ยง พอร์ตแตกกี่รอบจาก 100 รอบจำลอง และการย่อหนักสุดที่มักเจอ", "tc_4": "เส้นบางแต่ละเส้นคือหนึ่งทางที่ไม้ถัดไปอาจเป็นด้วยตัวเลขนี้ แผนเดิม ดวงต่างกัน แตะแถบแชทด้านล่างเพื่อถามจารย์เหนียวได้ทุกเมื่อ", "tc_done": "เข้าใจแล้ว"});
 function t(k,v){
   let s=I18N[LANG]&&I18N[LANG][k];if(s===undefined)s=I18N.en[k];
   if(s===undefined){MISSING.push(k);return k;}
@@ -3294,6 +3317,7 @@ function sentence(a){
 /* until all four numbers are the person's own, the result is labelled as an example */
 function exState(){const un=Object.keys(FIELDS).filter(k=>!touched[k]);return un.length===Object.keys(FIELDS).length?'all':un.length?'some':'';}
 function rangeNote(a){return a.E>0?(a.nNeeded?t('range_need',{n:a.n,x:a.nNeeded.toLocaleString('en-US')}):t('range_many',{n:a.n})):t('range_few',{n:a.n});}
+const blowOf100=p=>{const k=Math.round(p*100);return (p<0.005?'&lt;1':String(k))+'<small> / 100</small>';};
 const per100=E=>{const v=Math.round(E*100);return(v<0?MINUS:v>0?'+':'')+Math.abs(v);};
 function renderVerdict(){
   const a=A.flag?Object.assign({},A,{v:'bad'}):A,card=$('v-body'),wide=a.survHi-a.survLo>0.04,ex=exState();
@@ -3301,9 +3325,9 @@ function renderVerdict(){
   card.innerHTML=otBanner()+(ex?`<p class="exbadge"><span class="badge">${esc(t('ex_badge'))}</span> ${esc(ex==='all'?t('ex_res_all'):t('ex_res_some'))}</p>`:'')+`<div class="vrow">${SPR(a.v==='warn'&&a.ruinP<=0.05?'shaman_thinking':MOOD[a.v],2,'vsh')}<div class="vhead">${SPR(RISKS[a.v])}<h2>${esc(t('v_'+a.v))}</h2></div></div>
   <p class="vtext">${esc(sentence(a))}</p>
   <div class="tiles">
-    <div class="tile"><b class="num">${per100(a.E)}</b><span>${esc(t('tile_exp2',{R:rfmt(a.E)}))}</span></div>
-    <div class="tile"><b class="num">${blowFmt(a.ruinP)}</b><span>${esc(t('tile_blow',{H:a.H}))}</span></div>
-    <div class="tile"><b class="num">${Math.round(a.dd50*100)?MINUS:''}${Math.round(a.dd50*100)}%</b><span>${esc(t('tile_dd',{x:Math.round(a.dd95*100)}))}</span></div>
+    <div class="tile"><b class="num">${per100(a.E)}</b><span>${esc(t('tile_exp3'))}</span></div>
+    <div class="tile"><b class="num">${blowOf100(a.ruinP)}</b><span>${esc(t('tile_blow3',{H:a.H}))}</span></div>
+    <div class="tile"><b class="num">${Math.round(a.dd50*100)?MINUS:''}${Math.round(a.dd50*100)}%</b><span>${esc(t('tile_dd3',{x:Math.round(a.dd95*100)}))}</span></div>
   </div>
   ${wide?`<p class="small muted" style="margin:.7rem 0 0">${esc(rangeNote(a))}</p>`:''}`;
   const vb=$('vbar');vb.classList.toggle('isex',!!ex);vb.querySelector('.light').dataset.v=a.v;vb.querySelector('.light').textContent=ICON[a.v];
@@ -3411,7 +3435,23 @@ function renderDeeper(){
 function render(){
   if(document.documentElement.dataset.mode!=='play'&&!render.force)return;
   A=SFX.analyzeSimple(st,{sims:1000});A.flag=otHard();otRender();
-  renderVerdict();renderFan();renderWhy();renderFix();renderDeeper();renderErr();kidFill();}
+  renderVerdict();renderFan();renderWhy();renderFix();renderDeeper();renderErr();kidFill();hintFill();hoRender();}
+/* always-visible plain hints under each input, worked out from the current numbers */
+const nf=(x,d)=>(+x.toFixed(d==null?1:d)).toLocaleString(LANG==='th'?'th-TH':'en-US');
+let HO=null;
+function ftag(k){if(!HO||!HO.keys.includes(k))return'';const g=HO.guess.includes(k);return`<span class="ftag${g?' guess':''}">${esc(t(g?'ft_guess':'ft_chat'))}</span>`;}
+function hintFill(){
+  const w=st.wr/10,be=100/(1+st.rr),n=Math.round(st.n);
+  $('fh_wr').innerHTML=ftag('wr')+esc(t('fh_wr',{w:nf(w),l:nf(10-w)}));
+  $('fh_rr').innerHTML=ftag('rr')+esc(t('fh_rr',{x:nf(st.rr*100,0),rr:nf(st.rr,2),be:nf(be,0)}));
+  $('fh_risk').innerHTML=ftag('risk')+esc(t('fh_risk',{x:nf(st.risk*100,0)}))+(st.risk>5?`<span class="fwarn">${esc(t('fh_risk_hi'))}</span>`:'');
+  $('fh_n').innerHTML=ftag('n')+esc(t(n<30?'fh_n_few':n<100?'fh_n_mid':'fh_n_ok',{n:nf(n,0)}));}
+function hoRender(){
+  const b=$('handoff');if(!HO){b.hidden=true;b.innerHTML='';return;}
+  const v=(k)=>k==='rr'?nf(st.rr,2):nf(st[k],k==='n'?0:2);
+  b.innerHTML=`<button type="button" class="hox" data-ho="x" aria-label="${esc(t('ho_close'))}">×</button><h2 id="ho-t">${esc(t('ho_t'))}</h2><ul>${HO.keys.map(k=>`<li${HO.guess.includes(k)?' class="guess"':''}>${esc(t('ho_'+k,{v:v(k)}))}${HO.guess.includes(k)?' · '+esc(t('ho_guess')):''}</li>`).join('')}</ul><p>${esc(t('ho_p'))}</p><div class="horow"><button type="button" class="btn" data-ho="in">${esc(t('ho_in'))}</button><button type="button" class="btn alt" data-ho="tour">${esc(t('ho_tour'))}</button></div>`;
+  b.hidden=false;}
+function handoff(keys,guess){HO=keys&&keys.length?{keys:keys.slice(),guess:(guess||[]).filter(k=>keys.includes(k))}:null;hintFill();hoRender();}
 const KID={wr:'\ud83c\udfaf',rr:'\ud83c\udf6c',risk:'\ud83c\udf70',n:'\ud83d\udd01'};
 let kcur=null;
 function kidBody(k){return`<p>${esc(t('kid_'+k+(OT.on&&k==='n'?'_ot':'')))}</p>`+(OT.on?`<p class="tex"><b>${esc(t('ot_ask'))}</b> ${esc(t('ot_q_'+k))}</p>`:`<p class="tex"><b>${esc(t('tip_ex'))}</b> ${esc(t('kid_'+k+'_e'))}</p>`);}
@@ -3529,13 +3569,18 @@ function init(){
     if(w>0&&l>0){setField('rr',w/l,true);o.textContent=t('rc_out',{x:st.rr});}else o.textContent='';};
   $('a_win').addEventListener('input',rc);$('a_loss').addEventListener('input',rc);
   $('v-body').addEventListener('click',e=>{const b=e.target.closest('[data-otx]');if(b&&window.__jnExpert)window.__jnExpert(b.dataset.otx);});
+  $('handoff').addEventListener('click',e=>{const b=e.target.closest('[data-ho]');if(!b)return;const a=b.dataset.ho;
+    if(a==='x'){HO=null;hoRender();hintFill();const v=$('verdict-card');const h=v&&v.querySelector('h2');if(h){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true});}}
+    else if(a==='in'){const f=document.querySelector('#inputs [data-f=wr]'),vb=$('vbar'),off=vb&&vb.offsetHeight&&getComputedStyle(vb).display!=='none'?vb.offsetHeight+24:16;window.scrollTo({top:Math.max(0,scrollY+f.getBoundingClientRect().top-off),behavior:'auto'});const h=$('fh_wr');h.tabIndex=-1;h.focus({preventScroll:true});}
+    else if(a==='tour'&&window.TOUR_START)window.TOUR_START('chat');});
+  ['wr','rr','risk','n'].forEach(k=>{const drop=()=>{if(HO&&HO.keys.includes(k)){HO.guess=HO.guess.filter(x=>x!==k);hintFill();}};$('n_'+k).addEventListener('input',drop);$('r_'+k).addEventListener('input',drop);});
   document.querySelectorAll('#play .help').forEach(b=>b.addEventListener('click',()=>{const el=$('h_'+b.dataset.help);el.hidden=!el.hidden;kidHide();}));
-  let ktouch=false;
+  let ktouch=false;addEventListener('pointerdown',e=>{ktouch=e.pointerType==='touch';},true);
   document.querySelectorAll('#inputs .field').forEach(f=>{
     f.addEventListener('pointerdown',e=>{ktouch=e.pointerType==='touch';},true);
     f.addEventListener('mouseenter',()=>{if(!ktouch)kidShow(f);});
     f.addEventListener('mouseleave',()=>{if(ktouch)return;const a=document.activeElement;if(a&&f.contains(a))return;kidHide();});
-    f.addEventListener('focusin',e=>{if(e.target.classList.contains('help'))return;kidShow(f);});
+    f.addEventListener('focusin',e=>{if(e.target.classList.contains('help')||e.target.classList.contains('fhint'))return;kidShow(f);});
     f.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!(a&&f.contains(a))&&!(f.matches(':hover')&&!ktouch))kidHide();},0);});});
   addEventListener('scroll',()=>{if(kcur)kidShow(kcur);},{passive:true});addEventListener('resize',()=>{if(kcur)kidShow(kcur);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')kidHide();});
@@ -3554,7 +3599,7 @@ function init(){
   if('IntersectionObserver' in window){const vb=$('vbar');new IntersectionObserver(es=>{es.forEach(e=>vb.classList.toggle('away',e.isIntersecting));},{threshold:0.2}).observe($('verdict-card'));}
   $('play-unset').addEventListener('click',e=>{const b=e.target.closest('[data-unset-go]');if(!b)return;const el=$('n_'+b.dataset.unsetGo);el.scrollIntoView({block:'center',behavior:'smooth'});el.focus({preventScroll:true});const h=$('h_'+b.dataset.unsetGo);if(h)h.hidden=false;});
 }
-return{init,render,readHash,shareURL,ot:()=>OT,setOther:on=>{if(OT.on!==on)otSet({on});},syncInputs,setState,renderUnset,mdReport,touched:()=>Object.assign({},touched),state:()=>st,isExample:()=>example,analysis:()=>A};
+return{init,render,readHash,shareURL,ot:()=>OT,setOther:on=>{if(OT.on!==on)otSet({on});},syncInputs,setState,renderUnset,mdReport,touched:()=>Object.assign({},touched),handoff,state:()=>st,isExample:()=>example,analysis:()=>A};
 })();
 </script>
 
@@ -4638,6 +4683,11 @@ const STOPS=[
   {el:'save-card',t:'save_title',s:['tu_s_1']},
   {el:'ready-card',t:'tu_r_t',s:['tu_r_1']},
   {el:'seg-mode',t:'tu_m_t',s:['tu_m_1','tu_m_2']}];
+const MINI=[
+  {el:'fld_wr',t:'tc_t1',s:['tc_1','tc_2']},
+  {el:'verdict-card',t:'tc_t2',s:['tc_3']},
+  {el:'fan-card',t:'tu_f_t',s:['tc_4']}];
+let ST=STOPS,doneK='tu_done';
 const box=$('tour'),hole=$('tour-hole'),blk=[...document.querySelectorAll('.tblk')];
 let on=false,si=0,sl=0,raf=0,back=null,demo='';
 /* the help slide shows the help for real: on a mouse, the Win rate popup opens; on touch, the ? buttons pulse */
@@ -4647,7 +4697,7 @@ function demoSet(k){if(k===demo)return;const f=document.querySelector('#inputs [
   if(k==='h'&&f)f.dispatchEvent(new MouseEvent('mouseenter'));if(k==='t')i.classList.add('tping');}
 const calm=()=>root.classList.contains('noanim')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const busy=()=>!$('gate').hidden||!$('pitch').hidden||!$('ready').hidden||!$('scope').hidden;
-const tgt=()=>$(STOPS[si].el);
+const tgt=()=>$(ST[si].el);
 function place(){
   const e=tgt();if(!e||!on)return;const r=e.getBoundingClientRect(),vh=innerHeight,vw=document.documentElement.clientWidth,pad=8,BW=460;
   /* wide screens: the bubble sits beside the section when there is room; otherwise it docks at the bottom */
@@ -4663,21 +4713,21 @@ function loop(){place();raf=on?requestAnimationFrame(loop):0;}
 function scrollTo_(){const e=tgt();if(!e)return;const vb=$('vbar'),off=vb&&vb.offsetHeight&&getComputedStyle(vb).display!=='none'?vb.offsetHeight+24:16;
   const y=Math.max(0,scrollY+e.getBoundingClientRect().top-off);window.scrollTo({top:e.id==='seg-mode'?0:y,behavior:calm()?'auto':'smooth'});}
 function render(anim){
-  const st=STOPS[si],last=si===STOPS.length-1&&sl===st.s.length-1;
-  $('tour-k').textContent=t('tu_kick',{i:si+1,n:STOPS.length});
+  const st=ST[si],last=si===ST.length-1&&sl===st.s.length-1;
+  $('tour-k').textContent=t('tu_kick',{i:si+1,n:ST.length});
   $('tour-t').textContent=t(st.t,{H:''}).trim();
   const hk=st.s[sl]==='tu_in_3'&&hov()?'tu_in_3h':st.s[sl];demoSet(st.s[sl]==='tu_in_3'?(hov()?'h':'t'):'');
   const p=$('tour-p');p.textContent=t(hk,{ok:t('v_ok'),warn:t('v_warn'),bad:t('v_bad')});if(anim)replay(p,'in');
   /* one group per section, one small bar per slide: every Next fills a bar */
-  $('tour-steps').innerHTML=STOPS.map((x,i)=>`<b>${x.s.map((_,j)=>`<i class="${i<si||(i===si&&j<sl)?'done':i===si&&j===sl?'now':''}"></i>`).join('')}</b>`).join('');
+  $('tour-steps').innerHTML=ST.map((x,i)=>`<b>${x.s.map((_,j)=>`<i class="${i<si||(i===si&&j<sl)?'done':i===si&&j===sl?'now':''}"></i>`).join('')}</b>`).join('');
   const pv=$('tour-prev');pv.textContent='‹';pv.setAttribute('aria-label',t('tu_prev'));pv.disabled=si===0&&sl===0;
-  const nx=$('tour-next');nx.textContent=last?t('tu_done'):'›';nx.setAttribute('aria-label',last?t('tu_done'):t('tu_next'));
+  const nx=$('tour-next');nx.textContent=last?t(doneK):'›';nx.setAttribute('aria-label',last?t(doneK):t('tu_next'));
   const sk=$('tour-skip');sk.textContent=t('tu_skip');sk.style.visibility=last?'hidden':'';}
-function go(d){const st=STOPS[si];let n=sl+d,s2=si;
-  if(n>=st.s.length){s2=si+1;n=0;}else if(n<0){s2=si-1;if(s2<0)return;n=STOPS[s2].s.length-1;}
-  if(s2>=STOPS.length){end(true);return;}
+function go(d){const st=ST[si];let n=sl+d,s2=si;
+  if(n>=st.s.length){s2=si+1;n=0;}else if(n<0){s2=si-1;if(s2<0)return;n=ST[s2].s.length-1;}
+  if(s2>=ST.length){end(true);return;}
   const moved=s2!==si;si=s2;sl=n;render(true);if(moved){replay(box,'in');scrollTo_();}}
-function start(){if(on||root.dataset.mode!=='play'||busy())return;on=true;si=0;sl=0;back=document.activeElement;
+function start(kind){if(on||root.dataset.mode!=='play'||busy())return;ST=kind==='chat'?MINI:STOPS;doneK=kind==='chat'?'tc_done':'tu_done';on=true;si=0;sl=0;back=document.activeElement;
   [hole,box,...blk].forEach(x=>x.hidden=false);render(false);replay(box,'in');scrollTo_();loop();$('tour-t').focus({preventScroll:true});}
 function end(finish){if(!on)return;on=false;demoSet('');cancelAnimationFrame(raf);[hole,box,...blk].forEach(x=>x.hidden=true);box.removeAttribute('style');store.set('jn_tour','1');
   if(finish&&root.dataset.mode==='play'){const i=$('inputs');window.scrollTo({top:Math.max(0,scrollY+i.getBoundingClientRect().top-16),behavior:calm()?'auto':'smooth'});const f=$('n_wr');if(f)f.focus({preventScroll:true});}
@@ -4685,6 +4735,7 @@ function end(finish){if(!on)return;on=false;demoSet('');cancelAnimationFrame(raf
 $('tour-next').addEventListener('click',()=>go(1));$('tour-prev').addEventListener('click',()=>go(-1));
 $('tour-skip').addEventListener('click',()=>end(false));
 $('tour-again').addEventListener('click',()=>{window.scrollTo(0,0);start();});
+window.TOUR_START=k=>start(k);
 box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();end(false);}else if(e.key==='ArrowRight'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();go(-1);}});
 return{maybe(){if(store.get('jn_tour')||on)return;setTimeout(()=>{if(!store.get('jn_tour'))start();},400);},start,end,lang(){if(on)render(false);},get on(){return on;}};
 })();
@@ -4695,7 +4746,7 @@ setLang(lang,false);
 setDtab(store.get('jn_dtab'),false);
 if(mode==='desk')loadDesk().then(()=>{if(root.dataset.mode==='desk')DESK.analyze();}).catch(()=>{});else PLAY.render();
 /* the start-up popup runs once; after that, people go straight to their numbers (the footer link runs it again) */
-const CHAT_V='b2fab402';let chatBoot=null;
+const CHAT_V='d3859ae6';let chatBoot=null;
 {let g=null;try{g=JSON.parse(store.get('jn_gate')||'null');}catch(e){}
   const yn=v=>v==='yes'||v==='no';
   const done=!!(g&&(g.has==='no'||yn(g.bt)&&yn(g.ft)));

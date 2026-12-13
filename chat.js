@@ -1138,8 +1138,8 @@ function propDone(sl){sayFn(()=>{
   const lo=r2(Math.max(0.25,risk/2)),hi=r2(Math.min(10,risk*2));
   return[out,[C('p_lo','go:prop_lo',{p:{r:lo+'%'}})].concat(hi>risk?[C('p_hi','go:prop_hi',{p:{r:hi+'%'}})]:[]).concat([C('p_go','go:prop',{main:1}),C('card:propbiz','card:propbiz',{x:LG()==='th'?'ทำไมคนส่วนใหญ่สอบตก':'Why most traders fail'}),C('m_menu','menu')])];});}
 const GO={
-  claim:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
-  claim_lo:()=>LAST&&toCalc({wr:LAST.lo,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true),
+  claim:()=>LAST&&toCalc({wr:LAST.wr,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true,['risk']),
+  claim_lo:()=>LAST&&toCalc({wr:LAST.lo,rr:LAST.rr,risk:1,n:Math.min(1000,Math.max(5,LAST.n))},{wr:1,rr:1,risk:1,n:1},true,['risk']),
   blow:()=>LAST&&toCalc({risk:LAST.rp},{risk:1},false),
   safe:()=>{if(!LAST||!LAST.safe)return;const l=LAST.safe;push('b',dual(()=>P(L('b_safe',{lot:l>=0.01?num(Math.floor(l*100)/100):'0.01'}))));setChips([C('b_go','go:blow',{main:1}),C('m_menu','menu')]);},
   grid:()=>toExpert('grid',LAST&&LAST.lot),nostop:()=>toExpert('nostop',LAST&&LAST.lot),
@@ -1155,12 +1155,14 @@ const GO={
 /* ================= hand-offs ================= */
 function hideGate(){const g=$('gate');if(g&&!g.hidden&&A.closeGateQuiet)A.closeGateQuiet();}
 function snapNow(){try{const s=A.PLAY.state(),a=A.PLAY.analysis();return{wr:s.wr,rr:s.rr,risk:s.risk,n:s.n,ruin:a?a.ruinP:null};}catch(e){return null;}}
-function toCalc(vals,touched,other){
+function toCalc(vals,touched,other,guess){
   hideGate();if(root.dataset.mode!=='play')A.setMode('play',true);
   if(vals){if(other!==null&&other!==undefined)A.PLAY.setOther(!!other);A.PLAY.setState(vals,touched);}
+  /* say what came from the chat, and which values were only a guess */
+  if(A.PLAY.handoff)A.PLAY.handoff(vals?Object.keys(vals):null,guess);
   A.PLAY.render();fold(true);setChips([C('f_check','go:check',{main:1}),C('m_menu','menu')]);
   setTimeout(()=>{S.snap=snapNow();save();barText();
-    const h=$('verdict-card')||$('inputs');if(h){h.scrollIntoView({block:'start',behavior:'auto'});const t=h.querySelector('h2,h3')||h;if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus({preventScroll:true});}
+    const ho=$('handoff'),h=(ho&&!ho.hidden&&ho)||$('verdict-card')||$('inputs');if(h){h.scrollIntoView({block:'start',behavior:'auto'});const t=h.querySelector('h2,h3')||h;if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus({preventScroll:true});}
     setTimeout(()=>status(L('folded')),400);},120);}
 function toExpert(type,lot){
   hideGate();fold(true);
