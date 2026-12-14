@@ -51,14 +51,10 @@ test('landing language switch is remembered for the app', async ({ page }) => {
   await expect(page.locator('.hero a[data-app]')).toHaveAttribute('href', './#l=th');
 });
 
-test('front door: a first visit to the bare address shows the landing page, once', async ({ page }) => {
-  await page.goto('/');
-  await expect(page).toHaveURL(/\/landing\.html$/);
-  await expect(page.locator('h1')).toBeVisible();
-  // the landing page is remembered, so the bare address now opens the app
+test('front door: a first visit to the bare address opens the chat, not the landing page', async ({ page }) => {
   await page.goto('/');
   await expect(page).not.toHaveURL(/landing/);
-  await expect(page.locator('#gate, .gate').first()).toBeAttached();
+  await expect(page.locator('#chat')).toHaveAttribute('data-st', 'full');
 });
 
 test('front door: shared links and returning visitors go straight to the app', async ({ page }) => {

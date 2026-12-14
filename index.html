@@ -4,17 +4,6 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://cdn.jsdelivr.net https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>
-/* front door: a first-time visitor who types the bare address sees the landing page first.
-   Never for shared links (they carry a #hash), returning visitors (anything saved by the app or the landing page),
-   people coming from another page of this site, or the file:// copy. */
-(function(){try{
-  if(location.hash||!/^https?:$/.test(location.protocol))return;
-  if(document.referrer&&new URL(document.referrer).origin===location.origin)return;
-  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(jn_|sfx_)/.test(k))return;}
-  location.replace('landing.html'+location.search);
-}catch(e){}})();
-</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jarn Neow – Will your strategy survive?</title>
 <meta name="description" content="A free risk-management calculator for forex traders: does your strategy have an edge, and will your account survive it?">
