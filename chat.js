@@ -38,7 +38,7 @@ const usd=x=>'$'+(+x).toLocaleString('en-US',{maximumFractionDigits:x<10?2:0});
 const T={en:{
   aria:'Chat with Jarn Neow',who:'Jarn Neow',role:'Scripted guide · not AI',app:'Open app',app_l:'Open the full app',
   min:'Fold chat',log:'Conversation',chips:'Suggested replies',in_l:'Type a message',in_ph:'Type your story…',send:'Send',
-  foot:'Education only, not investment advice. Chats stay on this device.',clear:'Clear chat',cleared:'Chat cleared.',new_c:'New chat',newed:'New chat started.',undo:'Bring back the old chat',
+  foot:'Education only, not investment advice. Chats stay on this device.',clear:'Clear chat',cleared:'Chat cleared.',new_c:'New chat',newed:'New chat started.',undo:'Bring back the old chat',more_c:'More ({n}) ▾',
   bar:'Talk to Jarn Neow',bar_res:'Blow-up risk {r} · talk to Jarn Neow',bar_x:'Expand chat',typing:'Jarn Neow is typing',
   folded:'Calculator opened with your numbers. The chat is folded into a bar at the bottom.',sn:'Show numbers',
   hi:'Hey. I\'m Jarn Neow, spirit doctor for dying trading accounts. I\'m a scripted guide, not AI and not a human: I know risk and survival, not where price goes next.',
@@ -166,7 +166,7 @@ const T={en:{
   },th:{
   aria:'แชตกับจารย์เหนียว',who:'จารย์เหนียว',role:'ไกด์ตามสคริปต์ · ไม่ใช่ AI',app:'เปิดแอป',app_l:'เปิดแอปเต็ม',
   min:'ย่อแชต',log:'บทสนทนา',chips:'คำตอบที่แนะนำ',in_l:'พิมพ์ข้อความ',in_ph:'เล่ามาได้เลย…',send:'ส่ง',
-  foot:'เพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน แชตเก็บไว้ในเครื่องนี้เท่านั้น',clear:'ล้างแชต',cleared:'ล้างแชตแล้ว',new_c:'เริ่มแชตใหม่',newed:'เริ่มแชตใหม่แล้ว',undo:'เอาแชตเก่ากลับมา',
+  foot:'เพื่อการเรียนรู้ ไม่ใช่คำแนะนำการลงทุน แชตเก็บไว้ในเครื่องนี้เท่านั้น',clear:'ล้างแชต',cleared:'ล้างแชตแล้ว',new_c:'เริ่มแชตใหม่',newed:'เริ่มแชตใหม่แล้ว',undo:'เอาแชตเก่ากลับมา',more_c:'ดูเพิ่ม ({n}) ▾',
   bar:'คุยกับจารย์เหนียว',bar_res:'โอกาสพอร์ตแตก {r} · คุยกับจารย์เหนียว',bar_x:'ขยายแชต',typing:'จารย์เหนียวกำลังพิมพ์',
   folded:'เปิดเครื่องคำนวณพร้อมตัวเลขของเจ้าแล้ว แชตย่อเป็นแถบอยู่ด้านล่าง',sn:'ดูตัวเลข',
   hi:'ว่าไง ข้าคือจารย์เหนียว หมอผีประจำพอร์ตแตก ข้าเป็นไกด์ตามสคริปต์ ไม่ใช่ AI และไม่ใช่คน ข้ารู้เรื่องความเสี่ยงกับการรอด แต่ไม่รู้ว่าราคาจะไปทางไหน',
@@ -696,8 +696,9 @@ html.noanim #chat *{animation:none!important;transition:none!important}
 .cx-num summary{cursor:pointer;font-size:.84rem;text-decoration:underline;margin-top:.3rem;width:fit-content}
 .cx-num table{border-collapse:collapse;font-size:.84rem;margin-top:.3rem}
 .cx-num th,.cx-num td{text-align:left;padding:.1rem .8rem .1rem 0;font-weight:400}.cx-num td{font-weight:700}
-.cx-ch:empty{padding:0}.cx-ch{display:flex;flex-wrap:wrap;gap:.45rem;padding:.45rem var(--gut) .3rem;max-height:42%;overflow-y:auto}
-.cx-chip{min-height:44px;padding:.4rem .95rem;border-radius:999px;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem/1.25 var(--font);cursor:pointer;box-shadow:0 3px 0 var(--line);text-align:left;max-width:100%}
+.cx-ch:empty{padding:0}.cx-ch{display:flex;flex-wrap:wrap;gap:.4rem;padding:.4rem var(--gut) .3rem;max-height:36%;overflow-y:auto}
+.cx-chip{min-height:44px;padding:.35rem .9rem;border-radius:999px;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem/1.25 var(--font);cursor:pointer;box-shadow:0 3px 0 var(--line);text-align:left;max-width:100%}
+.cx-chip.more{background:transparent;border-style:dashed;box-shadow:none;color:var(--onbg,var(--ink))}
 .cx-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .cx-chip.main{background:var(--p3,var(--accent));color:var(--ink)}
 html[data-mode=desk] .cx-chip{border-radius:2px;box-shadow:none;border-color:var(--line)}
@@ -806,14 +807,20 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* a chip is {l: words key or literal text, v: what it does}; labels are looked up on each paint, so a language switch relabels them */
 const C=(l,v,o)=>Object.assign({l,v},o||{});
 function chipLabel(c){return c.x?(typeof c.x==='object'?c.x[LG()]:c.x):c.p?L(c.l,c.p):L(c.l);}
-function setChips(list){S.chips=list;save();renderChips(true);}
+/* long lists fold: the first FOLD_SHOW chips and a "More" chip, so the conversation keeps most of the screen */
+const FOLD_SHOW=4;let chipsOpen=false;
+function setChips(list){S.chips=list;chipsOpen=false;save();renderChips(true);}
 let holdFocus=false;
 function renderChips(fresh){
   const had=chipsEl.contains(document.activeElement)||(holdFocus&&document.activeElement===sc);
-  chipsEl.innerHTML=S.chips.map((c,i)=>`<button type="button" class="cx-chip${c.main?' main':''}" data-i="${i}">${esc(chipLabel(c))}</button>`).join('');
+  const fold=!chipsOpen&&S.chips.length>FOLD_SHOW+1,shown=fold?S.chips.slice(0,FOLD_SHOW):S.chips;
+  chipsEl.innerHTML=shown.map((c,i)=>`<button type="button" class="cx-chip${c.main?' main':''}" data-i="${i}">${esc(chipLabel(c))}</button>`).join('')
+    +(fold?`<button type="button" class="cx-chip more" data-more aria-expanded="false">${esc(L('more_c',{n:S.chips.length-FOLD_SHOW}))}</button>`:'');
   chipsEl.hidden=!S.chips.length;
   if(fresh&&had){const f=chipsEl.querySelector('button');if(f){f.focus({preventScroll:true});holdFocus=false;}else{sc.focus({preventScroll:true});holdFocus=true;}}}
-chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)return;const c=S.chips[+b.dataset.i];if(!c)return;
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)return;
+  if(b.hasAttribute('data-more')){chipsOpen=true;renderChips(false);const f=chipsEl.querySelectorAll('.cx-chip')[FOLD_SHOW];if(f)f.focus({preventScroll:true});return;}
+  const c=S.chips[+b.dataset.i];if(!c)return;
   if(c.v==='undo'){undoChat();return;}
   push('u',dual(()=>P(chipLabel(c))));act(c.v,true,c.px);});
 

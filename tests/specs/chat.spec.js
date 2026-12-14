@@ -12,6 +12,8 @@ async function fresh(page, lang = 'en') {
 }
 const lastBot = page => page.locator('#cx-log .cx-bot').last();
 const chip = (page, text) => page.locator('#cx-ch .cx-chip', { hasText: text }).first();
+// long chip lists fold behind a "More" chip; this opens it when it is there
+const moreChips = async page => { const m = page.locator('#cx-ch [data-more]'); if (await m.count()) await m.click(); };
 async function say(page, text) { await page.fill('#cx-q', text); await page.press('#cx-q', 'Enter'); }
 
 test('first visit opens the chat; the app behind it is inert', async ({ page }) => {
@@ -22,7 +24,11 @@ test('first visit opens the chat; the app behind it is inert', async ({ page }) 
   await expect(lastBot(page)).toContainText('scripted guide', { ignoreCase: true }).catch(async () => {
     await expect(page.locator('#cx-log')).toContainText('not AI');
   });
+  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(5);
+  await expect(page.locator('#cx-ch [data-more]')).toHaveText(/More \(2\)/);
+  await page.click('#cx-ch [data-more]');
   await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(6);
+  await expect(page.locator('#cx-ch .cx-chip').nth(4)).toBeFocused();
   expect(await page.evaluate(() => document.querySelector('main').hasAttribute('inert'))).toBe(true);
   await expectNoSideScroll(page);
   await expectAccessible(page, { include: '#chat' });
@@ -137,7 +143,8 @@ test('New chat starts over mid-check, the old chat can be brought back, and a re
   await page.waitForFunction(() => window.JNChat && JNChat.state() === 'full');
   await expect(page.locator('#cx-log .cx-me')).toHaveCount(0);
   await expect(page.locator('#cx-ch .cx-chip', { hasText: 'Bring back' })).toHaveCount(0);
-  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(6);
+  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(5);
+  await expect(page.locator('#cx-ch [data-more]')).toHaveText(/More \(2\)/);
   await page.evaluate(() => window.__sfx.setLang('th', false));
   await expect(page.locator('#cx-new')).toHaveAttribute('aria-label', 'เริ่มแชตใหม่');
   await expectNoSideScroll(page);
@@ -149,10 +156,12 @@ test('small talk gets a short friendly answer, and inside a check the question c
   await fresh(page);
   await say(page, 'good morning how r u to day?');
   await expect(lastBot(page)).toContainText('Good morning! Doing well');
-  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(6);
+  await expect(page.locator('#cx-ch .cx-chip')).toHaveCount(5);
+  await expect(page.locator('#cx-ch [data-more]')).toHaveText(/More \(2\)/);
   await say(page, 'are you a bot?');
   await expect(lastBot(page)).toContainText('not AI and not a person');
   await say(page, 'you are useless');
+  await moreChips(page);
   await expect(chip(page, 'maker')).toBeVisible();
   await say(page, 'hi i blew my account');
   await expect(lastBot(page)).toContainText('How much was in the account');
@@ -247,6 +256,7 @@ test('Open app leads to the original start-up questions; the next visit opens th
 test('after a hand-off the next visit lands on the calculator with the chat folded', async ({ page }) => {
   const e = watchErrors(page);
   await fresh(page);
+  await moreChips(page);
   await chip(page, 'calculator').click();
   await expect.poll(() => page.evaluate(() => JNChat.state())).toMatch(/bar|side/);
   await page.reload();
