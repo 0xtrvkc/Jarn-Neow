@@ -4739,10 +4739,13 @@ const CHAT_V='40b3f348';let chatBoot=null;
 {let g=null;try{g=JSON.parse(store.get('jn_gate')||'null');}catch(e){}
   const yn=v=>v==='yes'||v==='no';
   const done=!!(g&&(g.has==='no'||yn(g.bt)&&yn(g.ft)));
-  /* the chat is the front door for new visitors; returning visitors land where they left (jn_home: chat, calc or app).
-     Shared links (numbers or a mode in the address) always open the app, with the chat folded if it was in use. */
-  const home=store.get('jn_home'),hs=location.hash.replace(/^#/,''),shared=/(^|&)(w|r|k|n|m|o)=/.test(hs)||hs==='pitch'||hs==='feedback';
-  chatBoot=shared?(home==='chat'||home==='calc'?'bar':null):home==='chat'||(!home&&!done)?'full':home==='calc'?'bar':null;
+  /* the chat is the front door: opening the site always lands in the chat, on phones and desktops alike.
+     A reload or Back/Forward keeps the place (jn_home: chat, calc or app). Shared links (numbers or a mode in the
+     address) and #app open the app, with the chat folded if it was in use. */
+  const home=store.get('jn_home'),hs=location.hash.replace(/^#/,''),shared=/(^|&)(w|r|k|n|m|o)=/.test(hs)||/(^|&)app(&|$)/.test(hs)||hs==='pitch'||hs==='feedback';
+  let nav='navigate';try{nav=performance.getEntriesByType('navigation')[0].type||nav;}catch(e){}
+  const stay=nav==='reload'||nav==='back_forward';
+  chatBoot=shared?(home==='chat'||home==='calc'?'bar':null):!stay||home==='chat'||(!home&&!done)?'full':home==='calc'?'bar':null;
   if(done){answers.has=g.has==='no'?'no':'yes';answers.own=yn(g.own)?g.own:'yes';answers.bt=yn(g.bt)?g.bt:null;answers.ft=yn(g.ft)?g.ft:null;window.__sfxGate=gateKey();gate.hidden=true;document.body.classList.remove('locked');syncInert();flagRender();if(mode!=='desk'){PLAY.render();if(!chatBoot)TOUR.maybe();}}
   else if(chatBoot){gate.hidden=true;document.body.classList.remove('locked');syncInert();if(chatBoot==='full')root.classList.add('chat-wait');}
   else openGate(true);}

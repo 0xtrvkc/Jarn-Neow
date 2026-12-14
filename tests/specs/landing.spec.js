@@ -74,3 +74,17 @@ test('the app footer links to the landing page in the current language', async (
   await a.evaluate(el => el.click());
   await expect(page).toHaveURL(/landing\.html\?lang=th$/);
 });
+
+test('front door: a returning visitor who left on the calculator still opens in the chat; a reload stays put', async ({ page }) => {
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('jn_home', 'app'); localStorage.setItem('jn_app_seen', '1'); localStorage.setItem('jn_tour', '1'); } } catch (e) {} });
+  await page.goto('/');
+  await page.waitForFunction(() => window.JNChat);
+  expect(await page.evaluate(() => JNChat.state())).toBe('full');
+  await page.evaluate(() => localStorage.setItem('jn_home', 'app'));
+  await page.reload();
+  await page.waitForFunction(() => window.JNChat);
+  expect(await page.evaluate(() => JNChat.state())).toBe('off');
+  await page.goto('/#app');
+  await page.waitForFunction(() => window.JNChat);
+  expect(await page.evaluate(() => JNChat.state())).toBe('off');
+});

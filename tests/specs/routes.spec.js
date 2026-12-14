@@ -1,5 +1,5 @@
 // Every start-up route, answered like a beginner, clicked through every lesson to the results.
-// (jn_home=app skips the chat front door: these tests are about the start-up questions.)
+// (#app skips the chat front door: these tests are about the start-up questions.)
 // Checks: no errors, every lesson screen fits without scrolling (phones), the route ends on the results page.
 const { test, expect } = require('@playwright/test');
 const { watchErrors } = require('./helpers');
@@ -13,7 +13,7 @@ for (const lang of ['en', 'th']) for (const [name, ans] of Object.entries(ROUTES
     test.skip(info.project.name === 'phone', 'phone-se covers the tighter phone screen');
     const e = watchErrors(page);
     await page.addInitScript(() => { try { localStorage.setItem('jn_tour', '1'); localStorage.setItem('jn_anim', '0'); localStorage.setItem('jn_home', 'app'); } catch (x) {} });
-    await page.goto(`/#l=${lang}`);
+    await page.goto(`/#l=${lang}&app`);
     await expect(page.locator('#gate')).toBeVisible();
     for (const k of ['help', 'go']) {
       const b = page.locator(`#gate-intro [data-ro=${k}]`);
