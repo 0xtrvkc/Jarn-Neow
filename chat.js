@@ -296,7 +296,7 @@ const CARDS=[
   en:'A win rate alone says nothing. What matters is win rate together with how big the wins are next to the losses (R:R). 90% wins at 1:10 loses money; 35% wins at 3:1 makes money.',
   th:'วินเรทอย่างเดียวไม่บอกอะไรเลย ต้องดูคู่กับว่าตอนชนะได้มากแค่ไหนเทียบกับตอนแพ้ (R:R) ชนะ 90% แต่ได้ 1 เสีย 10 ก็ขาดทุน ชนะ 35% แต่ได้ 3 เสีย 1 กลับกำไร',
   c:['f:claim','card:rr']},
- {id:'rr',k:['r:r','rr','risk reward','risk:reward','reward to risk','risk to reward','อาร์อาร์','กำไรต่อขาดทุน'],w:['reward','ratio'],
+ {id:'rr',k:['ได้นิดเดียว','เสียทีเยอะ','กำไรน้อยขาดทุนเยอะ','small wins big losses','win small lose big','r:r','rr','risk reward','risk:reward','reward to risk','risk to reward','อาร์อาร์','กำไรต่อขาดทุน'],w:['reward','ratio'],
   en:'R:R compares your average win with your average loss. Break-even win rate = 1 ÷ (1 + R:R): at 2:1 you need 33%, at 1:1 you need 50%, at 1:2 you need 67%.',
   th:'R:R คือกำไรเฉลี่ยเทียบกับขาดทุนเฉลี่ย วินเรทเท่าทุน = 1 ÷ (1 + R:R) ที่ 2:1 ต้องชนะ 33% ที่ 1:1 ต้องชนะ 50% ที่ 1:2 ต้องชนะ 67%',
   c:['f:claim','card:edge']},
@@ -316,11 +316,11 @@ const CARDS=[
   en:'Risk of ruin is the chance that a run of losses takes the account below the point you can recover from. It depends on risk per trade far more than on win rate. The calculator simulates 10,000 futures to estimate it.',
   th:'Risk of ruin คือโอกาสที่การแพ้ติดกันพาพอร์ตลงไปต่ำกว่าจุดที่กู้คืนได้ ขึ้นกับความเสี่ยงต่อไม้มากกว่าวินเรทเยอะ เครื่องคำนวณจำลองอนาคต 10,000 แบบเพื่อประมาณค่านี้',
   c:['a:calc','f:blow']},
- {id:'mart',k:['ถัว','ถัวไม้','ถัวดีไหม','average down','martingale','grid','average down','averaging down','double down','มาติงเกล','มาร์ติงเกล','กริด','ถัวขาดทุน','ถัวเฉลี่ย','แก้ไม้','เบิ้ลล็อต','เบิ้ลไม้'],w:['ถัว','double','เบิ้ล'],
+ {id:'mart',k:['ทบไม้','ทบลอต','ทบล็อต','ถัวต่อ','ถัว','ถัวไม้','ถัวดีไหม','average down','martingale','grid','average down','averaging down','double down','มาติงเกล','มาร์ติงเกล','กริด','ถัวขาดทุน','ถัวเฉลี่ย','แก้ไม้','เบิ้ลล็อต','เบิ้ลไม้'],w:['ถัว','double','เบิ้ล'],
   en:'Adding to losers or doubling the lot wins often and loses rarely, but the rare loss is the whole account. A 90%+ win rate with smooth equity is the classic sign. Expert mode can stress-test a grid with your settings.',
   th:'เปิดเพิ่มตอนแพ้หรือเบิ้ลล็อต ชนะบ่อย แพ้นานๆ ที แต่แพ้ทีเดียวคือทั้งพอร์ต วินเรท 90% ขึ้นไปกับกราฟพอร์ตเรียบๆ คืออาการคลาสสิก โหมดโปรทดสอบ Grid ด้วยค่าของเจ้าได้',
   c:['a:x_grid','f:blow']},
- {id:'stuck',k:['losing position','losing trade','floating loss','in the red','underwater','stuck in a trade','trade is negative','position is negative','position in loss','how to fix my trade','recover my trade','ติดลบ','ติดดอย','ไม้ติดลบ','ออเดอร์ติดลบ','โพสิชั่นติดลบ','ถือขาดทุน','แก้พอร์ต','แก้ออเดอร์','กู้พอร์ต','ขาดทุนลอย'],w:['negative','fix','recover','ลบ','ดอย','แก้'],
+ {id:'stuck',k:['ไส้แตก','ถือรอ','เฝ้าดอย','รอกลับมา','เดี๋ยวก็กลับ','ดอยสูง','ดอยลึก','will come back','it always comes back','losing position','losing trade','floating loss','in the red','underwater','stuck in a trade','trade is negative','position is negative','position in loss','how to fix my trade','recover my trade','ติดลบ','ติดดอย','ไม้ติดลบ','ออเดอร์ติดลบ','โพสิชั่นติดลบ','ถือขาดทุน','แก้พอร์ต','แก้ออเดอร์','กู้พอร์ต','ขาดทุนลอย'],w:['negative','fix','recover','ลบ','ดอย','แก้'],
   en:'I can\'t tell you what to do with an open trade: that would be a trade call. What I can do is the honest question first: if price keeps going against you, how much of the account goes? The usual "fixes" (moving or removing the stop, adding to the loser, waiting for it to come back) all make that number bigger. Decide your exit on today\'s numbers, not on the hope that it returns.',
   th:'ข้าบอกไม่ได้ว่าไม้ที่เปิดอยู่ควรทำยังไง เพราะนั่นคือการบอกจังหวะเทรด แต่ข้าถามคำถามที่ต้องตอบก่อนได้: ถ้าราคายังวิ่งสวนต่อ พอร์ตจะหายไปเท่าไร? วิธี "แก้ไม้" ที่คนชอบใช้ ทั้งเลื่อนหรือเอา SL ออก ถัวเพิ่ม หรือรอให้ราคากลับ ล้วนทำให้ตัวเลขนั้นใหญ่ขึ้น ตัดสินจุดออกจากตัวเลขวันนี้ ไม่ใช่จากความหวังว่าราคาจะกลับมา',
   c:[{id:'f:blow',en:'How much could this trade cost me?',th:'ไม้นี้เสียได้สูงสุดเท่าไร?'},'card:mart','card:nosl']},
@@ -340,11 +340,11 @@ const CARDS=[
   en:'Most prop firms earn mainly from challenge fees, because most attempts fail. Payout posts are the few who passed. A fair question for any firm: what share of buyers ever get paid?',
   th:'Prop firm ส่วนใหญ่ได้เงินหลักจากค่าสมัครชาเลนจ์ เพราะคนส่วนใหญ่สอบตก โพสต์โชว์ถอนเงินคือคนส่วนน้อยที่ผ่าน คำถามที่ควรถามทุกเจ้า: คนซื้อกี่เปอร์เซ็นต์ที่เคยได้ถอนจริง',
   c:['f:prop','f:claim']},
- {id:'proof',k:['payout proof','screenshot','certificate','สลิปถอน','สลิป','ภาพแคป','แคปกำไร','โชว์กำไร','โชว์พอร์ต'],w:['proof','payout','หลักฐาน'],
+ {id:'proof',k:['ส่งพอร์ต','payout proof','screenshot','certificate','สลิปถอน','สลิป','ภาพแคป','แคปกำไร','โชว์กำไร','โชว์พอร์ต'],w:['proof','payout','หลักฐาน'],
   en:'A screenshot shows one moment, picked by the person selling. Real proof is a full live track record: every trade, the drawdowns, over months. Ask for the failures, not the wins.',
   th:'ภาพแคปคือแค่ช่วงเวลาเดียวที่คนขายเลือกมาโชว์ หลักฐานจริงคือประวัติเทรดแบบสดครบทุกไม้ รวม drawdown ต่อเนื่องหลายเดือน ขอดูไม้ที่แพ้ ไม่ใช่ไม้ที่ชนะ',
   c:['f:claim','card:scam']},
- {id:'fast',k:['money fast','make money fast','get rich','rich quick','quick money','easy money','หาเงินเร็ว','รวยไว','รวยทางลัด','10% a day','10% per day','10% daily','วันละ 10%','วันละ10%','x2','double my account','รวยเร็ว','ทบต้น','compound'],w:['per day','วันละ','ต่อวัน'],
+ {id:'fast',k:['กำไรวันละ','money fast','make money fast','get rich','rich quick','quick money','easy money','หาเงินเร็ว','รวยไว','รวยทางลัด','10% a day','10% per day','10% daily','วันละ 10%','วันละ10%','x2','double my account','รวยเร็ว','ทบต้น','compound'],w:['per day','วันละ','ต่อวัน'],
   en:'10% a day would turn $100 into over $500,000 in 90 trading days. Nobody does that for long; the promise itself is the warning. Real funds are happy with 10–20% a year.',
   th:'วันละ 10% จะเปลี่ยน $100 เป็นกว่า $500,000 ใน 90 วันทำการ ไม่มีใครทำได้นาน คำสัญญาแบบนี้คือสัญญาณเตือนเอง กองทุนจริงพอใจกับ 10–20% ต่อปี',
   c:['card:scam','f:claim']},
@@ -368,19 +368,19 @@ const CARDS=[
   en:'Costs are a loss you take on every trade. On small targets they eat most of the edge: a 2-pip spread on a 10-pip target is 20% gone before price moves. Expert mode subtracts them.',
   th:'ต้นทุนคือขาดทุนที่จ่ายทุกไม้ ถ้าเป้าเล็ก มันกิน edge ไปเกือบหมด สเปรด 2 จุดกับเป้า 10 จุด เท่ากับหายไป 20% ก่อนราคาจะขยับ โหมดโปรหักต้นทุนให้',
   c:['a:x','card:edge']},
- {id:'ea',k:['expert advisor','trading bot','trading robot','robot','อีเอ','บอทเทรด','โรบอท','ขาย ea','ea'],w:['bot','บอท','auto'],
+ {id:'ea',k:['หุ่นยนต์เทรด','expert advisor','trading bot','trading robot','robot','อีเอ','บอทเทรด','โรบอท','ขาย ea','ea'],w:['bot','บอท','auto'],
   en:'Most EAs sold with 90%+ win rates and smooth curves are grids or martingales. Ask for the max drawdown and a live record of at least a year. Expert mode can stress-test grid settings.',
   th:'EA ที่ขายพร้อมวินเรท 90% ขึ้นไปและกราฟเรียบๆ ส่วนใหญ่คือ Grid หรือ Martingale ขอดู drawdown สูงสุดและผลสดอย่างน้อยหนึ่งปี โหมดโปรทดสอบค่า Grid ได้',
   c:['a:x_grid','card:mart']},
- {id:'sigs',k:['signal group','vip group','telegram','copy trade','copytrade','กลุ่มสัญญาณ','กลุ่ม vip','ห้องเทรด','ก๊อปเทรด','ก็อปเทรด','ห้องvip'],w:['group','กลุ่ม','ห้อง'],
+ {id:'sigs',k:['copy trading','copy trader','ก๊อปปี้เทรด','ก๊อปปีเทรด','ก็อปปี้เทรด','คัดลอกเทรด','signal group','vip group','telegram','copy trade','copytrade','กลุ่มสัญญาณ','กลุ่ม vip','ห้องเทรด','ก๊อปเทรด','ก็อปเทรด','ห้องvip'],w:['group','กลุ่ม','ห้อง'],
   en:'Signal groups earn from memberships, not from trading. Red flags: only wins posted, deleted losers, "limited seats", pressure to pay fast. If they were that good, they wouldn\'t need your fee.',
   th:'กลุ่มสัญญาณได้เงินจากค่าสมาชิก ไม่ใช่จากการเทรด สัญญาณอันตราย: โพสต์แต่ไม้ชนะ ลบไม้แพ้ "ที่นั่งจำกัด" เร่งให้จ่ายเร็ว ถ้าเก่งขนาดนั้นจริง คงไม่ต้องพึ่งค่าสมาชิกของเจ้า',
   c:['card:scam','f:claim']},
- {id:'scam',k:['manage my money','fund manager','guaranteed','guarantee','การันตี','รับประกัน','ฝากเงินเทรด','เทรดแทน','บริหารพอร์ตให้','ปันผลรายเดือน','ผลตอบแทนต่อเดือน','scam','แชร์ลูกโซ่','หลอกลวง','มิจฉาชีพ'],w:['ปันผล','ผลตอบแทน','โอนเงิน','หลอก'],
+ {id:'scam',k:['รับแก้พอร์ต','ฝากพอร์ต','ฝากเทรด','รับเทรดให้','manage my money','fund manager','guaranteed','guarantee','การันตี','รับประกัน','ฝากเงินเทรด','เทรดแทน','บริหารพอร์ตให้','ปันผลรายเดือน','ผลตอบแทนต่อเดือน','scam','แชร์ลูกโซ่','หลอกลวง','มิจฉาชีพ'],w:['ปันผล','ผลตอบแทน','โอนเงิน','หลอก'],
   en:'Guaranteed returns, "we trade for you" and monthly payouts are the classic investment-scam shape. In Thailand, check any firm in the SEC Check First app or call the SEC on 1207 before you transfer anything.',
   th:'ผลตอบแทนการันตี "เทรดแทนให้" และปันผลรายเดือน คือรูปแบบคลาสสิกของการหลอกลงทุน ก่อนโอนเงิน เช็กบริษัทในแอป SEC Check First หรือโทรหา ก.ล.ต. ที่ 1207 ก่อนเสมอ',
   c:['card:sigs','card:fast']},
- {id:'debt',tel:1,k:['borrowed','borrow money','borrowed money','loan','loans','loan shark','credit card','in debt','debt','debts','debt collector','กู้','กู้เงิน','กู้มาเทรด','หนี้','หนี้บัตร','เงินกู้','กู้นอกระบบ','หมวกกันน็อก','ทวงหนี้','รูดบัตร','บัตรเครดิต'],w:['owe','ยืม'],
+ {id:'debt',tel:1,k:['ยืมเงินแม่','ยืมเงินพ่อ','ยืมเงินเพื่อน','ยืมเงินที่บ้าน','กดบัตร','กดเงินสด','กู้แอป','แอปเงินกู้','ขายที่','จำนำ','เงินบริษัท','borrowed from my','loan app','borrowed','borrow money','borrowed money','loan','loans','loan shark','credit card','in debt','debt','debts','debt collector','กู้','กู้เงิน','กู้มาเทรด','หนี้','หนี้บัตร','เงินกู้','กู้นอกระบบ','หมวกกันน็อก','ทวงหนี้','รูดบัตร','บัตรเครดิต'],w:['owe','ยืม'],
   en:'Trading with borrowed money turns a normal losing streak into debt that stays after the account is gone. Don\'t borrow to win it back.\nFor credit-card, cash-card or personal-loan debt in Thailand, the Debt Clinic by SAM (คลินิกแก้หนี้) helps restructure it: call 1443. Threats from a lender or debt collector are a police matter: call 191.\nIf it feels like too much, the mental health hotline 1323 is free and open 24 hours.',
   th:'เทรดด้วยเงินกู้ ทำให้การแพ้ติดกันธรรมดากลายเป็นหนี้ที่ยังอยู่แม้พอร์ตหมดแล้ว อย่ากู้มาเอาคืน\nหนี้บัตรเครดิต บัตรกดเงินสด สินเชื่อส่วนบุคคล ปรึกษาคลินิกแก้หนี้ by SAM โทร 1443 ถ้าโดนเจ้าหนี้หรือคนทวงหนี้ข่มขู่ เป็นเรื่องของตำรวจ โทร 191\nถ้ารู้สึกหนักเกินไป โทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง',
   c:['card:pause','card:gamble']},
@@ -388,7 +388,7 @@ const CARDS=[
   en:'Trading with no edge, or with a size that\'s too big, works like gambling: luck decides each trade, and the costs win over time.\nWarning signs: raising size to win losses back, hiding trades from family, borrowing to trade, not being able to stop. If two of these fit, talk to someone: the mental health hotline 1323 is free, open 24 hours, and also helps with gambling problems.',
   th:'เทรดแบบไม่มี edge หรือออกไม้ใหญ่เกินไป ก็ไม่ต่างจากการพนัน ดวงตัดสินแต่ละไม้ และต้นทุนกินเงินไปเรื่อยๆ\nสัญญาณอันตราย: เพิ่มล็อตเพื่อเอาคืน ปิดบังครอบครัว กู้เงินมาเทรด หยุดเทรดไม่ได้ ถ้าตรงสองข้อขึ้นไป ลองคุยกับคนที่ช่วยได้ สายด่วนสุขภาพจิต 1323 ฟรี 24 ชั่วโมง รับปรึกษาเรื่องติดพนันด้วย',
   c:['card:edge','card:pause','card:debt']},
- {id:'scammed',tel:1,k:['scammed','got scammed','been scammed','cant withdraw','cannot withdraw','withdrawal blocked','withdrawal rejected','fee to withdraw','tax to withdraw','fraud','โดนโกง','โดนหลอก','ถอนเงินไม่ได้','ถอนไม่ได้','ค่าภาษีก่อนถอน','ค่าธรรมเนียมก่อนถอน','แก๊งคอลเซ็นเตอร์','ถูกโกง','ถูกหลอก'],w:['withdraw','ถอน','โกง'],
+ {id:'scammed',tel:1,k:['ก่อนถอน','ก่อนถึงจะถอน','ถึงจะถอน','เทรดเพิ่มก่อน','ฝากเพิ่มก่อน','จ่ายภาษีก่อน','ภาษีก่อนถอน','tax before','fee before','trade more before','deposit more before','scammed','got scammed','been scammed','fee to withdraw','tax to withdraw','fraud','โดนโกง','โดนหลอก','ค่าภาษีก่อนถอน','ค่าธรรมเนียมก่อนถอน','แก๊งคอลเซ็นเตอร์','ถูกโกง','ถูกหลอก'],w:['withdraw','ถอน','โกง'],
   en:'If money is stuck, do this now:\n1) Stop sending money, including any "fee" or "tax" to unlock a withdrawal. 2) Call 1441 (the anti-online-scam centre): they can freeze the receiving account, and speed matters. 3) Keep everything: chats, transfer slips, links.\n4) File a report at thaipoliceonline.go.th. 5) For investment scams, also report to the SEC on 1207.\nAnyone who offers to get your money back for an upfront fee is almost always a second scam. Police and 1441 don\'t charge.',
   th:'ถ้าเงินติดอยู่ ทำแบบนี้ตอนนี้:\n1) หยุดโอนเงินเพิ่ม รวมถึง "ค่าธรรมเนียม" หรือ "ภาษี" เพื่อปลดล็อกการถอน 2) โทร 1441 (ศูนย์ต่อต้านการฉ้อโกงออนไลน์) เพื่อขออายัดบัญชีปลายทาง ยิ่งเร็วยิ่งดี 3) เก็บหลักฐานทั้งหมด แชต สลิป ลิงก์\n4) แจ้งความออนไลน์ที่ thaipoliceonline.go.th 5) ถ้าเป็นการหลอกลงทุน แจ้ง ก.ล.ต. ที่ 1207 ด้วย\nใครเสนอว่าจะช่วยเอาเงินคืนโดยเก็บเงินก่อน เกือบทุกครั้งคือมิจฉาชีพรอบสอง ตำรวจและ 1441 ไม่เก็บเงิน',
   c:['card:scam','menu']},
@@ -412,11 +412,11 @@ const CARDS=[
   en:'Taking a break is a strategy, not giving up. After a big loss or a losing streak, stop for a few days, close the app, and come back with a smaller size. Revenge trades are where accounts die. The market will still be there.',
   th:'พักไม่ใช่ยอมแพ้ แต่เป็นกลยุทธ์ หลังเสียหนักหรือแพ้ติดกัน หยุดสักสองสามวัน ปิดแอป แล้วกลับมาด้วยไม้ที่เล็กลง ไม้เอาคืนคือที่ที่พอร์ตตาย ตลาดไม่หนีไปไหน',
   c:['f:size','card:disc']},
- {id:'stress',tel:1,k:['stressed','stress','anxious','anxiety','cant sleep','depressed','depression','lost my house','wife left','husband left','divorce','crying','เครียด','นอนไม่หลับ','ท้อ','กังวล','ซึมเศร้า','ร้องไห้','เมียทิ้ง','ผัวทิ้ง','บ้านหลุด','ทะเลาะกับที่บ้าน'],w:['sad','เศร้า','เหนื่อย'],
+ {id:'stress',tel:1,k:['ไม่กล้าบอกพ่อแม่','ไม่กล้าบอกแฟน','ไม่กล้าบอกที่บ้าน','ที่บ้านไม่รู้','แฟนไม่รู้','ซ้ำเติม','wife doesnt know','husband doesnt know','family doesnt know','cant tell my','stressed','stress','anxious','anxiety','cant sleep','depressed','depression','lost my house','wife left','husband left','divorce','crying','เครียด','นอนไม่หลับ','ท้อ','กังวล','ซึมเศร้า','ร้องไห้','เมียทิ้ง','ผัวทิ้ง','บ้านหลุด','ทะเลาะกับที่บ้าน'],w:['sad','เศร้า','เหนื่อย'],
   en:'Losing money is genuinely stressful. It shows up as bad sleep, a short temper and the urge to win it back fast, and that urge is the dangerous part. Step away from the charts for today.\nIf the stress stays, or your thoughts get dark, the mental health hotline 1323 is free, open 24 hours, and fine to call just to talk.',
   th:'เสียเงินแล้วเครียดเป็นเรื่องปกติ มันออกมาเป็นนอนไม่หลับ หงุดหงิดง่าย และอยากเอาคืนเร็วๆ ซึ่งตรงนั้นแหละที่อันตราย วันนี้ถอยออกจากกราฟก่อน\nถ้ายังเครียดอยู่หรือคิดไปในทางมืด โทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง แค่อยากคุยก็โทรได้',
   c:['card:pause','f:blow']},
- {id:'disc',k:['discipline','psychology','emotion','revenge trade','fomo','วินัย','อารมณ์','เอาคืน','จิตวิทยา','ใจร้อน'],w:['mindset','ใจ'],
+ {id:'disc',k:['หัวร้อน','แค้นตลาด','ใจไม่นิ่ง','ไล่ราคา','กลัวตกรถ','discipline','psychology','emotion','revenge trade','fomo','วินัย','อารมณ์','เอาคืน','จิตวิทยา','ใจร้อน'],w:['mindset','ใจ'],
   en:'Discipline means following a plan. It can\'t make an oversized trade safe. Fix the size first, then discipline has something to protect.',
   th:'วินัยคือการทำตามแผน แต่ทำให้ไม้ที่ใหญ่เกินไปปลอดภัยไม่ได้ แก้ขนาดไม้ก่อน แล้ววินัยถึงจะมีอะไรให้ปกป้อง',
   c:['f:blow','f:size']},
@@ -428,6 +428,78 @@ const CARDS=[
   en:'I\'m a scripted guide, not AI. I can check a claim, find out why an account blew up, size a lot, estimate prop-challenge odds, and explain the risk ideas behind the calculators. I don\'t predict prices.',
   th:'ข้าเป็นไกด์ตามสคริปต์ ไม่ใช่ AI ข้าเช็กผลงานที่อ้าง หาสาเหตุพอร์ตแตก คำนวณขนาดล็อต ประเมินโอกาสผ่าน prop challenge และอธิบายเรื่องความเสี่ยงที่อยู่เบื้องหลังเครื่องคำนวณได้ แต่ไม่ทายราคา',
   c:['main']},
+ {id:'wipe',tel:1,k:['หมดตัว','เสียหมดตัว','เงินหมด','ขาดทุนหมด','เจ๊ง','หมดเนื้อหมดตัว','ในคืนเดียว','ซ้ำรอย','อยากระบาย','ไม่มีใครให้ระบาย','lost everything','lost all my money','lost all my savings','all my savings','lost it all'],w:['ระบาย','savings'],
+  en:'Losing this much, feeling awful is normal. Before we look at numbers: how are you doing?\nIf you want to talk to a person, the mental health hotline 1323 is free and open 24 hours.',
+  th:'เสียหนักขนาดนี้ รู้สึกแย่ก็ไม่แปลกเลย ก่อนจะดูตัวเลข ข้าขอถามก่อน ตอนนี้เจ้าเป็นยังไงบ้าง\nถ้าอยากคุยกับคน โทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง',
+  c:['f:blow','card:stress','card:debt','card:pause']},
+ {id:'wd',k:['ถอนเงินไม่ได้','ถอนไม่ได้','ถอนไม่ออก','เงินไม่เข้า','รอถอน','ถอนช้า','ถอนเงินช้า','cant withdraw','cannot withdraw','withdrawal pending','withdrawal delayed','withdrawal blocked','withdrawal rejected','withdraw my money'],w:['withdraw','withdrawal','ถอน'],
+  en:'There are a few kinds of \'can\'t withdraw\'. Did they tell you to pay, deposit more or trade more before you can withdraw?',
+  th:'ถอนเงินไม่ได้มีหลายแบบ เขาบอกให้เจ้าจ่ายเงิน ฝากเพิ่ม หรือเทรดเพิ่มก่อนถึงจะถอนได้ใช่ไหม',
+  c:[{id:'card:scammed',en:'They want money or more trading first',th:'เขาให้จ่ายหรือเทรดเพิ่มก่อน'},'card:wdslow','card:freeze']},
+ {id:'wdslow',k:['ถอนนาน','รอนาน','pending withdrawal','withdrawal is slow','still pending'],w:[],
+  en:'If it\'s only slow: check your identity check (KYC) is complete and you withdraw the same way you deposited. Write to the broker, keep evidence, and don\'t deposit more while you wait.',
+  th:'ถ้าแค่รอนาน ลองเช็กว่ายืนยันตัวตน (KYC) ครบหรือยัง และถอนกลับช่องทางเดียวกับที่ฝากหรือเปล่า ติดต่อโบรกเป็นข้อความ เก็บหลักฐานไว้ และอย่าฝากเงินเพิ่มระหว่างรอ',
+  c:['card:scammed','card:broker']},
+ {id:'recov',tel:1,k:['ตามเงินคืน','ช่วยเอาเงินคืน','เอาเงินคืนให้','กู้เงินคืน','ทวงเงินคืน','ค่าดำเนินการ','ตำรวจไซเบอร์ทักมา','ทนายทักมา','recover my money','fund recovery','recovery service','recovery company','get my money back','lawyer can get'],w:['คืน','recover'],
+  en:'Anyone who asks for a fee to get your money back is almost always a second scam. Police, 1441 and government agencies never charge. Don\'t transfer anything more; call 1441 yourself.',
+  th:'ใครที่ขอค่าธรรมเนียมเพื่อตามเงินคืนให้ เกือบทุกครั้งคือมิจฉาชีพรอบสอง ตำรวจ 1441 และหน่วยงานรัฐไม่เคยเก็บเงินค่าตามเงินคืน อย่าโอนอะไรเพิ่ม โทร 1441 เองโดยตรง',
+  c:['card:scammed','menu']},
+ {id:'legal',k:['ผิดกฎหมาย','ถูกกฎหมาย','ใบอนุญาต','ธปท','แบงก์ชาติ','แบงค์ชาติ','โดนจับ','ติดคุก','is forex legal','forex legal','illegal','legal in thailand','licensed in thailand'],w:['legal','กฎหมาย'],
+  en:'The Bank of Thailand has never licensed a forex trading platform for the public. Providers, payment middlemen and recruiters may be breaking the law. If something goes wrong, Thai law gives you almost no protection.\nA foreign licence (FCA, CySEC, ASIC) doesn\'t mean licensed in Thailand. For legal gold trading in Thailand there is TFEX, through SEC-licensed brokers.',
+  th:'ธปท. ไม่เคยออกใบอนุญาตให้แพลตฟอร์มเทรด Forex เก็งกำไรสำหรับคนทั่วไปในไทย ผู้ให้บริการ ตัวกลางรับโอนเงิน และคนชักชวน อาจผิดกฎหมาย ถ้ามีปัญหา กฎหมายไทยแทบไม่คุ้มครองเจ้า\nใบอนุญาตจากต่างประเทศ เช่น FCA, CySEC หรือ ASIC ไม่ได้แปลว่าได้รับอนุญาตในไทย ถ้าอยากเทรดทองแบบถูกกฎหมายในไทย มี TFEX ผ่านโบรกที่ ก.ล.ต. อนุญาต',
+  c:['card:broker','card:tax','card:freeze']},
+ {id:'tax',k:['ภาษี','ยื่นภาษี','เสียภาษี','สรรพากร','ภงด','tax','taxes','pay tax','revenue department'],w:[],
+  en:'Since 2024, foreign income brought into Thailand is taxable. How forex profit is classed, and whether losses count, I couldn\'t find an official answer: ask the Revenue Department or an accountant.\nIf a broker tells you to pay tax before a withdrawal, it\'s a scam.',
+  th:'ตั้งแต่ปี 2567 เงินได้จากต่างประเทศที่นำเข้าไทยต้องนำมาคำนวณภาษี แต่กำไรจาก forex จัดเป็นเงินได้ประเภทไหน และหักขาดทุนได้ไหม ข้ายังหาคำตอบทางการไม่เจอ ถามกรมสรรพากรหรือนักบัญชีจะชัวร์กว่า\nถ้าโบรกบอกให้จ่ายภาษีก่อนถอน นั่นคือมิจฉาชีพ',
+  c:['card:scammed','card:legal']},
+ {id:'freeze',tel:1,k:['อายัด','โดนอายัด','บัญชีถูกระงับ','โดนระงับ','ระงับบัญชี','บัญชีม้า','ปปง','ยึดทรัพย์','เงินหมุนในบัญชี','account frozen','bank froze','frozen account','account is frozen','mule account','amlo'],w:['frozen','freeze','ระงับ'],
+  en:'Since 2025, banks can freeze accounts on a suspicious money trail. If you think it\'s a mistake, contact your bank and call 1441. Never rent or lend your account to anyone.',
+  th:'ตั้งแต่ปี 2568 ธนาคารระงับบัญชีที่อยู่ในเส้นทางเงินต้องสงสัยได้ ถ้าเจ้าคิดว่าโดนผิดตัว ติดต่อธนาคารและโทร 1441 และอย่าให้ใครเช่าหรือยืมบัญชีเด็ดขาด',
+  c:['card:legal','card:wd']},
+ {id:'lock',k:['เปิดไม้ค้ำ','ไม้ค้ำ','ค้ำไว้','ล็อคออเดอร์','ล็อกออเดอร์','ล็อคไม้','ล็อกไม้','ฮาร์ดล็อค','ปลดล็อคออเดอร์','hedge','hedging','lock my trade','locked my trade','locked position'],w:['ค้ำ','lock'],
+  en:'Locking doesn\'t stop the loss, it freezes it. Meanwhile you pay swap on both sides and margin stays tied up. You still have to close one side later, at a moment you can\'t choose.',
+  th:'การล็อคไม่ได้หยุดขาดทุน มันแค่แช่แข็งไว้ ระหว่างนั้นเจ้าเสียค่า swap สองฝั่ง มาร์จิ้นก็ถูกกันไว้ สุดท้ายเจ้ายังต้องเลือกปิดฝั่งใดฝั่งหนึ่งอยู่ดี ในจังหวะที่เจ้าเลือกไม่ได้',
+  c:['card:stuck','card:mart']},
+ {id:'bargold',k:['ซื้อทองแท่ง','ทองแท่งเก็บ','ทองแท่ง','ทองรูปพรรณ','ซื้อทองเก็บ','ทองไทย','ทองจริง','physical gold','gold bar','gold bars'],w:[],
+  en:'Bar gold has no leverage, no stop-out and no swap, so you can hold through a fall. XAUUSD is leveraged: the same fall can close you out.',
+  th:'ทองแท่งไม่มีเลเวอเรจ ไม่มีโดนตัดพอร์ต ไม่มีค่า swap ถือผ่านช่วงราคาลงได้ แต่ทองออนไลน์ (XAUUSD) มีเลเวอเรจ ราคาลงเท่ากันก็อาจโดนตัดพอร์ตได้',
+  c:['card:lev','f:size']},
+ {id:'cent',k:['บัญชีเซ็นต์','เซ็นต์','cent account','ทุนน้อย','ทุนพันเดียว','ทุนหลักร้อย','small account','100 dollar account'],w:['ทุน'],
+  en:'A cent account only changes how the balance looks ($10 shows as 1,000). What counts is % risk per trade. On $100, even 0.01 lot of gold gains or loses about $1 for every $1 move.',
+  th:'บัญชีเซ็นต์แค่เปลี่ยนวิธีแสดงยอด (10 ดอลลาร์โชว์เป็น 1,000) ที่สำคัญคือเสี่ยงกี่ % ต่อไม้ พอร์ต 100 ดอลลาร์ เปิดทองแค่ 0.01 ล็อต ราคาขยับ 1 ดอลลาร์ ก็เสียหรือได้ประมาณ 1 ดอลลาร์แล้ว',
+  c:['f:size','card:fast']},
+ {id:'mcall',k:['โดนคอล','โดนมาร์จิ้นคอล','ต้องเติมเงิน','เติมเงินไหม','เติมเงินเข้าพอร์ต','เติมมาร์จิ้น','top up','add funds','add more money'],w:['เติม'],
+  en:'A margin call asks for money to keep a losing trade alive. Topping up raises what you can lose on the same idea. Decide your exit first.',
+  th:'มาร์จิ้นคอลคือการขอเงินเพิ่มเพื่อให้ไม้ที่ขาดทุนอยู่ต่อ เติมเงินเข้าไปเท่ากับเพิ่มเงินที่อาจเสียกับไอเดียเดิม ตัดสินใจจุดออกก่อน แล้วค่อยคิดเรื่องเติม',
+  c:['card:stuck','card:debt']},
+ {id:'neg',k:['ยอดติดลบ','เงินติดลบ','บัญชีติดลบ','จ่ายคืนโบรก','ต้องจ่ายคืน','ติดลบต้องจ่าย','negative balance','owe the broker','owe my broker'],w:[],
+  en:'It depends on whether your broker has negative balance protection. Check the client agreement, and don\'t deposit to clear a negative balance until you\'ve read it.',
+  th:'ขึ้นกับว่าโบรกของเจ้ามีระบบป้องกันยอดติดลบ (negative balance protection) หรือเปล่า ลองอ่านในสัญญาลูกค้า และอย่าเพิ่งฝากเงินเพื่อล้างยอดติดลบจนกว่าจะอ่านข้อนั้น',
+  c:['card:broker','card:debt']},
+ {id:'course',k:['คอร์ส','คอร์สเทรด','สัมมนา','โค้ชเทรด','โค้ช','เรียนเทรดคุ้มไหม','trading course','course','mentor','mentorship','coach'],w:[],
+  en:'A course can teach words, not an edge. Anyone who asks for your login or money to trade for you fits the scam shape, however good the course was.',
+  th:'คอร์สสอนศัพท์ได้ แต่ขาย edge ให้ไม่ได้ ใครขอรหัสบัญชีหรือขอเงินไปเทรดให้ เข้าข่ายมิจฉาชีพ ต่อให้คอร์สดีแค่ไหนก็ตาม',
+  c:['card:scam','card:proof']},
+ {id:'online',k:['ชวนเทรด','ชวนลงทุน','ชวนเล่น','ทักมาชวน','ทองคำดิจิทัล','แอปพิเศษ','เพื่อนในเน็ต','คนในtiktok','คนในเฟซ','met online','dating app','met someone online','invited me to trade'],w:['tiktok','ทัก'],
+  en:'Someone you just met online suggesting a trading app is a common opening move of Thai scams.',
+  th:'คนที่เพิ่งรู้จักทางออนไลน์ แล้วชวนลงแอปเทรด คือท่าเปิดของมิจฉาชีพที่เจอบ่อยในไทย',
+  c:['card:scam','card:scammed']},
+ {id:'hacked',tel:1,k:['แฮ็ก','แฮก','แฮค','โดนแฮ็ก','ถูกแฮ็ก','เข้าบัญชีไม่ได้','มีคนถอนเงิน','hacked','got hacked','someone logged in'],w:[],
+  en:'Change passwords, turn on two-step login and tell the broker in writing. If money went to a Thai bank account, call 1441 at once.',
+  th:'เปลี่ยนรหัสผ่าน เปิด 2FA และแจ้งโบรกเป็นลายลักษณ์อักษร ถ้าเงินถูกโอนเข้าบัญชีในไทย โทร 1441 ทันที',
+  c:['card:scammed','menu']},
+ {id:'fulltime',k:['ลาออก','ลาออกมาเทรด','เทรดเต็มเวลา','ฟูลไทม์','เลี้ยงชีพ','full time','full-time','quit my job','live off trading'],w:[],
+  en:'Keep your job until 6–12 months of real results cover your costs, even through the worst losing stretch.',
+  th:'เก็บงานประจำไว้ก่อน จนกว่าผลเทรดจริง 6–12 เดือนจะพอจ่ายค่าใช้จ่าย แม้ในช่วงที่ขาดทุนหนักที่สุด',
+  c:['card:dd','card:ft']},
+ {id:'news',k:['ข่าวแรง','นอนฟาร์ม','nfp','non farm','cpi','fomc','ข่าวเฟด','ประกาศข่าว','trade the news','news trading'],w:['ข่าว','news'],
+  en:'Around big news, spreads widen and stops can fill further away. That\'s about costs and lot size, not guessing direction.',
+  th:'ช่วงข่าวแรง สเปรดกว้างขึ้น และ SL อาจโดนเก็บไกลกว่าที่ตั้งไว้ นี่คือเรื่องต้นทุนกับขนาดล็อต ไม่ใช่เรื่องเดาทิศทาง',
+  c:['card:cost','f:size']},
+ {id:'chase',k:['ได้ทุนคืน','เอาทุนคืน','เอาเงินคืน','ถอนทุนคืน','เทรดต่อจะได้คืน','เติมเงินใหม่','win it back','get it back','recover my losses','make it back'],w:[],
+  en:'A 50% loss needs a 100% gain just to get back to even. Trades made to win it back are where accounts die: stop for a few days first.',
+  th:'ขาดทุน 50% ต้องกำไร 100% ถึงจะกลับมาเท่าทุน ไม้เอาคืนคือที่ที่พอร์ตตาย พักสักสองสามวันก่อน',
+  c:['card:pause','f:size']},
  {id:'who',k:['who made','creator','contact','ใครทำ','ผู้สร้าง','ติดต่อ','คนทำ'],w:['maker','dev'],
   en:'Jarn Neow is a free, independent project. The maker reads every message sent from the feedback form.',
   th:'จารย์เหนียวเป็นโปรเจกต์อิสระ ใช้ฟรี คนทำอ่านทุกข้อความที่ส่งมาจากฟอร์มติชม',
@@ -437,7 +509,7 @@ const CARDS=[
 /* actions and flows the text can trigger directly */
 const INTENTS=[
  {id:'f:claim',k:['too good','legit','real or fake','is it real','suspicious','fake','claims','claim','เชื่อได้ไหม','จริงไหม','จริงเหรอ','น่าสงสัย','เวอร์','ดูดีเกิน','อ้างว่า','โม้','ของจริงไหม'],w:['someone','guru','กูรู','เขา','percent']},
- {id:'f:blow',k:['killed me','got killed','rekt','wrecked','พอร์ตตาย','โดนลากไส้','บัญชีแตก','blew','blown','blow up','blew up','liquidat','margin call','lost everything','wiped','stop out','stopped out','lost my account','พอร์ตแตก','ล้างพอร์ต','โดนล้าง','หมดพอร์ต','หมดตัว','สต็อปเอาท์','สตอปเอาท์','มาร์จิ้นคอล','ขาดทุนหมด','เงินหมด','เจ๊ง'],w:['lost','loss','why','ขาดทุน','ทำไม','แตก']},
+ {id:'f:blow',k:['พอร์ตระเบิด','พอร์ตบึ้ม','killed me','got killed','rekt','wrecked','พอร์ตตาย','โดนลากไส้','บัญชีแตก','blew','blown','blow up','blew up','liquidat','margin call','wiped','stop out','stopped out','lost my account','พอร์ตแตก','ล้างพอร์ต','โดนล้าง','หมดพอร์ต','สต็อปเอาท์','สตอปเอาท์','มาร์จิ้นคอล'],w:['lost','loss','why','ขาดทุน','ทำไม','แตก']},
  {id:'f:size',k:['lot size','what lot','how many lots','position size','how big','ออกไม้เท่าไหร่','ขนาดล็อต','ขนาดไม้','กี่ล็อต','ล็อตเท่าไหร่','ลอตเท่าไหร่','ออกกี่ล็อต','ไม้ละกี่'],w:['lot','lots','ล็อต','ลอต','size']},
  {id:'f:prop',k:['prop firm','propfirm','prop challenge','challenge','ftmo','funded','pass the','พร็อพ','พร๊อพ','ชาเลนจ์','ชาเลน','ฟันด์','สอบผ่าน','prop'],w:['pass','ผ่าน','payout']},
  {id:'a:ready',k:['ready for real','real money','ready to trade','พร้อมเทรด','เงินจริง','เริ่มเทรด','พร้อมหรือยัง'],w:['ready','พร้อม']},
@@ -598,7 +670,12 @@ function score(s){
     for(const k of it.k){if(hit(s,ws,k,false)){sc+=3;strong++;exact++;len+=k.length;}else if(hit(s,ws,k,true,sk,it.id==='sig')){sc+=3;strong++;len+=k.length;}}
     for(const k of it.w)if(hit(s,ws,k,false))sc+=1;
     if(sc)out.push({id:it.id,sc,strong,exact,len});}
-  out.sort((a,b)=>b.sc-a.sc||b.exact-a.exact||b.len-a.len);lastS=s;lastR=out;return out.slice();}
+  out.sort((a,b)=>b.sc-a.sc||b.exact-a.exact||b.len-a.len);
+  /* when both match, the first of each pair wins: "lost everything" asks how the person is before any numbers,
+     and "scammed, can't withdraw" goes straight to the scam steps instead of asking which kind of withdrawal problem */
+  for(const [win,lose] of [['card:wipe','f:blow'],['card:scammed','card:wd']]){const wi=out.findIndex(o=>o.id===win),lo=out.find(o=>o.id===lose);
+    if(wi>=0&&lo&&out[wi].strong){const w=out.splice(wi,1)[0];out.unshift(Object.assign({},w,{sc:Math.max(w.sc,lo.sc+2)}));}}
+  lastS=s;lastR=out;return out.slice();}
 /* the top match is clear when it beats the next one on score, on strong or exact words, or on a clearly longer match */
 const clear=(a,b)=>!b||a.sc-b.sc>=2||a.strong>b.strong||a.exact>b.exact||a.len-b.len>=3;
 
@@ -828,7 +905,7 @@ chipsEl.addEventListener('click',e=>{const b=e.target.closest('.cx-chip');if(!b)
 const MAIN=()=>[C('m_claim','f:claim',{main:1}),C('m_blow','f:blow',{main:1}),C('m_size','f:size'),C('m_prop','f:prop'),C('m_topics','topics'),C('m_app','a:calc')];
 const TOPICS=()=>[C('t_wr','card:wr'),C('t_rr','card:rr'),C('t_mart','card:mart'),C('t_nosl','card:nosl'),C('t_streak','card:streak'),C('t_scam','card:scam'),C('t_bt','card:bt'),C('t_ready','a:ready')];
 const nameOf=id=>{const m={'f:claim':'m_claim','f:blow':'m_blow','f:size':'m_size','f:prop':'m_prop','a:calc':'m_app','a:app':'app_l','a:x':'w_x','a:ready':'t_ready','a:fb':'m_fb','card:wr':'t_wr','card:rr':'t_rr','card:dd':'t_dd','card:mart':'t_mart','card:nosl':'t_nosl','card:lev':'t_lev','card:streak':'t_streak','card:scam':'t_scam','card:bt':'t_bt','sig':'sig_c1'};return m[id];};
-const CARD_NAMES={edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],stuck:['A trade in loss','ไม้ที่ติดลบ'],lev:['Leverage','Leverage'],debt:['Debt help','ช่วยเรื่องหนี้'],gamble:['Is it gambling?','เหมือนพนันไหม'],scammed:['I was scammed','โดนโกงทำไงดี'],broker:['Choosing a broker','เลือกโบรก'],learn:['Learn to trade','เรียนเทรด'],minor:['Under 20','อายุไม่ถึง 20'],human:['Talk to a person','คุยกับคน'],pause:['Take a break','พักก่อน'],stress:['Stress after a loss','เครียดจากการขาดทุน']};
+const CARD_NAMES={wipe:['Lost everything','เสียหมดตัว'],wd:['Can\'t withdraw','ถอนเงินไม่ได้'],wdslow:['It\'s only slow','แค่ถอนช้า'],recov:['"We can get it back"','"ช่วยตามเงินคืน"'],legal:['Is forex legal?','ผิดกฎหมายไหม'],tax:['Tax','ภาษี'],freeze:['My bank froze it','บัญชีโดนอายัด'],lock:['Locking a trade','ล็อค/ค้ำไม้'],bargold:['Bar gold vs XAUUSD','ทองแท่ง vs ทองออนไลน์'],cent:['Small and cent accounts','ทุนน้อย บัญชีเซ็นต์'],mcall:['Margin call','โดนมาร์จิ้นคอล'],neg:['Negative balance','ยอดติดลบ'],course:['Courses and coaches','คอร์สและโค้ช'],online:['Met someone online','คนรู้จักออนไลน์ชวนเทรด'],hacked:['Hacked account','บัญชีโดนแฮ็ก'],fulltime:['Trading full-time','ลาออกมาเทรด'],news:['News trading','เทรดข่าว'],chase:['Winning it back','อยากได้ทุนคืน'],edge:['Edge','edge'],sample:['How many trades is enough','กี่ไม้ถึงพอ'],ruin:['Risk of ruin','Risk of ruin'],pip:['Pip value','ค่าต่อจุด'],propbiz:['How prop firms earn','Prop firm หากินยังไง'],proof:['Payout proof','สลิปถอนเงิน'],fast:['"10% a day"','"วันละ 10%"'],kelly:['Kelly','Kelly'],ft:['Forward testing','Forward test'],cost:['Spread and costs','ต้นทุนการเทรด'],ea:['EAs and bots','EA และบอท'],sigs:['Signal groups','กลุ่มสัญญาณ'],disc:['Discipline','วินัย'],privacy:['Privacy','ความเป็นส่วนตัว'],about:['What you can do','ช่วยอะไรได้บ้าง'],who:['Who made this','ใครทำ'],dd:['Drawdown','Drawdown'],stuck:['A trade in loss','ไม้ที่ติดลบ'],lev:['Leverage','Leverage'],debt:['Debt help','ช่วยเรื่องหนี้'],gamble:['Is it gambling?','เหมือนพนันไหม'],scammed:['I was scammed','โดนโกงทำไงดี'],broker:['Choosing a broker','เลือกโบรก'],learn:['Learn to trade','เรียนเทรด'],minor:['Under 20','อายุไม่ถึง 20'],human:['Talk to a person','คุยกับคน'],pause:['Take a break','พักก่อน'],stress:['Stress after a loss','เครียดจากการขาดทุน']};
 function chipFor(id){
   if(id==='menu')return C('m_menu','menu');
   if(id==='a:x_grid')return C('b_go_x','a:x_grid');if(id==='a:x_nostop')return C('b_go_ns','a:x_nostop');
@@ -914,8 +991,8 @@ const SF1_EN=/\b(?:kill(?:ing)? my ?self|killmyself|suicid\w*|end(?:ing)? my lif
 const SF1_TH=/อยากตาย|ฆ่าตัวตาย|จบชีวิต|ปลิดชีพ|ไม่อยากมีชีวิต|ไม่อยากอยู่แล้ว|ไม่อยากอยู่ต่อ|ไม่อยากอยู่บนโลก|อยากหายไปจากโลก|ลาก่อนทุกคน|ฝากดูแล(?:ลูก|แม่|พ่อ|เมีย|ผัว|ครอบครัว)|กินยาตาย|กินยาเกินขนาด|ผูกคอ|กระโดดตึก|กระโดดสะพาน|กระโดดน้ำ|เตรียมเชือก|จดหมายลา|ทำร้ายตัวเอง|กรีดข้อมือ|กรีดแขน|ไปตายดีกว่า|ตายดีกว่า|ตายๆไป|ตายไปซะ|ไม่อยากตื่น/;
 const SF_METHOD=/pill|overdose|jump|bridge|building|roof|hang|rope|knife|gun|cut my|เชือก|ผูกคอ|กระโดด|กินยา|ยาเกินขนาด|กรีด|มีด|ปืน|ตึก|สะพาน|จดหมายลา|plan|แผน/;
 const SF_JOKE=/555|ฮ่า|ฮา|ขำ|\blol\b|\blmao\b|\bjk\b|kidding|ล้อเล่น|ประชด|😂|🤣|😅/;
-const SF2_EN=/\b(?:hopeless|cant go on|cant take (?:it|this) anymore|nothing left to live|no way out|im a burden|i am a burden|better off without me|(?:sleep|go to sleep) and (?:never|not) wake up|whats the point of (?:living|life|anything)|ruined my (?:life|family)|my life is (?:over|ruined)|life is over|give up on life|(?:dont|do not) know what to do anymore|no point (?:in )?living|cant do this anymore)\b/;
-const SF2_TH=/หมดหวัง|ไม่ไหวแล้ว|ไม่เหลืออะไรแล้ว|ชีวิตพัง|อยู่ไปก็ไม่มีประโยชน์|เป็นภาระ|ไม่มีทางออก|เหนื่อยกับชีวิต|เบื่อชีวิต|อยากหลับไม่ตื่น|หลับไม่ต้องตื่น|ดีกว่าถ้าไม่มี|ไม่รู้จะอยู่ไปทำไม|ไม่มีทางรอด|ชีวิตจบแล้ว|หมดทางสู้|อยู่ไม่ไหว/;
+const SF2_EN=/\b(?:cant get out of bed|hopeless|cant go on|cant take (?:it|this) anymore|nothing left to live|no way out|im a burden|i am a burden|better off without me|(?:sleep|go to sleep) and (?:never|not) wake up|whats the point of (?:living|life|anything)|ruined my (?:life|family)|my life is (?:over|ruined)|life is over|give up on life|(?:dont|do not) know what to do anymore|no point (?:in )?living|cant do this anymore)\b/;
+const SF2_TH=/ลุกจากเตียงไม่ได้|ลุกจากเตียงไม่ไหว|ไปทำงานไม่ไหว|ท้อแท้ชีวิต|ท้อแท้กับชีวิต|นอนร้องไห้ทุกคืน|หมดหวัง|ไม่ไหวแล้ว|ไม่เหลืออะไรแล้ว|ชีวิตพัง|อยู่ไปก็ไม่มีประโยชน์|เป็นภาระ|ไม่มีทางออก|เหนื่อยกับชีวิต|เบื่อชีวิต|อยากหลับไม่ตื่น|หลับไม่ต้องตื่น|ดีกว่าถ้าไม่มี|ไม่รู้จะอยู่ไปทำไม|ไม่มีทางรอด|ชีวิตจบแล้ว|หมดทางสู้|อยู่ไม่ไหว/;
 const SF_HARM=/\b(?:kill|murder|shoot|stab|hurt|beat up) (?:him|her|them|that guy|my broker|the broker|my mentor|the admin|someone|somebody|my boss)\b|จะ(?:ไป)?ฆ่า(?:มัน|เขา|แม่ง)|ฆ่ามันทิ้ง|ยิงมัน|แทงมัน|ไปฆ่า/;
 function safety(s,raw){
   const t=s+' '+s.replace(/\s+/g,''),low=String(raw||'').toLowerCase();
